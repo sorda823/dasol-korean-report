@@ -3,6 +3,18 @@
 온라인 한국어 과외 학생이 **자기 코드로 들어와** 첫 수업 진단 · 한 달 리포트 · 분기 리포트를 보는 정적 웹사이트입니다.
 서버도, 빌드도, 외부 라이브러리도 필요 없습니다. 폴더를 그대로 GitHub Pages에 올리면 끝입니다.
 
+## 배포 주소 (현재 운영 중)
+
+- 사이트: **https://sorda823.github.io/dasol-korean-report/**
+- 저장소: https://github.com/sorda823/dasol-korean-report (public, `main` 브랜치 root → GitHub Pages)
+- 학생에게는 위 사이트 주소와 자기 코드만 알려 주면 됩니다.
+
+> 학생 데이터를 고친 뒤에는 `data/students.js`를 저장하고 아래 명령으로 올리면 1~2분 안에 사이트에 반영됩니다.
+>
+> ```bash
+> git add -A && git commit -m "학생 데이터 업데이트" && git push
+> ```
+
 ```
 korean-tutoring-portal/
 ├─ index.html                화면 뼈대 (로그인 + 리포트)
