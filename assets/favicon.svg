@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="11" fill="#a8382c"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="10.5" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5"/>
+  <text x="32" y="33" text-anchor="middle" dominant-baseline="middle"
+        font-family="'AppleMyungjo','Nanum Myeongjo','Noto Serif KR',serif"
+        font-size="30" fill="#fff6f1" letter-spacing="-1">다솔</text>
+</svg>
