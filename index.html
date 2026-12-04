@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>다솔 한국어 · 학생 성장 리포트 | DASOL KOREAN</title>
 <meta name="description" content="다솔 한국어 온라인 레슨 — 학생 성장 리포트 포털. 첫 수업 진단, 한 달 리포트, 분기 리포트.">
-<meta name="theme-color" content="#f6f2ea">
+<meta name="theme-color" content="#f7f5ff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -17,13 +17,13 @@
 <section class="login" id="loginView">
   <div class="login-brand">
     <header class="brandline">
-      <span class="seal" aria-hidden="true">다솔</span>
-      <span class="wordmark">DASOL KOREAN</span>
+      <span class="seal" aria-hidden="true">다</span>
+      <span class="brand-name">다솔 한국어<em>DASOL KOREAN</em></span>
     </header>
 
     <div class="brand-copy">
-      <p class="eyebrow"><span class="rule" aria-hidden="true"></span><span>학생 성장 리포트</span><span class="eb-sep">·</span><span class="eb-en">Student Growth Report</span></p>
-      <h1>말이 트이는<br>순간을, 기록합니다.</h1>
+      <p class="pill"><span class="dot" aria-hidden="true"></span>학생 성장 리포트 · Student report</p>
+      <h1>말이 트이는<br><span class="grad-txt">순간을, 기록합니다.</span></h1>
       <p class="lede">A record of the moment your Korean starts to flow.</p>
       <p class="intro">첫 수업의 진단부터 한 달, 분기마다 쌓이는 성장까지.<br>학생 한 명의 기록을 한 페이지에 담았습니다.</p>
     </div>
@@ -60,8 +60,8 @@
   </div>
 
   <div class="login-panel">
-    <form class="login-card" id="loginForm" novalidate>
-      <p class="card-kicker">학생 전용 · Student access</p>
+    <form class="login-card glass" id="loginForm" novalidate>
+      <p class="card-kicker">Student access</p>
       <h2>리포트 열기</h2>
       <p class="card-help">선생님께 받은 학생 코드를 입력해 주세요.<br><span>Enter the student code your teacher gave you.</span></p>
 
@@ -74,6 +74,7 @@
 
       <button class="btn primary" type="submit">
         <span>리포트 보기</span><span class="btn-en">Open report</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <button class="btn demo" type="button" id="demoBtn">체험용 코드로 열어보기 · DEMO01</button>
 
@@ -92,7 +93,7 @@
   <header class="topbar no-print">
     <div class="topbar-inner">
       <button class="brand-mini" type="button" id="homeBtn" aria-label="리포트 처음으로">
-        <span class="seal sm" aria-hidden="true">다솔</span>
+        <span class="seal sm" aria-hidden="true">다</span>
         <span class="wordmark">DASOL KOREAN</span>
         <span class="slash" aria-hidden="true">/</span>
         <span class="mini-label" id="miniLabel">학생 리포트</span>
@@ -105,13 +106,13 @@
   </header>
 
   <div class="print-head" aria-hidden="true">
-    <span class="seal sm">다솔</span>
+    <span class="seal sm">다</span>
     <span class="print-brand">DASOL KOREAN · 학생 성장 리포트</span>
     <span class="print-meta" id="printMeta"></span>
   </div>
 
   <main class="page">
-    <section class="profile" id="profile"></section>
+    <section class="hero glass" id="profile"></section>
 
     <nav class="tabs no-print" id="tabs" role="tablist" aria-label="리포트 종류"></nav>
 

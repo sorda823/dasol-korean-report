@@ -22,6 +22,9 @@
   var current = null;
   var attempts = 0;
 
+  var ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+    '<path d="M5 12h13M13 6l6 6-6 6" stroke="#8B6CF6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
   /* ---------------- helpers ---------------- */
 
   function esc(value) {
@@ -61,9 +64,33 @@
     return years.length ? years[0] : '';
   }
 
+  function monthsSince(start, end) {
+    if (!start) return 1;
+    var a = String(start).split('-');
+    var b = String(end || DATA.updatedAt || start).split('-');
+    var m = (Number(b[0]) - Number(a[0])) * 12 + (Number(b[1]) - Number(a[1]));
+    return Math.max(1, m);
+  }
+
+  function initials(s) {
+    var name = s && s.name ? s.name.en : '';
+    var parts = String(name || '').trim().split(/\s+/).filter(function (p) { return p; });
+    if (parts.length) {
+      return parts.slice(0, 2).map(function (p) { return p.charAt(0); }).join('').toUpperCase();
+    }
+    return String((s && s.name && s.name.ko) || (s && s.code) || '').charAt(0);
+  }
+
+  function avgOf(values) {
+    if (!values.length) return '0.0';
+    var total = 0;
+    values.forEach(function (v) { total += Number(v) || 0; });
+    return (total / values.length).toFixed(1);
+  }
+
   /* ---------------- radar chart ---------------- */
 
-  var RADAR = { W: 420, H: 340, cx: 210, cy: 168, R: 94 };
+  var RADAR = { W: 420, H: 344, cx: 210, cy: 168, R: 94 };
 
   function polar(r, deg) {
     var a = (deg * Math.PI) / 180;
@@ -79,19 +106,24 @@
 
   function radarSVG(after, before, opts) {
     opts = opts || {};
+    var uid = opts.uid || 'r';
     var angles = SKILLS.map(function (_, i) { return i * 72 - 90; });
     var out = [];
     var afterVals = SKILLS.map(function (s) { return Number(after[s.key] || 0); });
     var beforeVals = before ? SKILLS.map(function (s) { return Number(before[s.key] || 0); }) : null;
 
-    out.push('<svg viewBox="0 0 ' + RADAR.W + ' ' + RADAR.H + '" role="img" aria-label="' +
+    out.push('<svg viewBox="0 18 420 300" role="img" aria-label="' +
       esc('5개 영역 레이더 차트. ' + SKILLS.map(function (s, i) {
         return s.ko + ' ' + afterVals[i] + '점';
       }).join(', ')) + '">');
 
-    out.push('<defs><linearGradient id="radarFill" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#4f6b57" stop-opacity=".26"/>' +
-      '<stop offset="100%" stop-color="#4f6b57" stop-opacity=".1"/></linearGradient></defs>');
+    out.push('<defs>' +
+      '<linearGradient id="rf-' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#8B6CF6" stop-opacity=".30"/>' +
+      '<stop offset="100%" stop-color="#7DD3FC" stop-opacity=".12"/></linearGradient>' +
+      '<linearGradient id="rs-' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#9B7BF8"/><stop offset="100%" stop-color="#5B8DEF"/></linearGradient>' +
+      '</defs>');
 
     // rings
     for (var ring = 5; ring >= 1; ring--) {
@@ -99,69 +131,147 @@
         var p = polar((RADAR.R * ring) / 5, deg);
         return p[0].toFixed(1) + ',' + p[1].toFixed(1);
       }).join(' ');
-      out.push('<polygon points="' + ringPts + '" fill="' + (ring === 5 ? '#fdfbf6' : 'none') +
-        '" stroke="#e7dfd0" stroke-width="1"/>');
+      out.push('<polygon points="' + ringPts + '" fill="' + (ring === 5 ? 'rgba(255,255,255,.34)' : 'none') +
+        '" stroke="rgba(124,102,180,.16)" stroke-width="1"/>');
     }
 
     // axes
     angles.forEach(function (deg) {
       var p = polar(RADAR.R, deg);
       out.push('<line x1="' + RADAR.cx + '" y1="' + RADAR.cy + '" x2="' + p[0].toFixed(1) +
-        '" y2="' + p[1].toFixed(1) + '" stroke="#ece5d7" stroke-width="1"/>');
+        '" y2="' + p[1].toFixed(1) + '" stroke="rgba(124,102,180,.13)" stroke-width="1"/>');
     });
 
     // before polygon
     if (beforeVals) {
-      out.push('<polygon points="' + pointsAttr(beforeVals) + '" fill="rgba(109,118,138,.10)" ' +
-        'stroke="#8b93a3" stroke-width="1.4" stroke-dasharray="4 3" stroke-linejoin="round"/>');
+      out.push('<polygon points="' + pointsAttr(beforeVals) + '" fill="rgba(167,139,250,.12)" ' +
+        'stroke="#B9A8E8" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round"/>');
     }
 
     // after polygon
-    out.push('<polygon points="' + pointsAttr(afterVals) + '" fill="url(#radarFill)" ' +
-      'stroke="#4f6b57" stroke-width="2" stroke-linejoin="round"/>');
+    out.push('<polygon points="' + pointsAttr(afterVals) + '" fill="url(#rf-' + uid + ')" ' +
+      'stroke="url(#rs-' + uid + ')" stroke-width="2.4" stroke-linejoin="round"/>');
 
     // dots
     afterVals.forEach(function (v, i) {
       var p = polar((RADAR.R * v) / 5, angles[i]);
       out.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) +
-        '" r="3.6" fill="#fffdf8" stroke="#4f6b57" stroke-width="1.8"/>');
+        '" r="4" fill="#fff" stroke="#8B6CF6" stroke-width="2.4"/>');
     });
 
     // labels
     SKILLS.forEach(function (s, i) {
-      var p = polar(RADAR.R + 28, angles[i]);
+      var p = polar(RADAR.R + 30, angles[i]);
       var anchor = p[0] > RADAR.cx + 8 ? 'start' : (p[0] < RADAR.cx - 8 ? 'end' : 'middle');
       var isTop = p[1] < RADAR.cy - 60;
-      var baseY = isTop ? p[1] - 6 : p[1] + 6;
+      var baseY = isTop ? p[1] - 6 : p[1] + 5;
       out.push('<text x="' + p[0].toFixed(1) + '" y="' + baseY.toFixed(1) + '" text-anchor="' + anchor +
         '" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12.5" ' +
-        'font-weight="600" fill="#3d4657">' + esc(s.ko) + '</text>');
-      out.push('<text x="' + p[0].toFixed(1) + '" y="' + (baseY + 12).toFixed(1) + '" text-anchor="' + anchor +
-        '" font-family="Iowan Old Style, Georgia, serif" font-size="9.5" letter-spacing=".9" ' +
-        'fill="#78808f">' + esc(s.en.toUpperCase()) + '</text>');
+        'font-weight="700" fill="#4A4168">' + esc(s.ko) + '</text>');
+      out.push('<text x="' + p[0].toFixed(1) + '" y="' + (baseY + 11.5).toFixed(1) + '" text-anchor="' + anchor +
+        '" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="8" ' +
+        'font-weight="700" letter-spacing=".8" fill="#A79FC0">' + esc(s.en.toUpperCase()) + '</text>');
     });
 
     out.push('</svg>');
     return out.join('');
   }
 
-  function radarCard(student, opts) {
-    opts = opts || {};
-    var after = opts.after;
-    var before = opts.before;
+  function radarCard(opts) {
+    var after = opts.after || {};
+    var before = opts.before || null;
+    var avg = avgOf(SKILLS.map(function (s) { return Number(after[s.key] || 0); }));
+
     return '' +
-      '<div class="card radar-card">' +
-      '  <div class="radar-title">' +
-      '    <h4>' + esc(opts.titleKo || '5대 영역') + ' <em>' + esc(opts.titleEn || 'Five core skills') + '</em></h4>' +
-      '    <span>' + esc(opts.scale || '1 — 5') + '</span>' +
-      '  </div>' +
-      '  <div class="radar-wrap">' + radarSVG(after, before) + '</div>' +
+      '<div class="card radar">' +
+      '  <div class="radar-head"><h3>' + esc(opts.titleKo || '오각형 진단') + '</h3>' +
+      '    <span>' + esc(opts.titleEn || 'Five core skills') + '</span></div>' +
+      '  <div class="radar-body">' + radarSVG(after, before, { uid: opts.uid }) + '</div>' +
       '  <div class="radar-legend">' +
       (before ? '<span><i class="before"></i>' + esc(opts.beforeLabel || '첫 수업') + '</span>' : '') +
       '    <span><i class="after"></i>' + esc(opts.afterLabel || '현재') + '</span>' +
       '  </div>' +
-      (opts.summary ? '  <div class="radar-summary"><p>' + esc(ko(opts.summary)) +
+      (opts.summary ? '  <div class="radar-summary"><span class="k">Summary</span><p>' + esc(ko(opts.summary)) +
         (en(opts.summary) ? '<span class="en">' + esc(en(opts.summary)) + '</span>' : '') + '</p></div>' : '') +
+      '  <div class="radar-foot">' +
+      '    <div class="l"><b>Average</b>' + esc(opts.footLabel || '5개 영역 평균') + '</div>' +
+      '    <div class="r">' + avg + '<small> / 5</small></div>' +
+      '  </div>' +
+      '</div>';
+  }
+
+  /* ---------------- skill bars ---------------- */
+
+  function barRow(sk, opts) {
+    var after = Number((opts.after || {})[sk.key] || 0);
+    var before = opts.before ? Number(opts.before[sk.key] || 0) : null;
+    var pct = Math.max(0, Math.min(100, (after / 5) * 100));
+    var note = opts.notes ? opts.notes[sk.key] : null;
+    var diff = before === null ? 0 : after - before;
+
+    return '' +
+      '<div class="bar-row">' +
+      '  <div class="bar-lb"><b>' + esc(sk.ko) + '</b><span>' + esc(sk.en) + '</span></div>' +
+      '  <div class="bar-track">' +
+      (before !== null ? '<span class="bar-was" style="left:' + ((before / 5) * 100).toFixed(1) + '%"></span>' : '') +
+      '    <span class="bar-fill" style="width:' + pct.toFixed(1) + '%"></span>' +
+      '    <span class="bar-knob" style="left:' + pct.toFixed(1) + '%"></span>' +
+      '  </div>' +
+      '  <div class="bar-score"><b>' + after + '</b><i>/5</i>' +
+      (diff > 0 ? '<span class="delta">+' + diff + '</span>' : '') +
+      '  </div>' +
+      (note ? '  <p class="bar-note">' + esc(ko(note)) +
+        (en(note) ? '<span class="en">' + esc(en(note)) + '</span>' : '') + '</p>' : '') +
+      '</div>';
+  }
+
+  function barsCard(opts) {
+    var rows = SKILLS.map(function (sk) {
+      return barRow(sk, { after: opts.after, before: opts.before, notes: opts.notes });
+    }).join('');
+
+    var values = SKILLS.map(function (sk) { return Number((opts.after || {})[sk.key] || 0); });
+    var avg = avgOf(values);
+    var footTitle, footText, chip;
+
+    if (opts.before) {
+      var diffs = SKILLS.map(function (sk) {
+        return Number((opts.after || {})[sk.key] || 0) - Number(opts.before[sk.key] || 0);
+      });
+      var maxDiff = Math.max.apply(null, diffs);
+      var topNames = SKILLS.filter(function (sk, i) { return diffs[i] === maxDiff; })
+        .map(function (sk) { return sk.ko; }).join(' · ');
+      var avgDiff = diffs.reduce(function (a, b) { return a + b; }, 0) / (diffs.length || 1);
+      footTitle = maxDiff > 0 ? '가장 크게 오른 영역' : '이번 분기 기록';
+      footText = maxDiff > 0 ? topNames + ' +' + maxDiff + '점' : '다섯 영역이 같은 점수로 이어졌어요.';
+      chip = '평균 ' + (avgDiff > 0 ? '+' : '') + avgDiff.toFixed(1);
+    } else {
+      var maxScore = Math.max.apply(null, values);
+      var bestNames = SKILLS.filter(function (sk) { return Number((opts.after || {})[sk.key] || 0) === maxScore; })
+        .map(function (sk) { return sk.ko; }).join(' · ');
+      footTitle = '가장 단단한 영역';
+      footText = bestNames + ' ' + maxScore + '점';
+      chip = '평균 ' + avg;
+    }
+
+    return '' +
+      '<div class="card bars">' +
+      '  <div class="bars-head">' +
+      '    <div class="legend">' +
+      (opts.before ? '<span class="lg"><i class="sw now"></i>지금</span>' +
+        '<span class="lg"><i class="sw was"></i>' + esc(opts.beforeLabel || '이전') + '</span>' : '') +
+      '      <span class="lg"><b class="avg">' + esc(chip) + '</b></span>' +
+      '    </div>' +
+      '    <span class="bars-scale">' + esc(opts.scale || '1점 · 아직 낯섦 — 5점 · 자연스러움') + '</span>' +
+      '  </div>' +
+      rows +
+      '  <div class="bars-foot">' +
+      '    <span class="bf-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M4 17l6-6 4 4 6-7" stroke="#8B6CF6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M15 8h5v5" stroke="#8B6CF6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+      '    <div class="bf-t"><b>' + esc(footTitle) + '</b><p>' + esc(footText) + '</p></div>' +
+      '    <span class="bf-chip">' + esc(chip) + '</span>' +
+      '  </div>' +
       '</div>';
   }
 
@@ -169,32 +279,43 @@
 
   function renderProfile(s) {
     var lv = levelName(s.level);
-    var pips = '';
-    for (var i = 1; i <= 5; i++) {
-      var cls = i < s.level ? 'on' : (i === s.level ? 'on now' : '');
-      pips += '<i class="' + cls + '"></i>';
-    }
+    var months = monthsSince(s.startedAt, DATA.updatedAt);
+    var koName = ko(s.name) || s.name.en || s.code;
+
     profileEl.innerHTML = '' +
-      '<div>' +
-      '  <p class="eyebrow"><span class="dot"></span>Student report · ' + esc(yearsOf([s.startedAt, DATA.updatedAt])) + '</p>' +
-      '  <h1 class="student-name">' + esc(s.name.en) + '<span class="ko">' + esc(s.name.ko) + '</span></h1>' +
-      '  <div class="profile-tags">' +
-      '    <span class="goal-chip">' + esc(ko(s.goal)) + (en(s.goal) ? '<span class="en">' + esc(en(s.goal)) + '</span>' : '') + '</span>' +
-      '    <span class="native-tag">' + esc(ko(s.native)) + ' · ' + esc(en(s.native)) + '</span>' +
+      '<div class="hero-top">' +
+      '  <span class="pill"><span class="dot" aria-hidden="true"></span>Student report · ' +
+        esc(yearsOf([s.startedAt, DATA.updatedAt])) + '</span>' +
+      '  <span class="upd">업데이트 ' + esc(fmtDate(DATA.updatedAt)) + '</span>' +
+      '</div>' +
+      '<h1 class="student-name">안녕하세요, <span class="grad-txt">' + esc(koName) + '</span> 님' +
+        (s.name.en ? '<span class="ko">' + esc(s.name.en) + '</span>' : '') + '</h1>' +
+      '<p class="hero-sub"><b>' + months + '개월</b> 동안 <b>' + esc(s.totalLessons) + '번</b>의 수업을 함께했어요. ' +
+        '지금은 <b>' + esc(lv.ko) + ' · Lv.' + esc(s.level) + '</b> 단계입니다.</p>' +
+      '<div class="profile-row">' +
+      '  <span class="avatar" aria-hidden="true"><i>' + esc(initials(s)) + '</i></span>' +
+      '  <div class="profile-id">' +
+      '    <div class="p-tags">' +
+      (ko(s.goal) ? '<span class="tag">' + esc(ko(s.goal)) + '</span>' : '') +
+      (ko(s.native) ? '<span class="tag">' + esc(ko(s.native)) + '</span>' : '') +
+      (ko(s.lessonFormat) ? '<span class="tag">' + esc(ko(s.lessonFormat)) + '</span>' : '') +
+      '    </div>' +
+      '    <div class="level-gauge" role="img" aria-label="레벨 ' + esc(s.level) + ' / 5">' +
+      '      <span class="gauge-track"><i style="width:' + ((Number(s.level) / 5) * 100).toFixed(0) + '%"></i></span>' +
+      '      <span class="gauge-label">Lv.' + esc(s.level) + ' ' + esc(lv.ko) + ' <em>/ 5</em></span>' +
+      '    </div>' +
       '  </div>' +
-      '  <div class="profile-meta">' +
-      '    <span>누적 수업 <b>' + esc(s.totalLessons) + '회</b></span>' +
-      '    <span>' + esc(ko(s.lessonFormat)) + '</span>' +
-      '    <span>시작 ' + esc(fmtDate(s.startedAt)) + '</span>' +
-      '    <span>담당 ' + esc(ko(s.teacher)) + '</span>' +
+      '  <div class="p-stats">' +
+      '    <div class="p-stat"><b>' + esc(s.totalLessons) + '</b><span>수업</span></div>' +
+      '    <div class="p-stat"><b>' + esc(s.level) + '</b><span>레벨</span></div>' +
+      '    <div class="p-stat"><b>' + months + '</b><span>개월</span></div>' +
       '  </div>' +
       '</div>' +
-      '<aside class="level-card">' +
-      '  <p class="lbl">현재 레벨 · Current level</p>' +
-      '  <div class="level-line"><span class="lv">Lv.' + esc(s.level) + '<em>/5</em></span>' +
-      '    <span class="level-name">' + esc(lv.ko) + '<em>' + esc(lv.en) + '</em></span></div>' +
-      '  <div class="pips" aria-label="레벨 ' + esc(s.level) + ' / 5">' + pips + '</div>' +
-      '</aside>';
+      '<div class="profile-meta">' +
+      '  <span>시작 <b>' + esc(fmtDate(s.startedAt)) + '</b></span>' +
+      '  <span>담당 <b>' + esc(ko(s.teacher)) + '</b></span>' +
+      '  <span>수업 <b>' + esc(ko(s.lessonFormat)) + '</b></span>' +
+      '</div>';
   }
 
   /* ---------------- tab shell ---------------- */
@@ -235,11 +356,11 @@
 
   /* ---------------- report heads ---------------- */
 
-  function repHead(num, titleKo, titleEn, s, meta) {
+  function repHead(num, titleKo, titleEn, meta) {
     return '' +
       '<div class="rep-head">' +
       '  <div>' +
-      '    <p class="rep-kicker"><b>' + num + '</b> &nbsp;·&nbsp; ' + esc(titleEn) + ' report</p>' +
+      '    <p class="rep-kicker"><b>' + num + '</b> · ' + esc(titleEn.toUpperCase()) + ' report</p>' +
       '    <h2>' + esc(titleKo) + ' <em>' + esc(titleEn) + '</em></h2>' +
       '  </div>' +
       '  <div class="rep-when"><b>' + esc(meta.session) + '</b>' + esc(meta.date) + '</div>' +
@@ -262,45 +383,30 @@
     var d = s.diagnostic;
     panel.classList.toggle('is-pending', !d);
     if (!d) {
-      panel.innerHTML = repHead('01', '첫 수업 진단', 'Diagnostic', s, { session: '준비 중', date: '' }) +
+      panel.innerHTML = repHead('01', '첫 수업 진단', 'Diagnostic', { session: '준비 중', date: '' }) +
         pendingPanel('01', '진단 리포트가 아직 없어요',
           '첫 수업이 끝나면 이 자리에 다섯 영역의 진단과 4주 플랜이 열립니다.',
           'The first diagnostic opens here after your first lesson.');
       return;
     }
 
-    var skillRows = SKILLS.map(function (sk) {
-      var score = Number((d.scores || {})[sk.key] || 0);
-      var c = (d.comments || {})[sk.key] || {};
-      return '' +
-        '<div class="skill-row">' +
-        '  <span class="score-badge s' + score + '">' + score + '</span>' +
-        '  <div>' +
-        '    <div class="skill-name"><b>' + esc(sk.ko) + '</b><span>' + esc(sk.en) + '</span></div>' +
-        '    <p class="skill-comment">' + esc(ko(c)) + (en(c) ? '<span class="en">' + esc(en(c)) + '</span>' : '') + '</p>' +
-        '  </div>' +
-        '</div>';
-    }).join('');
-
     var utters = (d.utterances || []).map(function (u) {
       return '' +
-        '<div class="utter-wrap">' +
-        '<article class="utter">' +
-        '  <div class="utter-side before">' +
-        '    <div class="utter-tag"><span class="dot"></span>학생이 한 말 · Before</div>' +
-        '    <p class="utter-q">' + esc(u.student) + '</p>' +
-        (u.studentEn ? '<p class="utter-en">' + esc(u.studentEn) + '</p>' : '') +
-        '    <span class="utter-arrow" aria-hidden="true">→</span>' +
+        '<article class="fx">' +
+        '  <div class="side">' +
+        '    <span class="stag"><span class="b"></span>Before · 학생이 한 말</span>' +
+        '    <p class="ss">' + esc(u.student) + '</p>' +
+        (u.studentEn ? '<p class="se">' + esc(u.studentEn) + '</p>' : '') +
         '  </div>' +
-        '  <div class="utter-side after">' +
-        '    <div class="utter-tag"><span class="dot"></span>' + esc(ko(s.teacher)) + ' 교정 · After</div>' +
-        '    <p class="utter-q">' + esc(u.teacher) + '</p>' +
-        (u.teacherEn ? '<p class="utter-en">' + esc(u.teacherEn) + '</p>' : '') +
-        '  </div>' +
-        '</article>' +
-        (u.note ? '<div class="why"><span class="lbl">Why</span><p>' + esc(ko(u.note)) +
+        '  <div class="arw" aria-hidden="true"><span>' + ARROW + '</span></div>' +
+        '  <div class="side aft">' +
+        '    <span class="stag aft"><span class="b"></span>After · ' + esc(ko(s.teacher)) + ' 교정</span>' +
+        '    <p class="ss"><span class="hl">' + esc(u.teacher) + '</span></p>' +
+        (u.teacherEn ? '<p class="se">' + esc(u.teacherEn) + '</p>' : '') +
+        (u.note ? '<div class="snote"><span class="w">Why</span><p>' + esc(ko(u.note)) +
           (en(u.note) ? '<span class="en">' + esc(en(u.note)) + '</span>' : '') + '</p></div>' : '') +
-        '</div>';
+        '  </div>' +
+        '</article>';
     }).join('');
 
     var plan = (d.plan || []).map(function (p) {
@@ -313,30 +419,32 @@
     }).join('');
 
     panel.innerHTML = '' +
-      repHead('01', '첫 수업 진단', 'Diagnostic', s, {
+      repHead('01', '첫 수업 진단', 'Diagnostic', {
         session: ko(d.session) + ' · ' + en(d.session),
         date: fmtDate(d.date)
       }) +
 
       '<div class="block">' +
-      '  <div class="block-head"><h3>다섯 영역 진단 <em>Five core skills</em></h3>' +
-      '    <p>1점 · 아직 낯섦 &nbsp;/&nbsp; 5점 · 자연스러움</p></div>' +
+      '  <div class="block-head"><h3>다섯 영역 진단 <em>Five core skills</em></h3></div>' +
       '  <div class="split">' +
-      radarCard(s, { after: d.scores, titleKo: '첫 수업 진단', titleEn: 'Diagnostic', afterLabel: '진단 점수 · 1회차', summary: d.summary }) +
-      '    <div class="card skill-list">' + skillRows + '</div>' +
+      barsCard({ after: d.scores, notes: d.comments }) +
+      radarCard({
+        after: d.scores, titleKo: '오각형 진단', titleEn: 'Radar', uid: 'diag',
+        afterLabel: '진단 점수', footLabel: '5개 영역 평균', summary: d.summary
+      }) +
       '  </div>' +
       '</div>' +
 
       '<div class="block">' +
-      '  <div class="block-head"><h3>오늘의 Before 문장 <em>Your words, corrected</em></h3>' +
+      '  <div class="block-head"><h3>Before &amp; After <em>Your words, corrected</em></h3>' +
       '    <p>수업 중 실제로 하신 말 ' + (d.utterances || []).length + '개</p></div>' +
-      utters +
+      '  <div class="fixes glass">' + utters + '</div>' +
       '</div>' +
 
       '<div class="block">' +
       '  <div class="block-head"><h3>오늘의 강점 <em>What already works</em></h3></div>' +
-      '  <div class="strength">' +
-      '    <p class="eyebrow">Strength · 01</p>' +
+      '  <div class="strength glass">' +
+      '    <span class="badge">Strength · 01</span>' +
       '    <h4>' + esc(ko((d.strength || {}).title)) + '<em>' + esc(en((d.strength || {}).title)) + '</em></h4>' +
       '    <p>' + esc(ko((d.strength || {}).body)) + '</p>' +
       '    <p class="en">' + esc(en((d.strength || {}).body)) + '</p>' +
@@ -346,7 +454,7 @@
       '<div class="block">' +
       '  <div class="block-head"><h3>4주 맞춤 플랜 <em>Four-week plan</em></h3>' +
       '    <p>첫 4주는 말문을 여는 데 집중합니다</p></div>' +
-      '  <div class="plan">' + plan + '</div>' +
+      '  <div class="plan glass">' + plan + '</div>' +
       '</div>';
   }
 
@@ -357,7 +465,7 @@
     var m = s.monthly;
     panel.classList.toggle('is-pending', !m);
     if (!m) {
-      panel.innerHTML = repHead('02', '한 달 리포트', 'Monthly', s, { session: '준비 중', date: '' }) +
+      panel.innerHTML = repHead('02', '한 달 리포트', 'Monthly', { session: '준비 중', date: '' }) +
         pendingPanel('02', '한 달 리포트는 아직 준비 중이에요',
           '수업이 한 달쯤 쌓이면 첫 달의 문장 비교와 이번 달 표현이 이 자리에 열립니다.',
           'This opens once a month of lessons is on record — with before-and-after sentences and the month’s expressions.');
@@ -365,7 +473,7 @@
     }
 
     var stats = (m.stats || []).map(function (st) {
-      return '<div class="stat"><b>' + esc(st.value) + '</b><span>' + esc(ko(st.label)) +
+      return '<div class="stat-card glass"><b>' + esc(st.value) + '</b><span>' + esc(ko(st.label)) +
         (en(st.label) ? '<em>' + esc(en(st.label)) + '</em>' : '') + '</span></div>';
     }).join('');
 
@@ -374,26 +482,24 @@
 
     var compares = (m.compare || []).map(function (c) {
       return '' +
-        '<article class="compare">' +
-        '  <div class="col before">' +
-        '    <div class="col-label">' + esc(beforeMonth) + ' · Before</div>' +
-        '    <blockquote>' + esc(c.before) + '</blockquote>' +
+        '<article class="fx">' +
+        '  <div class="side">' +
+        '    <span class="stag"><span class="b"></span>Before' + (beforeMonth ? ' · ' + esc(beforeMonth) : '') + '</span>' +
+        '    <p class="ss">' + esc(c.before) + '</p>' +
         '  </div>' +
-        '  <div class="mid" aria-hidden="true">' +
-        '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '  <div class="arw" aria-hidden="true"><span>' + ARROW + '</span></div>' +
+        '  <div class="side aft">' +
+        '    <span class="stag aft"><span class="b"></span>After' + (afterMonth ? ' · ' + esc(afterMonth) : '') + '</span>' +
+        '    <p class="ss"><span class="hl">' + esc(c.after) + '</span></p>' +
+        (c.note ? '<div class="snote"><span class="w">Why</span><p>' + esc(ko(c.note)) +
+          (en(c.note) ? '<span class="en">' + esc(en(c.note)) + '</span>' : '') + '</p></div>' : '') +
         '  </div>' +
-        '  <div class="col after">' +
-        '    <div class="col-label">' + esc(afterMonth) + ' · After</div>' +
-        '    <blockquote>' + esc(c.after) + '</blockquote>' +
-        '  </div>' +
-        (c.note ? '<p class="compare-note">' + esc(ko(c.note)) +
-          (en(c.note) ? '<span class="en">' + esc(en(c.note)) + '</span>' : '') + '</p>' : '') +
         '</article>';
     }).join('');
 
     var mastered = (m.mastered || []).map(function (mc) {
       return '' +
-        '<div class="m-card">' +
+        '<div class="m-card glass">' +
         '  <p class="m-expr">' + esc(mc.expression) + '</p>' +
         '  <p class="m-mean">' + esc(ko(mc.meaning)) +
         (en(mc.meaning) ? '<span class="en">' + esc(en(mc.meaning)) + '</span>' : '') + '</p>' +
@@ -403,7 +509,7 @@
 
     var missions = (m.missions || []).map(function (ms, i) {
       return '' +
-        '<div class="mission">' +
+        '<div class="mission glass">' +
         '  <span class="no">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
         '  <div><h4>' + esc(ko(ms.title)) + (en(ms.title) ? '<em>' + esc(en(ms.title)) + '</em>' : '') + '</h4>' +
         '  <p>' + esc(ko(ms.body)) + (en(ms.body) ? '<span class="en">' + esc(en(ms.body)) + '</span>' : '') + '</p></div>' +
@@ -411,20 +517,20 @@
     }).join('');
 
     panel.innerHTML = '' +
-      repHead('02', '한 달 리포트', 'Monthly', s, {
+      repHead('02', '한 달 리포트', 'Monthly', {
         session: ko(m.session) + ' · ' + en(m.session),
         date: fmtDate(m.date)
       }) +
 
       '<div class="block">' +
       '  <div class="block-head"><h3>이번 달 기록 <em>This month</em></h3></div>' +
-      '  <div class="stats">' + stats + '</div>' +
+      '  <div class="stat-cards">' + stats + '</div>' +
       '</div>' +
 
       '<div class="block">' +
-      '  <div class="block-head"><h3>Before → After <em>One month apart</em></h3>' +
+      '  <div class="block-head"><h3>Before &amp; After <em>One month apart</em></h3>' +
       '    <p>첫 수업의 문장이 한 달 뒤 어떻게 달라졌는지</p></div>' +
-      compares +
+      '  <div class="fixes glass">' + compares + '</div>' +
       '</div>' +
 
       '<div class="block">' +
@@ -446,7 +552,7 @@
     var q = s.quarterly;
     panel.classList.toggle('is-pending', !q);
     if (!q) {
-      panel.innerHTML = repHead('03', '분기 리포트', 'Quarterly', s, { session: '준비 중', date: '' }) +
+      panel.innerHTML = repHead('03', '분기 리포트', 'Quarterly', { session: '준비 중', date: '' }) +
         pendingPanel('03', '분기 리포트는 아직 준비 중이에요',
           '세 달의 수업이 쌓이면 첫 수업과 지금을 겹쳐 놓은 성장 그래프가 이 자리에 열립니다.',
           'This opens after three months of lessons, with the first and latest scores overlaid.');
@@ -456,24 +562,8 @@
     var before = s.diagnostic ? s.diagnostic.scores : null;
     var after = q.scores || {};
 
-    var deltas = SKILLS.map(function (sk) {
-      var b = Number((before || {})[sk.key] || 0);
-      var a = Number(after[sk.key] || 0);
-      var diff = a - b;
-      return '' +
-        '<div class="delta-row">' +
-        '  <span class="delta-name">' + esc(sk.ko) + '<em>' + esc(sk.en) + '</em></span>' +
-        '  <span class="delta-track" aria-hidden="true">' +
-        '    <i style="width:' + ((b / 5) * 100).toFixed(0) + '%"></i>' +
-        '    <b style="width:' + ((a / 5) * 100).toFixed(0) + '%"></b>' +
-        '  </span>' +
-        '  <span class="delta-num"><span class="from">' + b + '</span>→<span class="to">' + a + '</span>' +
-        (diff > 0 ? '<span class="up">+' + diff + '</span>' : '') + '</span>' +
-        '</div>';
-    }).join('');
-
     var totals = (q.totals || []).map(function (t) {
-      return '<div class="total"><b>' + esc(t.value) + '</b><span>' + esc(ko(t.label)) +
+      return '<div class="total glass"><b>' + esc(t.value) + '</b><span>' + esc(ko(t.label)) +
         (en(t.label) ? '<em>' + esc(en(t.label)) + '</em>' : '') + '</span></div>';
     }).join('');
 
@@ -486,15 +576,17 @@
 
     var roadmap = (q.roadmap || []).map(function (r) {
       return '' +
-        '<div class="road-row">' +
-        '  <div class="road-when">' + esc(ko(r.period)) + '<em>' + esc(en(r.period)) + '</em></div>' +
-        '  <div><h4>' + esc(ko(r.title)) + '</h4>' +
-        '  <p>' + esc(ko(r.body)) + (en(r.body) ? '<span class="en">' + esc(en(r.body)) + '</span>' : '') + '</p></div>' +
+        '<div class="road glass">' +
+        '  <p class="p">' + esc(ko(r.period)) + (en(r.period) ? ' · ' + esc(en(r.period)) : '') + '</p>' +
+        '  <h4>' + esc(ko(r.title)) + '</h4>' +
+        '  <p>' + esc(ko(r.body)) + (en(r.body) ? '<span class="en">' + esc(en(r.body)) + '</span>' : '') + '</p>' +
         '</div>';
     }).join('');
 
+    var beforeLabel = s.diagnostic ? monthLabel(s.diagnostic.date) : '첫 수업';
+
     panel.innerHTML = '' +
-      repHead('03', '분기 리포트', 'Quarterly', s, {
+      repHead('03', '분기 리포트', 'Quarterly', {
         session: ko(q.session) + ' · ' + en(q.session),
         date: fmtDate(q.date)
       }) +
@@ -503,11 +595,11 @@
       '  <div class="block-head"><h3>3개월 성장 <em>Three months, overlaid</em></h3>' +
       '    <p>첫 수업 점수와 지금 점수</p></div>' +
       '  <div class="split">' +
-      radarCard(s, {
-        after: after, before: before,
-        titleKo: '성장 비교', titleEn: 'Growth', beforeLabel: '첫 수업', afterLabel: '3개월 후'
+      barsCard({ after: after, before: before, beforeLabel: beforeLabel + ' 점수' }) +
+      radarCard({
+        after: after, before: before, titleKo: '성장 레이더', titleEn: 'Growth', uid: 'quart',
+        beforeLabel: beforeLabel, afterLabel: '지금', footLabel: '지금 5개 영역 평균'
       }) +
-      '    <div class="card delta-list">' + deltas + '</div>' +
       '  </div>' +
       '</div>' +
 
@@ -518,7 +610,7 @@
 
       '<div class="block">' +
       '  <div class="block-head"><h3>3개월 요약 <em>The short version</em></h3></div>' +
-      '  <div class="summary">' + summaryKoHtml +
+      '  <div class="summary glass">' + summaryKoHtml +
       (summaryEnHtml ? '<div class="en-block">' + summaryEnHtml + '</div>' : '') +
       '  </div>' +
       '</div>' +
