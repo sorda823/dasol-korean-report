@@ -737,7 +737,7 @@
         : '') +
 
       '<div class="block">' +
-      '  <div class="block-head"><h3>Before &amp; After <em>One month apart</em></h3>' +
+      '  <div class="block-head"><h3>Before &amp; After <em>' + esc(m.compareHeadEn || 'One month apart') + '</em></h3>' +
       '    <p>' + esc(m.compareNote || '첫 수업의 문장이 한 달 뒤 어떻게 달라졌는지') + '</p></div>' +
       '  <div class="fixes glass">' + compares + '</div>' +
       '</div>' +

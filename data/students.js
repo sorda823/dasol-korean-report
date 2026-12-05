@@ -939,6 +939,7 @@ window.PORTAL_DATA = {
         beforeLabel: "1회차 · 12.04",
         afterLabel: "4회차 · 12.05",
         compareNote: "1회차의 문장이 4회차에 어떻게 달라졌는지",
+        compareHeadEn: "Lessons 1 → 4",
         missionsHead: { ko: "다음 5회차 미션", en: "Next lesson’s missions" },
         stats: [
           { value: "4", label: { ko: "통화 수업 (33분)", en: "calls (33 min)" } },
