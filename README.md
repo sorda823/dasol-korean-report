@@ -139,6 +139,41 @@ quarterly: {
   번호 대신 이름을 직접 적어도 됩니다: `{ fromKo: "중급 1", toKo: "중급 2" }`
 - `monthly` 에 적으면 한 달 리포트 맨 위에, `diagnostic` / `quarterly` 에 적으면 점수 카드 바로 위에 배너가 뜸니다.
 
+### 첫 수업 진단 강화 — 학습 타입 · 변화 타임라인 · 3분 미션
+
+`01 진단` 탭에는 첫 수업의 임팩트를 높이는 세 가지 카드가 있습니다. 모두 **선택 사항**이라, 적지 않으면 그 카드만 자동으로 숨겨집니다.
+
+```js
+diagnostic: {
+  ...,
+  // 1) 진단 맨 위 — 학습 타입 & 핵심 병목 처방
+  diagnosisHeadline: {
+    learnerType:  { ko: "아는 건 많은데, 말끝이 끊기는 타입", en: "Knows a lot — but pauses at sentence endings" },
+    bottleneck:   { ko: "딱 한 가지 병목 — 연결어미 (-아서 / -는데 / -지만)", en: "One bottleneck: connective endings" },
+    prescription: { ko: "처방 한 줄", en: "One-line prescription" }
+  },
+  // 2) 4주 플랜 아래 — 지금 → 4주 후 → 12주 후 (3단계 권장)
+  roadmap: [
+    { period: { ko: "지금 · 1회차", en: "Now · Lesson 1" },
+      title:  { ko: "지금 모습", en: "Where you are" },
+      body:   { ko: "한두 줄", en: "One or two lines" } },
+    { period: { ko: "4주 후 · 한 달", en: "In 4 weeks · One month" }, ... },
+    { period: { ko: "12주 후 · 분기", en: "In 12 weeks · A quarter" }, ... }
+  ],
+  // 3) 진단 맨 아래 — 첫 수업 3분 복습 미션 (steps 는 선택)
+  firstMission: {
+    title: { ko: "오늘의 3분 복습 미션", en: "Today’s three-minute review" },
+    body:  { ko: "무엇을 하면 되는지", en: "What to do" },
+    steps: [ { ko: "단계 1", en: "Step 1" }, { ko: "단계 2", en: "Step 2" } ]
+  }
+}
+```
+
+- `diagnosisHeadline` 이 없으면 기존 `summary` 한 줄이 같은 자리에 들어갑니다(레이더 카드의 요약은 중복되지 않게 숨겨짐). 둘 다 없으면 카드가 나오지 않습니다.
+- `roadmap` 은 2~4단계 모두 가능하고, 마지막 단계에 그라데이션 점이 찍힙니다.
+- `firstMission` 은 제목만 있어도 되고, `steps` 를 넣으면 체크리스트처럼 번호 없이 나열됩니다.
+- 인쇄(PDF)에서는 이 세 카드의 영문 설명과 안내 문구가 빠지고, 진단 리포트가 **앞뒤 2장**에 들어가도록 조판됩니다.
+
 ---
 
 ## 3. 리포트 인쇄 / PDF로 보내기

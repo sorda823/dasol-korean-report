@@ -430,6 +430,117 @@
       '</div>';
   }
 
+  /* ---------------- diagnostic: first-lesson impact ---------------- */
+
+  /* 학습 타입 & 핵심 병목 처방 카드.
+     diagnosisHeadline 이 없으면 summary 한 줄로 자연스럽게 대신하고(레이더 카드의
+     요약은 중복되지 않게 숨김), 둘 다 없으면 카드 자체를 그리지 않는다. */
+  function diagHero(d) {
+    var h = d.diagnosisHeadline || {};
+    var type = h.learnerType;
+    var bn = h.bottleneck;
+    var rx = h.prescription;
+    var hasH = !!(ko(type) || en(type) || ko(bn) || en(bn) || ko(rx) || en(rx));
+
+    if (!hasH) {
+      if (!ko(d.summary) && !en(d.summary)) return { html: '', usedSummary: false };
+      return {
+        usedSummary: true,
+        html: '' +
+          '<section class="card dxhero is-fallback" aria-label="첫 수업 진단 요약">' +
+          '  <p class="dxhero-k"><span class="dx-dot" aria-hidden="true"></span>Diagnosis · 첫 수업 한 줄 진단</p>' +
+          '  <p class="dxhero-lead">' + esc(ko(d.summary)) + '</p>' +
+          (en(d.summary) ? '  <p class="dxhero-lead en">' + esc(en(d.summary)) + '</p>' : '') +
+          '</section>'
+      };
+    }
+
+    var cells = '';
+    if (ko(bn) || en(bn)) {
+      cells += '' +
+        '<div class="dxcell is-bn">' +
+        '  <p class="dxlab">핵심 병목 <em>Bottleneck</em></p>' +
+        (ko(bn) ? '<p class="dxcell-t">' + esc(ko(bn)) + '</p>' : '') +
+        (en(bn) ? '<p class="dxcell-en">' + esc(en(bn)) + '</p>' : '') +
+        '</div>';
+    }
+    if (ko(rx) || en(rx)) {
+      cells += '' +
+        '<div class="dxcell is-rx">' +
+        '  <p class="dxlab">처방 <em>Prescription</em></p>' +
+        (ko(rx) ? '<p class="dxcell-t">' + esc(ko(rx)) + '</p>' : '') +
+        (en(rx) ? '<p class="dxcell-en">' + esc(en(rx)) + '</p>' : '') +
+        '</div>';
+    }
+
+    return {
+      usedSummary: false,
+      html: '' +
+        '<section class="card dxhero" aria-label="학습 타입과 핵심 병목">' +
+        (ko(type) || en(type)
+          ? '  <div class="dxhero-head">' +
+            '    <p class="dxhero-k"><span class="dx-dot" aria-hidden="true"></span>Learning type · 학습 타입</p>' +
+            (ko(type) ? '    <h3 class="dxhero-type">' + esc(ko(type)) + '</h3>' : '') +
+            (en(type) ? '    <p class="dxhero-type-en">' + esc(en(type)) + '</p>' : '') +
+            '  </div>'
+          : '') +
+        (cells ? '  <div class="dxhero-grid' + (cells.indexOf('is-bn') < 0 || cells.indexOf('is-rx') < 0 ? ' is-single' : '') + '">' + cells + '</div>' : '') +
+        '</section>'
+    };
+  }
+
+  /* 지금 → 4주 후 → 12주 후 기대 변화 타임라인 */
+  function diagRoadmap(road) {
+    var items = (road || []).filter(function (r) {
+      return r && (ko(r.period) || en(r.period) || ko(r.title) || ko(r.body));
+    });
+    if (!items.length) return '';
+
+    var rows = items.map(function (r, i) {
+      var cls = 'tl-i' + (i === 0 ? ' is-now' : '') +
+        (items.length > 1 && i === items.length - 1 ? ' is-goal' : '');
+      return '' +
+        '<li class="' + cls + '">' +
+        '  <p class="tl-when">' + esc(ko(r.period)) +
+        (en(r.period) ? '<em>' + esc(en(r.period)) + '</em>' : '') + '</p>' +
+        (ko(r.title) ? '  <h4>' + esc(ko(r.title)) + '</h4>' : '') +
+        (ko(r.body) ? '  <p>' + esc(ko(r.body)) +
+          (en(r.body) ? '<span class="en">' + esc(en(r.body)) + '</span>' : '') + '</p>' : '') +
+        '</li>';
+    }).join('');
+
+    return '' +
+      '<div class="block">' +
+      '  <div class="block-head"><h3>지금 → 4주 후 → 12주 후 <em>What changes, and when</em></h3>' +
+      '    <p>다솔 쌤과 배우면 달라지는 것</p></div>' +
+      '  <div class="card timeline"><ol class="tl">' + rows + '</ol></div>' +
+      '</div>';
+  }
+
+  /* 첫 수업 3분 복습 미션 박스 */
+  function diagMission(m) {
+    if (!m) return '';
+    var steps = (m.steps || []).filter(function (st) { return st && (ko(st) || en(st)); })
+      .map(function (st) {
+        return '<li><span class="mt-chk" aria-hidden="true"></span><span class="mt-st">' + esc(ko(st)) +
+          (en(st) ? '<em>' + esc(en(st)) + '</em>' : '') + '</span></li>';
+      }).join('');
+    if (!ko(m.title) && !ko(m.body) && !steps) return '';
+
+    return '' +
+      '<div class="card missiontoday" role="note">' +
+      '  <span class="mt-ic" aria-hidden="true"><b>3</b><i>MIN</i></span>' +
+      '  <div class="mt-body">' +
+      '    <p class="mt-k">Mission · 다음 수업 전까지</p>' +
+      (ko(m.title) ? '    <h4>' + esc(ko(m.title)) + '</h4>' : '') +
+      (ko(m.body) ? '    <p class="mt-p">' + esc(ko(m.body)) +
+        (en(m.body) ? '<span class="en">' + esc(en(m.body)) + '</span>' : '') + '</p>' : '') +
+      (steps ? '    <ul class="mt-steps">' + steps + '</ul>' : '') +
+      '  </div>' +
+      (ko(m.tag) ? '  <span class="mt-tag">' + esc(ko(m.tag)) + '</span>' : '') +
+      '</div>';
+  }
+
   /* ---------------- diagnostic ---------------- */
 
   function renderDiagnostic(s) {
@@ -463,6 +574,8 @@
         '</article>';
     }).join('');
 
+    var hero = diagHero(d);
+
     var plan = (d.plan || []).map(function (p) {
       return '' +
         '<div class="plan-row">' +
@@ -478,6 +591,8 @@
         date: fmtDate(d.date)
       }) +
 
+      hero.html +
+
       '<div class="block">' +
       '  <div class="block-head"><h3>다섯 영역 진단 <em>Five core skills</em></h3></div>' +
       levelUpBanner(d) +
@@ -485,7 +600,8 @@
       barsCard({ after: d.scores, notes: d.comments, stage: stageOf(s, d) }) +
       radarCard({
         after: d.scores, titleKo: '오각형 진단', titleEn: 'Radar', uid: 'diag',
-        afterLabel: '진단 점수', footLabel: '5개 영역 평균', summary: d.summary,
+        afterLabel: '진단 점수', footLabel: '5개 영역 평균',
+        summary: hero.usedSummary ? null : d.summary,
         stage: stageOf(s, d)
       }) +
       '  </div>' +
@@ -511,7 +627,10 @@
       '  <div class="block-head"><h3>4주 맞춤 플랜 <em>Four-week plan</em></h3>' +
       '    <p>첫 4주는 말문을 여는 데 집중합니다</p></div>' +
       '  <div class="plan glass">' + plan + '</div>' +
-      '</div>';
+      '</div>' +
+
+      diagRoadmap(d.roadmap) +
+      diagMission(d.firstMission);
   }
 
   /* ---------------- monthly ---------------- */

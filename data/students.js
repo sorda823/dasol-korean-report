@@ -19,6 +19,30 @@
        (번호 대신 이름을 직접 적어도 됩니다: { fromKo: "중급 1", toKo: "중급 2" })
      · 아무것도 적지 않으면 학생의 현재 level 기준으로 표시됩니다.
 
+   ★ 첫 수업 임팩트 3종 (진단 탭 전용, 모두 선택)
+     · diagnosisHeadline : 진단 맨 위 ‘학습 타입 & 핵심 병목 처방’ 카드
+       없으면 summary 가 그 자리에 대신 들어가고, 둘 다 없으면 카드가 숨겨집니다.
+     · roadmap : 지금 → 4주 후 → 12주 후 변화 타임라인 (3단계 권장)
+     · firstMission : 진단 맨 아래 3분 복습 미션 박스 (steps 는 선택)
+
+       diagnosisHeadline: {
+         learnerType:  { ko: "아는 건 많은데 말끝이 끊기는 타입", en: "Knows a lot, pauses at sentence endings" },
+         bottleneck:   { ko: "딱 한 가지 병목 — 연결어미", en: "One bottleneck: connective endings" },
+         prescription: { ko: "한 줄 처방", en: "One-line prescription" }
+       },
+       roadmap: [
+         { period: { ko: "지금 · 1회차", en: "Now · Lesson 1" },
+           title: { ko: "지금 모습", en: "Where you are" },
+           body: { ko: "한두 줄", en: "One or two lines" } },
+         { period: { ko: "4주 후 · 한 달", en: "In 4 weeks · One month" }, … },
+         { period: { ko: "12주 후 · 분기", en: "In 12 weeks · A quarter" }, … }
+       ],
+       firstMission: {
+         title: { ko: "오늘의 3분 복습 미션", en: "Today's three-minute review" },
+         body: { ko: "미션 설명", en: "What to do" },
+         steps: [ { ko: "단계 1", en: "Step 1" }, { ko: "단계 2", en: "Step 2" } ]
+       },
+
    [학생 추가 템플릿]
    "STUDENT02": {
      code: "STUDENT02",
@@ -48,7 +72,10 @@
        ],
        strength: { title: { ko: "강점 한 가지", en: "What already works" },
                    body:  { ko: "설명", en: "Explanation" } },
-       plan: [ { week: "W1", title: { ko: "", en: "" }, body: { ko: "", en: "" } } ]
+       plan: [ { week: "W1", title: { ko: "", en: "" }, body: { ko: "", en: "" } } ],
+       diagnosisHeadline: null,   // 선택 — 위 주석 참고
+       roadmap: [],               // 선택 — 지금/4주 후/12주 후
+       firstMission: null         // 선택 — 3분 복습 미션
      },
      monthly: null,
      quarterly: null
@@ -115,6 +142,58 @@ window.PORTAL_DATA = {
         summary: {
           ko: "기초 대화는 충분히 가능해요. 다음 한 달은 ‘문장을 잇는 힘’ 한 가지에 집중합니다.",
           en: "Everyday conversation already works. The next month focuses on one thing: joining sentences together."
+        },
+        diagnosisHeadline: {
+          learnerType: {
+            ko: "아는 건 많은데, 말끝이 끊기는 타입",
+            en: "Knows a lot — but pauses at every sentence ending"
+          },
+          bottleneck: {
+            ko: "딱 한 가지 병목 — 연결어미 (-아서 / -는데 / -지만)",
+            en: "One bottleneck: connective endings (-아서 / -는데 / -지만)"
+          },
+          prescription: {
+            ko: "새 단어를 더 외우지 않습니다. 이미 아는 두 문장을 연결어미 셋으로 붙이는 연습만 하면, 한 달 안에 세 문장이 한 호흡에 나옵니다.",
+            en: "No new vocabulary for now. Join two sentences you already know with three endings, and within a month three sentences come out in one breath."
+          }
+        },
+        roadmap: [
+          {
+            period: { ko: "지금 · 1회차", en: "Now · Lesson 1" },
+            title: { ko: "문장 하나씩, 정확하게", en: "One accurate sentence at a time" },
+            body: {
+              ko: "여행·일상 어휘는 충분해요. 다만 한 문장을 끝내고 다음 문장을 생각하느라, 문장 사이가 끊깁니다.",
+              en: "Travel and daily vocabulary are enough. The pause comes between sentences, not inside them."
+            }
+          },
+          {
+            period: { ko: "4주 후 · 한 달", en: "In 4 weeks · One month" },
+            title: { ko: "두 문장이 한 호흡에", en: "Two sentences in one breath" },
+            body: {
+              ko: "연결어미 셋으로 문장을 잇고, 30초 동안 멈추지 않고 말해요. 한 달 리포트에서 같은 문장의 전후를 나란히 비교합니다.",
+              en: "Link sentences with three endings and speak for thirty seconds without stopping — then compare the same sentence side by side."
+            }
+          },
+          {
+            period: { ko: "12주 후 · 분기", en: "In 12 weeks · A quarter" },
+            title: { ko: "여행지에서 혼자 3분 대화", en: "Three minutes on your own abroad" },
+            body: {
+              ko: "식당 주문부터 숙소 문의까지, 대본 없이 대화해요. 듣기는 자연 속도에서도 숫자와 시간을 놓치지 않습니다.",
+              en: "From ordering to asking at the hotel, without a script — and numbers and times stop slipping past at natural speed."
+            }
+          }
+        ],
+        firstMission: {
+          title: { ko: "오늘의 3분 복습 미션", en: "Today’s three-minute review" },
+          body: {
+            ko: "오늘 고친 세 문장을 소리 내어 한 번씩 읽고, 음성 메시지로 보내 주세요. 문법보다 ‘끊기지 않기’만 봅니다.",
+            en: "Read today’s three corrected sentences aloud once each, then send them as a voice message. We look at not stopping, not grammar."
+          },
+          steps: [
+            { ko: "‘갔는데 … 많더라고요’ 한 번 읽기", en: "Read “갔는데 … 많더라고요” once" },
+            { ko: "‘못 먹어서요’로 부탁해 보기", en: "Make the request with “못 먹어서요”" },
+            { ko: "세 문장을 이어 30초 말하기", en: "Say the three in a row for thirty seconds" }
+          ]
         },
         comments: {
           pronunciation: {
@@ -351,6 +430,58 @@ window.PORTAL_DATA = {
           ko: "듣고 이해하는 힘은 이미 좋아요. 조사와 문장 틀만 잡으면 말이 빨라집니다.",
           en: "Comprehension is already strong; particles and sentence frames are what will speed up your speech."
         },
+        diagnosisHeadline: {
+          learnerType: {
+            ko: "들은 건 기억나는데, 문장이 바로 안 나오는 타입",
+            en: "Remembers what she hears, but the sentence won’t start"
+          },
+          bottleneck: {
+            ko: "딱 한 가지 병목 — 조사 ‘에 / 에서’와 문장 틀 (-는 걸 좋아해요)",
+            en: "One bottleneck: the particles 에 / 에서 and the frame -는 걸 좋아해요"
+          },
+          prescription: {
+            ko: "드라마에서 주운 표현을 그대로 쌓아 두지 않습니다. 조사 하나와 문장 틀 하나로 정리하면, 말을 시작하기까지의 망설임이 확 줄어요.",
+            en: "We stop stacking drama lines and set them into one particle and one frame — and the hesitation before speaking shrinks fast."
+          }
+        },
+        roadmap: [
+          {
+            period: { ko: "지금 · 1회차", en: "Now · Lesson 1" },
+            title: { ko: "단어는 많은데, 문장 전에 멈춤", en: "Plenty of words, a pause before each sentence" },
+            body: {
+              ko: "드라마에서 들은 표현을 많이 알고 있어요. 다만 문장을 시작하기 전에 오래 생각합니다.",
+              en: "A wide store of drama expressions — but a long pause before each sentence begins."
+            }
+          },
+          {
+            period: { ko: "4주 후 · 한 달", en: "In 4 weeks · One month" },
+            title: { ko: "조사 하나, 틀 하나로 바로 말하기", en: "One particle, one frame, straight into speech" },
+            body: {
+              ko: "‘에 / 에서’를 구분하고 ‘-는 걸 좋아해요’로 취향을 말해요. 질문을 받고 3초 안에 대답하는 연습까지.",
+              en: "Tell 에 from 에서 and give your taste with -는 걸 좋아해요 — then answer within three seconds."
+            }
+          },
+          {
+            period: { ko: "12주 후 · 분기", en: "In 12 weeks · A quarter" },
+            title: { ko: "드라마 한 장면, 자막 없이", en: "A drama scene, no subtitles" },
+            body: {
+              ko: "좋아하는 30초 장면을 자막 없이 따라 말하고, 일상 대화를 2분간 끊기지 않고 이어 갑니다.",
+              en: "Shadow a thirty-second scene without subtitles, and keep a daily conversation going for two minutes."
+            }
+          }
+        ],
+        firstMission: {
+          title: { ko: "오늘의 3분 복습 미션", en: "Today’s three-minute review" },
+          body: {
+            ko: "오늘 고친 두 문장을 소리 내어 읽고, 좋아하는 것 한 가지를 ‘-는 걸 좋아해요’로 새로 만들어 음성 메시지로 보내 주세요.",
+            en: "Read today’s two corrected sentences aloud, then make one new sentence about something you like with -는 걸 좋아해요 and send it as a voice message."
+          },
+          steps: [
+            { ko: "‘도쿄에서 만났어요’로 한 문장 읽기", en: "Read the sentence with “도쿄에서 만났어요”" },
+            { ko: "‘-는 걸 좋아해요’로 내 취향 한 문장", en: "One sentence about your taste with -는 걸 좋아해요" },
+            { ko: "두 문장을 이어 30초 말하기", en: "Say both in a row for thirty seconds" }
+          ]
+        },
         comments: {
           pronunciation: {
             ko: "박자와 억양이 한국어와 잘 맞아요. ‘ㅓ/ㅗ’와 된소리만 잡으면 훨씬 또렷해져요.",
@@ -504,6 +635,58 @@ window.PORTAL_DATA = {
         summary: {
           ko: "업무 어휘는 이미 준비되어 있어요. 두 가지 문장 틀로 말문을 여는 4주입니다.",
           en: "The work vocabulary is already there. Four weeks of two sentence frames opens the speaking."
+        },
+        diagnosisHeadline: {
+          learnerType: {
+            ko: "단어는 준비됐는데, 문장으로 묶는 데서 멈추는 타입",
+            en: "The words are ready; joining them into a sentence is where it stops"
+          },
+          bottleneck: {
+            ko: "딱 한 가지 병목 — 두 문장 틀 (-입니다 / -해요)",
+            en: "One bottleneck: two sentence frames (-입니다 / -해요)"
+          },
+          prescription: {
+            ko: "업무 단어는 이미 충분합니다. 새 단어 대신 ‘-입니다 / -해요’ 두 틀에 단어를 끼워 넣는 연습부터 — 4주면 회의에서 세 문장이 나옵니다.",
+            en: "The work vocabulary is already there. We slot words into two frames, -입니다 and -해요; in four weeks, three sentences in a meeting."
+          }
+        },
+        roadmap: [
+          {
+            period: { ko: "지금 · 1회차", en: "Now · Lesson 1" },
+            title: { ko: "단어는 많은데, 문장이 안 됨", en: "Words yes, sentences not yet" },
+            body: {
+              ko: "회의·보고서 단어는 알고 있어요. 다만 단어를 나열할 뿐, 문장으로 묶지 못합니다.",
+              en: "Meeting and report words are there — but they come out as a list, not a sentence."
+            }
+          },
+          {
+            period: { ko: "4주 후 · 한 달", en: "In 4 weeks · One month" },
+            title: { ko: "두 틀로 열 문장", en: "Ten sentences from two frames" },
+            body: {
+              ko: "‘-입니다 / -해요’로 자기소개와 업무를 10문장. 받침 소리도 또렷해집니다.",
+              en: "Ten sentences about yourself and your work with -입니다 and -해요 — and clearer final consonants."
+            }
+          },
+          {
+            period: { ko: "12주 후 · 분기", en: "In 12 weeks · A quarter" },
+            title: { ko: "회의에서 3문장 보고", en: "A three-sentence update in a meeting" },
+            body: {
+              ko: "오늘 한 일·진행 상황·다음 할 일을 3문장으로 말하고, 회의 표현 30개를 씁니다.",
+              en: "What you did, where it stands, what comes next — three sentences, with thirty meeting phrases in hand."
+            }
+          }
+        ],
+        firstMission: {
+          title: { ko: "오늘의 3분 복습 미션", en: "Today’s three-minute review" },
+          body: {
+            ko: "오늘 고친 두 문장을 소리 내어 읽고, 내 일을 ‘-해요’로 세 문장 만들어 음성 메시지로 보내 주세요.",
+            en: "Read today’s two corrected sentences aloud, then say three sentences about your work with -해요 and send them as a voice message."
+          },
+          steps: [
+            { ko: "‘보고서 쓰는 일을 좋아해요’ 읽기", en: "Read “보고서 쓰는 일을 좋아해요”" },
+            { ko: "‘저는 회사에서 일해요’ 읽기", en: "Read “저는 회사에서 일해요”" },
+            { ko: "내 일을 세 문장으로 말하기", en: "Say three sentences about your work" }
+          ]
         },
         comments: {
           pronunciation: {
