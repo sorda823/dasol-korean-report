@@ -83,7 +83,7 @@
    ============================================================ */
 
 window.PORTAL_DATA = {
-  updatedAt: "2026-12-04",
+  updatedAt: "2026-12-05",
 
   brand: {
     ko: "다솔 한국어",
@@ -759,6 +759,172 @@ window.PORTAL_DATA = {
             week: "W4",
             title: { ko: "3문장 업무 보고", en: "A three-sentence update" },
             body: { ko: "오늘 한 일·진행 상황·다음 할 일을 3문장으로.", en: "What you did, where it stands, what is next — three sentences." }
+          }
+        ]
+      },
+
+      monthly: null,
+      quarterly: null
+    },
+
+    /* ------------------------------------------------------------
+       DASOL01 · 중국어 스피킹 2회차 (진단만 있음)
+       다솔 님(多帅)의 두 번째 중국어 스피킹 수업 진단.
+       초급 2(Lv.2) 기준 다섯 영역 · 실제 통화 발화 3문장 · 4주 플랜 +
+       학습 타입·병목 처방 · 기대 변화 타임라인 · 3분 복습 미션.
+       ------------------------------------------------------------ */
+    DASOL01: {
+      code: "DASOL01",
+      name: { ko: "김다솔 (多帅)", en: "Dasol Kim" },
+      native: { ko: "한국어권 · 한국", en: "Korean · Korea" },
+      goal: { ko: "중국어 스피킹 & 여행 회화", en: "Chinese Speaking & Travel" },
+      level: 2,
+      totalLessons: 2,
+      lessonFormat: { ko: "음성 통화 · 10분", en: "Voice call · 10 min" },
+      startedAt: "2026-12-04",
+      teacher: { ko: "하모 쌤", en: "Hamo" },
+
+      diagnostic: {
+        date: "2026-12-05",
+        session: { ko: "2회차 · 중국어 스피킹", en: "Lesson 2 · Chinese Speaking" },
+        scores: { pronunciation: 3.5, vocabulary: 3, sentences: 3.8, listening: 3.3, fluency: 3.8 },
+        summary: {
+          ko: "동사만으로도 뜻은 끝까지 전달돼요. 비어 있는 생활 단어 30개만 채우면, 한국어를 섞지 않고 5분을 말합니다.",
+          en: "Verbs alone already carry your meaning to the end. Thirty everyday words are all that stand between you and five unbroken minutes."
+        },
+        diagnosisHeadline: {
+          learnerType: {
+            ko: "막혀도 우회해서 끝까지 말하는 ‘직진 소통형’",
+            en: "The straight-through talker — blocked, she finds another way and finishes"
+          },
+          bottleneck: {
+            ko: "딱 한 가지 병목 — 구체 명사·형용사(철원·회·시끄럽다)가 비어 중간에 한국어가 섞이는 것",
+            en: "One bottleneck: missing concrete nouns and adjectives (Cheorwon, sashimi, noisy), which lets Korean slip into the middle"
+          },
+          prescription: {
+            ko: "문장 틀은 이미 잡혀 있어요. 새 문법을 더 배우지 않고, 자주 가는 장소·먹는 음식·날씨 단어 30개를 문장 틀에 끼워 넣기만 하면 됩니다. 4주면 한국어 없이 5분을 말해요.",
+            en: "The frames are already there. No new grammar — slot thirty words for places, food and weather you use weekly into the frames you own, and in four weeks you speak five minutes without Korean."
+          }
+        },
+        roadmap: [
+          {
+            period: { ko: "지금 · 2회차", en: "Now · Lesson 2" },
+            title: { ko: "동사로 뜻은 통하는데, 단어가 비어요", en: "The verbs carry it; the words are missing" },
+            body: {
+              ko: "아는 동사(去, 吃, 等)로 뜻을 전달하지만 고유명사·생활 단어가 부족해 중간에 ‘那个’가 자주 들어가요. 因为~所以~, 有的时候~로 문장을 잇는 힘은 이미 좋습니다.",
+              en: "You get there with verbs you know (去, 吃, 等), but with concrete words missing, 那个 fills the gaps. Your linking with 因为~所以~ and 有的时候~ is already strong."
+            }
+          },
+          {
+            period: { ko: "4주 후 · 한 달", en: "In 4 weeks · One month" },
+            title: { ko: "초급 3 진입 — 생활 단어 30개", en: "Into Beginner 3 — thirty everyday words" },
+            body: {
+              ko: "자주 가는 장소·음식·날씨 단어 30개를 채워, 한국어를 섞지 않고 일상 대화를 5분 이상 끌고 가요. 한 달 리포트에서 같은 세 문장의 전후를 나란히 비교합니다.",
+              en: "Thirty words for places, food and weather let you keep a daily conversation going for five minutes without Korean — and the monthly report sets the same three sentences side by side."
+            }
+          },
+          {
+            period: { ko: "12주 후 · 분기", en: "In 12 weeks · A quarter" },
+            title: { ko: "중급 1 — 了/过로 경험 이야기", en: "Intermediate 1 — telling it with 了/过" },
+            body: {
+              ko: "과거 경험(了/过)과 이유를 자연스럽게 붙여, 오늘 결혼식·일상 썰을 통째로 중국어로 말해요. 듣기는 빗소리 같은 방해 속에서도 핵심을 잡습니다.",
+              en: "Past experience with 了/过 and reasons join naturally, so a wedding story or a day’s anecdote comes out whole in Chinese — even with rain on the line."
+            }
+          }
+        ],
+        firstMission: {
+          title: { ko: "오늘의 3분 복습 미션", en: "Today’s three-minute review" },
+          body: {
+            ko: "도착해서 딱 3번만 소리 내어 읽어 주세요. 뜻보다 성조와 입 모양을 먼저 봅니다.",
+            en: "Once you arrive, read these aloud three times each. Watch the tones and your mouth shape before the meaning."
+          },
+          steps: [
+            { ko: "铁原 (Tiěyuán) — 3성+2성, ‘철원’", en: "铁原 (Tiěyuán) — third tone + second tone, Cheorwon" },
+            { ko: "生鱼片 (shēngyúpiàn) — ‘회’, 生을 길게", en: "生鱼片 (shēngyúpiàn) — sashimi; hold 生 a little longer" },
+            { ko: "外面太吵了 (Wàimiàn tài chǎo le) — ‘밖이 너무 시끄러워요’", en: "外面太吵了 (Wàimiàn tài chǎo le) — it’s too noisy outside" }
+          ]
+        },
+        comments: {
+          pronunciation: {
+            ko: "성조의 방향은 잡혀 있어요. 3성과 4성이 붙을 때(铁原, 太吵)만 한 번 더 내려갔다 올라오면 훨씬 또렷해져요.",
+            en: "The direction of your tones is right; where a third tone meets a fourth (Tiěyuán, tài chǎo), one more dip and rise makes it crisp."
+          },
+          vocabulary: {
+            ko: "동사(去, 吃, 等)는 바로 나오는데, 장소·음식·형용사가 비어 ‘那个’로 버팁니다. 30개만 채우면 이 버팀이 사라져요.",
+            en: "Verbs come at once; places, food and adjectives are the gap that 那个 covers for. Thirty words retire it."
+          },
+          sentences: {
+            ko: "因为~所以~, 有的时候~로 스스로 문장을 잇는 힘이 좋아요. 문제는 문장이 아니라 그 안에 들어갈 단어예요.",
+            en: "You link your own sentences with 因为~所以~ and 有的时候~. The sentence is not the problem — the words inside it are."
+          },
+          listening: {
+            ko: "짧은 질문은 거의 다 잡아요. 빗소리처럼 소리가 겹칠 때 핵심 단어를 놓쳐요.",
+            en: "Short questions land almost every time; when sound layers over sound — rain on the line — the key word slips."
+          },
+          fluency: {
+            ko: "막히면 다른 말로 우회해서 문장을 끝까지 끌고 가요. 9분 32초를 멈추지 않고 이어 갔어요.",
+            en: "When blocked, you go around and still finish the sentence — nine minutes and thirty-two seconds without stopping."
+          }
+        },
+        utterances: [
+          {
+            student: "我要去田园。",
+            studentEn: "Wǒ yào qù tiányuán · 나는 전원(밭)에 가요",
+            teacher: "我要回铁原。",
+            teacherEn: "Wǒ yào huí Tiěyuán · 나 철원에 돌아가요",
+            note: {
+              ko: "‘田园’은 ‘전원·밭’이라는 일반 명사예요. 지명 ‘철원’은 铁原(Tiěyuán)이고, 내가 돌아가는 곳에는 去 대신 回를 써요.",
+              en: "田园 means countryside — a common noun. The place name is 铁原 (Tiěyuán), and for a place you are returning to, 回 replaces 去."
+            }
+          },
+          {
+            student: "晚上我吃那个鲤鱼 / 鱼。",
+            studentEn: "Wǎnshang wǒ chī nàge lǐyú / yú · 저녁에 그 잉어/생선 먹어요",
+            teacher: "晚上我吃生鱼片和麻辣烫。",
+            teacherEn: "Wǎnshang wǒ chī shēngyúpiàn hé málàtàng · 저녁에 회랑 마라탕 먹어요",
+            note: {
+              ko: "‘鲤鱼’는 잉어 한 종류라 회가 안 돼요. 회는 生鱼片(shēngyúpiàn), 마라탕은 麻辣烫(málàtàng). 단어가 비면 ‘那个’가 들어가니, 메뉴 이름을 통째로 외워 두면 좋아요.",
+              en: "鲤鱼 is carp specifically — not sashimi. Sashimi is 生鱼片, malatang is 麻辣烫; when the word is missing, 那个 moves in, so memorise dish names whole."
+            }
+          },
+          {
+            student: "听不清楚的原因是外界的道理。",
+            studentEn: "Tīng bu qīngchu de yuányīn shì wàijiè de dàolǐ · 안 들리는 이유는 외부의 도리",
+            teacher: "外面太吵了，我听不清楚。",
+            teacherEn: "Wàimiàn tài chǎo le, wǒ tīng bu qīngchu · 밖이 너무 시끄러워서 잘 안 들려요",
+            note: {
+              ko: "‘道理’는 ‘도리·이치’라서 이유가 안 돼요. 원인은 ‘吵(시끄럽다)’ 하나면 충분하고, 중국어는 이유를 앞에 놓고 결과를 뒤에 붙여요.",
+              en: "道理 means principle, not cause. One word — 吵 (noisy) — carries the reason, and Chinese puts the reason first, the result after."
+            }
+          }
+        ],
+        strength: {
+          title: { ko: "막혀도 끝까지 말하는 힘", en: "Blocked, you still finish" },
+          body: {
+            ko: "단어가 생각나지 않으면 ‘那个’로 버티면서도 문장을 끝까지 끌고 갔어요. 9분 32초 동안 대화가 끊기지 않은 건, 틀린 문장을 고치는 힘보다 훨씬 오래 쓰는 힘이에요. 이번 4주는 그 힘에 단어만 얹습니다.",
+            en: "When a word would not come, you held the sentence with 那个 and still finished it. Nine and a half minutes without a break is a far more durable skill than correcting a sentence — these four weeks only add words to it."
+          }
+        },
+        plan: [
+          {
+            week: "W1",
+            title: { ko: "장소·음식 단어 30개", en: "Thirty place and food words" },
+            body: { ko: "철원·회·마라탕처럼 내 일상에 실제로 나오는 단어 30개를 문장 틀에 끼워 말하기.", en: "Thirty words from your actual week — Cheorwon, sashimi, malatang — slotted into frames you already use." }
+          },
+          {
+            week: "W2",
+            title: { ko: "3성·4성 성조 고정", en: "Lock the third and fourth tones" },
+            body: { ko: "铁原, 太吵처럼 3성+4성이 붙는 단어를 낱말 단위로 20번씩 읽기.", en: "Read words where a third tone meets a fourth (铁原, 太吵) twenty times each, word by word." }
+          },
+          {
+            week: "W3",
+            title: { ko: "了/过로 어제 이야기", en: "Yesterday, with 了/过" },
+            body: { ko: "어제 한 일을 세 문장으로, 전부 과거 표시(了/过)를 붙여 말하기.", en: "Tell yesterday in three sentences, each marked as past with 了/过." }
+          },
+          {
+            week: "W4",
+            title: { ko: "한국어 없이 5분", en: "Five minutes without Korean" },
+            body: { ko: "통화 5분을 한국어 없이. 막히면 ‘那个’ 대신 다른 중국어 단어로 우회하기.", en: "Five minutes on the phone with no Korean — and 那个 replaced by another Chinese word when you stall." }
           }
         ]
       },
