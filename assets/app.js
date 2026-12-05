@@ -261,6 +261,9 @@
     var pct = Math.max(0, Math.min(100, (after / 5) * 100));
     var note = opts.notes ? opts.notes[sk.key] : null;
     var diff = before === null ? 0 : Math.round((after - before) * 10) / 10;
+    /* 카드 안에 소수 점수가 하나라도 있으면 전부 한 자리로 맞춰 쓴다. (예: 4 → 4.0) */
+    var dec = opts.decimals || 0;
+    var afterTxt = dec ? after.toFixed(dec) : String(after);
 
     return '' +
       '<div class="bar-row">' +
@@ -270,7 +273,7 @@
       '    <span class="bar-fill" style="width:' + pct.toFixed(1) + '%"></span>' +
       '    <span class="bar-knob" style="left:' + pct.toFixed(1) + '%"></span>' +
       '  </div>' +
-      '  <div class="bar-score"><b>' + after + '</b><i>/5</i>' +
+      '  <div class="bar-score"><b>' + afterTxt + '</b><i>/5</i>' +
       (diff > 0 ? '<span class="delta">+' + diff + '</span>' : '') +
       '  </div>' +
       (note ? '  <p class="bar-note">' + esc(ko(note)) +
@@ -279,11 +282,12 @@
   }
 
   function barsCard(opts) {
+    var values = SKILLS.map(function (sk) { return Number((opts.after || {})[sk.key] || 0); });
+    var dec = values.some(function (v) { return v % 1 !== 0; }) ? 1 : 0;
     var rows = SKILLS.map(function (sk) {
-      return barRow(sk, { after: opts.after, before: opts.before, notes: opts.notes });
+      return barRow(sk, { after: opts.after, before: opts.before, notes: opts.notes, decimals: dec });
     }).join('');
 
-    var values = SKILLS.map(function (sk) { return Number((opts.after || {})[sk.key] || 0); });
     var avg = avgOf(values);
     var footTitle, footText, chip;
 
