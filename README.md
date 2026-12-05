@@ -58,7 +58,7 @@ korean-tutoring-portal/
   name: { ko: "김민지", en: "Minji Kim" },
   native: { ko: "영어권 · 캐나다", en: "English · Canada" },
   goal: { ko: "일상 회화 & 여행", en: "Everyday Conversation & Travel" },
-  level: 2,                            // 1 ~ 5
+  level: 5,                            // 1 ~ 9 (1~3 초급, 4~6 중급, 7~9 고급)
   totalLessons: 3,
   lessonFormat: { ko: "주 1회 · 50분", en: "Weekly · 50 min" },
   startedAt: "2026-12-05",

@@ -9,6 +9,8 @@
   var STUDENTS = DATA.students || {};
   var SKILLS = DATA.skills || [];
   var LEVELS = DATA.levels || [];
+  /* 레벨 단계 수(현재 9단계). 게이지 분모·표기 모두 여기서 계산한다. */
+  var LEVEL_MAX = LEVELS.length || 5;
 
   var loginView = document.getElementById('loginView');
   var reportView = document.getElementById('reportView');
@@ -56,7 +58,7 @@
     for (var i = 0; i < LEVELS.length; i++) {
       if (Number(LEVELS[i].level) === Number(n)) return LEVELS[i];
     }
-    return { ko: '', en: '' };
+    return { level: n, ko: 'Lv.' + n, en: 'Lv.' + n };
   }
 
   function yearsOf(list) {
@@ -300,9 +302,9 @@
       (ko(s.native) ? '<span class="tag">' + esc(ko(s.native)) + '</span>' : '') +
       (ko(s.lessonFormat) ? '<span class="tag">' + esc(ko(s.lessonFormat)) + '</span>' : '') +
       '    </div>' +
-      '    <div class="level-gauge" role="img" aria-label="레벨 ' + esc(s.level) + ' / 5">' +
-      '      <span class="gauge-track"><i style="width:' + ((Number(s.level) / 5) * 100).toFixed(0) + '%"></i></span>' +
-      '      <span class="gauge-label">Lv.' + esc(s.level) + ' ' + esc(lv.ko) + ' <em>/ 5</em></span>' +
+      '    <div class="level-gauge" role="img" aria-label="레벨 ' + esc(s.level) + ' / ' + LEVEL_MAX + '">' +
+      '      <span class="gauge-track"><i style="width:' + ((Number(s.level) / LEVEL_MAX) * 100).toFixed(0) + '%"></i></span>' +
+      '      <span class="gauge-label">Lv.' + esc(s.level) + ' ' + esc(lv.ko) + ' <em>/ ' + LEVEL_MAX + '</em></span>' +
       '    </div>' +
       '  </div>' +
       '  <div class="p-stats">' +

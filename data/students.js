@@ -15,7 +15,7 @@
      name: { ko: "이름", en: "Name" },
      native: { ko: "영어권", en: "English" },
      goal: { ko: "일상 회화 & 여행", en: "Everyday Conversation & Travel" },
-     level: 2,                       // 1~5
+     level: 2,                       // 1~9 (1~3 초급, 4~6 중급, 7~9 고급)
      totalLessons: 1,
      lessonFormat: { ko: "주 1회 · 50분", en: "Weekly · 50 min" },
      startedAt: "2026-12-05",
@@ -68,11 +68,15 @@ window.PORTAL_DATA = {
   ],
 
   levels: [
-    { level: 1, ko: "입문", en: "Starter" },
-    { level: 2, ko: "초급", en: "Elementary" },
-    { level: 3, ko: "중급", en: "Intermediate" },
-    { level: 4, ko: "중상급", en: "Upper Intermediate" },
-    { level: 5, ko: "고급", en: "Advanced" }
+    { level: 1, ko: "초급 1", en: "Beginner 1" },
+    { level: 2, ko: "초급 2", en: "Beginner 2" },
+    { level: 3, ko: "초급 3", en: "Beginner 3" },
+    { level: 4, ko: "중급 1", en: "Intermediate 1" },
+    { level: 5, ko: "중급 2", en: "Intermediate 2" },
+    { level: 6, ko: "중급 3", en: "Intermediate 3" },
+    { level: 7, ko: "고급 1", en: "Advanced 1" },
+    { level: 8, ko: "고급 2", en: "Advanced 2" },
+    { level: 9, ko: "고급 3", en: "Advanced 3" }
   ],
 
   /* 로그인 화면에 안내되는 체험용 코드 */
@@ -87,7 +91,7 @@ window.PORTAL_DATA = {
       name: { ko: "엠마 윌슨", en: "Emma Wilson" },
       native: { ko: "영어권 · 호주", en: "English · Australia" },
       goal: { ko: "일상 회화 & 여행", en: "Everyday Conversation & Travel" },
-      level: 3,
+      level: 5,
       totalLessons: 13,
       lessonFormat: { ko: "주 1회 · 50분", en: "Weekly · 50 min" },
       startedAt: "2026-09-07",
@@ -321,7 +325,7 @@ window.PORTAL_DATA = {
       name: { ko: "사토 유키", en: "Yuki Sato" },
       native: { ko: "일본어권 · 일본", en: "Japanese · Japan" },
       goal: { ko: "K-드라마 & 일상 회화", en: "K-Drama & Daily Conversation" },
-      level: 2,
+      level: 8,
       totalLessons: 6,
       lessonFormat: { ko: "주 1회 · 50분", en: "Weekly · 50 min" },
       startedAt: "2026-10-26",
