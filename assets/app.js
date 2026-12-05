@@ -58,7 +58,57 @@
     for (var i = 0; i < LEVELS.length; i++) {
       if (Number(LEVELS[i].level) === Number(n)) return LEVELS[i];
     }
+    if (n == null || n === '') return { level: n, ko: 'Lv.', en: 'Lv.' };
     return { level: n, ko: 'Lv.' + n, en: 'Lv.' + n };
+  }
+
+  /* 그 리포트의 점수를 잰 단계.
+     리포트에 level 이 있으면 그 단계, 승급 기록(levelUp)이 있으면 승급 후 단계,
+     둘 다 없으면 학생의 현재 레벨(s.level)을 쓴다. */
+  function stageOf(s, obj) {
+    if (obj && obj.level != null && obj.level !== '') return levelName(obj.level);
+    if (obj && obj.levelUp && obj.levelUp.to != null && obj.levelUp.to !== '') {
+      return levelName(obj.levelUp.to);
+    }
+    return levelName(s.level);
+  }
+
+  function stageBadge(lv) {
+    if (!lv) return '';
+    return '' +
+      '<div class="stage-row">' +
+      '  <span class="stage-badge" title="이 리포트의 다섯 영역 점수는 ' + esc(lv.ko) + ' 단계 기준으로 잰 값이에요">' +
+      '    <i class="sb-dot" aria-hidden="true"></i><b>' + esc(lv.ko) + '</b> 기준 숙달도<em>Stage Mastery</em>' +
+      '  </span>' +
+      '</div>';
+  }
+
+  function levelUpKo(lu, key, keyKo) {
+    if (!lu) return '';
+    if (lu[keyKo]) return String(lu[keyKo]);
+    if (lu[key] != null && lu[key] !== '') return levelName(lu[key]).ko;
+    return '';
+  }
+
+  function levelUpBanner(obj, hint) {
+    var lu = obj && obj.levelUp;
+    if (!lu) return '';
+    var from = levelUpKo(lu, 'from', 'fromKo');
+    var to = levelUpKo(lu, 'to', 'toKo');
+    if (!from && !to) return '';
+    return '' +
+      '<div class="levelup" role="status">' +
+      '  <span class="lu-ic" aria-hidden="true">🎉</span>' +
+      '  <div class="lu-t">' +
+      '    <b>승급 완료!' +
+      (from ? '<span class="lu-lv">' + esc(from) + '</span>' : '') +
+      (from && to ? '<span class="lu-arw" aria-hidden="true">→</span>' : '') +
+      (to ? '<span class="lu-lv now">' + esc(to) + '</span>' : '') +
+      '    </b>' +
+      '    <p>' + esc(hint || '새 단계 기준으로 다시 측정했어요. 점수가 지난 리포트와 달라 보여도, 전부 새 기준 위에서 잰 값이에요.') + '</p>' +
+      '  </div>' +
+      '  <span class="lu-chip">Level up</span>' +
+      '</div>';
   }
 
   function yearsOf(list) {
@@ -186,6 +236,7 @@
 
     return '' +
       '<div class="card radar">' +
+      (opts.stage ? stageBadge(opts.stage) : '') +
       '  <div class="radar-head"><h3>' + esc(opts.titleKo || '오각형 진단') + '</h3>' +
       '    <span>' + esc(opts.titleEn || 'Five core skills') + '</span></div>' +
       '  <div class="radar-body">' + radarSVG(after, before, { uid: opts.uid }) + '</div>' +
@@ -258,6 +309,7 @@
 
     return '' +
       '<div class="card bars">' +
+      (opts.stage ? stageBadge(opts.stage) : '') +
       '  <div class="bars-head">' +
       '    <div class="legend">' +
       (opts.before ? '<span class="lg"><i class="sw now"></i>지금</span>' +
@@ -428,11 +480,13 @@
 
       '<div class="block">' +
       '  <div class="block-head"><h3>다섯 영역 진단 <em>Five core skills</em></h3></div>' +
+      levelUpBanner(d) +
       '  <div class="split">' +
-      barsCard({ after: d.scores, notes: d.comments }) +
+      barsCard({ after: d.scores, notes: d.comments, stage: stageOf(s, d) }) +
       radarCard({
         after: d.scores, titleKo: '오각형 진단', titleEn: 'Radar', uid: 'diag',
-        afterLabel: '진단 점수', footLabel: '5개 영역 평균', summary: d.summary
+        afterLabel: '진단 점수', footLabel: '5개 영역 평균', summary: d.summary,
+        stage: stageOf(s, d)
       }) +
       '  </div>' +
       '</div>' +
@@ -524,6 +578,8 @@
         date: fmtDate(m.date)
       }) +
 
+      levelUpBanner(m, '이번 달부터 새 단계 기준으로 기록해요. 다음 다섯 영역 점수도 새 기준으로 재요.') +
+
       '<div class="block">' +
       '  <div class="block-head"><h3>이번 달 기록 <em>This month</em></h3></div>' +
       '  <div class="stat-cards">' + stats + '</div>' +
@@ -596,11 +652,13 @@
       '<div class="block">' +
       '  <div class="block-head"><h3>3개월 성장 <em>Three months, overlaid</em></h3>' +
       '    <p>첫 수업 점수와 지금 점수</p></div>' +
+      levelUpBanner(q) +
       '  <div class="split">' +
-      barsCard({ after: after, before: before, beforeLabel: beforeLabel + ' 점수' }) +
+      barsCard({ after: after, before: before, beforeLabel: beforeLabel + ' 점수', stage: stageOf(s, q) }) +
       radarCard({
         after: after, before: before, titleKo: '성장 레이더', titleEn: 'Growth', uid: 'quart',
-        beforeLabel: beforeLabel, afterLabel: '지금', footLabel: '지금 5개 영역 평균'
+        beforeLabel: beforeLabel, afterLabel: '지금', footLabel: '지금 5개 영역 평균',
+        stage: stageOf(s, q)
       }) +
       '  </div>' +
       '</div>' +

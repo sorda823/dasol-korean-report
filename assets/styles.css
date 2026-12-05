@@ -555,6 +555,64 @@ a{color:inherit}
 }
 .split{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:16px;align-items:stretch}
 
+/* ---------------- stage badge & level-up banner ---------------- */
+
+.stage-row{display:flex;flex-wrap:wrap;margin-bottom:8px}
+.stage-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  max-width:100%;height:23px;padding:0 10px 0 9px;border-radius:999px;
+  background:linear-gradient(100deg,rgba(255,255,255,.94),rgba(255,255,255,.66));
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 4px 12px rgba(120,100,180,.10), inset 0 1px 0 rgba(255,255,255,.98);
+  font-size:9.5px;font-weight:700;letter-spacing:.005em;color:var(--ink-3);
+  white-space:nowrap;
+}
+.stage-badge b{color:#6D4FD8;font-weight:800;letter-spacing:-.01em}
+.stage-badge .sb-dot{
+  width:6px;height:6px;border-radius:50%;flex:none;
+  background:var(--grad-cta);box-shadow:0 0 0 3px rgba(167,139,250,.14);
+}
+.stage-badge em{
+  font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-4);padding-left:8px;margin-left:2px;border-left:1px solid rgba(140,118,190,.22);
+}
+
+.levelup{
+  display:flex;align-items:center;gap:12px;
+  margin:0 0 5px;padding:12px 15px;border-radius:18px;
+  background:linear-gradient(100deg,rgba(255,255,255,.9) 0%,rgba(255,241,232,.8) 52%,rgba(243,238,255,.86) 100%);
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 14px 30px rgba(160,110,220,.14), inset 0 1px 0 rgba(255,255,255,.98);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+}
+.levelup .lu-ic{
+  width:34px;height:34px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:var(--grad-cta);font-size:16px;line-height:1;
+  box-shadow:0 8px 18px rgba(160,110,220,.3), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.levelup .lu-t{min-width:0}
+.levelup .lu-t b{
+  display:flex;align-items:center;flex-wrap:wrap;gap:5px;
+  font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);
+}
+.lu-lv{
+  display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:7px;
+  background:rgba(255,255,255,.9);border:1px solid rgba(140,118,190,.16);
+  font-size:10.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink-3);
+}
+.lu-lv.now{
+  background:var(--grad);border-color:transparent;color:#fff;-webkit-text-fill-color:#fff;
+  box-shadow:0 4px 12px rgba(160,110,220,.28);
+}
+.lu-arw{color:#B79CE0;font-weight:800;font-size:11px}
+.levelup .lu-t p{font-size:10.5px;line-height:1.55;color:var(--ink-3);font-weight:600;margin-top:3px}
+.lu-chip{
+  margin-left:auto;flex:none;padding:5px 9px;border-radius:999px;
+  background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);
+  font-size:7.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8B6CF6;
+}
+
 /* ---------------- skill bars ---------------- */
 
 .bars{padding:18px 22px 20px;display:flex;flex-direction:column}
@@ -949,9 +1007,9 @@ a{color:inherit}
   .bars{padding:14px 16px 16px}
   .bars-head{gap:8px}
   .bars-scale{display:none}
-  .bar-row{grid-template-columns:84px minmax(0,1fr) 54px;gap:8px 10px;padding:11px 0}
+  .bar-row{grid-template-columns:94px minmax(0,1fr) 52px;gap:8px 9px;padding:11px 0}
   .bar-lb b{font-size:11.5px}
-  .bar-lb span{font-size:7px}
+  .bar-lb span{font-size:6.9px;letter-spacing:.06em;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip}
   .bar-score b{font-size:16px}
   .bar-score i{font-size:9px}
   .bar-note{grid-column:1 / -1;font-size:10px;margin-top:-2px}
@@ -960,6 +1018,16 @@ a{color:inherit}
 
   .radar{padding:14px}
   .radar-body svg{max-width:100%}
+
+  .stage-row{margin-bottom:6px}
+  .stage-badge{height:22px;padding:0 9px;font-size:9px;gap:5px}
+  .stage-badge em{font-size:6.8px;padding-left:6px;letter-spacing:.12em}
+  .levelup{padding:11px 13px;gap:10px;border-radius:16px;align-items:flex-start}
+  .levelup .lu-ic{width:30px;height:30px;border-radius:10px;font-size:14px}
+  .levelup .lu-t b{font-size:11.5px;gap:4px}
+  .lu-lv{height:18px;padding:0 7px;font-size:9.5px;border-radius:6px}
+  .levelup .lu-t p{font-size:10px;margin-top:2px}
+  .lu-chip{display:none}
 
   .fixes{padding:2px 16px}
   .ss{font-size:13.5px}
@@ -996,8 +1064,9 @@ a{color:inherit}
 }
 
 @media screen and (max-width:380px){
-  .bar-row{grid-template-columns:76px minmax(0,1fr) 44px}
+  .bar-row{grid-template-columns:86px minmax(0,1fr) 42px}
   .bar-lb b{font-size:11px}
+  .bar-lb span{font-size:6.4px;letter-spacing:.03em}
   .p-stat{padding:0 12px}
   .stat-cards{grid-template-columns:1fr}
 }
@@ -1078,6 +1147,16 @@ a{color:inherit}
 
   .split{grid-template-columns:1fr 1fr;gap:10px}
   .card{padding:10px 12px;border-radius:10px}
+  .stage-row{margin-bottom:4px}
+  .stage-badge{height:13px;padding:0 6px;font-size:6pt;gap:3px;box-shadow:none;border-color:#E2DCEE;background:#fff}
+  .stage-badge .sb-dot{width:3px;height:3px;box-shadow:none}
+  .stage-badge em{font-size:4.5pt;padding-left:4px;letter-spacing:.1em;border-color:#E2DCEE}
+  .levelup{padding:6px 9px;gap:7px;border-radius:8px;margin-bottom:4px;box-shadow:none;background:#FFF8F3;border-color:#EADCEA}
+  .levelup .lu-ic{width:14px;height:14px;border-radius:4px;font-size:8pt;box-shadow:none}
+  .levelup .lu-t b{font-size:7pt;gap:3px}
+  .lu-lv{height:11px;padding:0 4px;font-size:5.5pt;border-radius:3px}
+  .levelup .lu-t p{font-size:5.5pt;margin-top:1px;line-height:1.4}
+  .lu-chip{display:none}
   .bars{padding:8px 12px 10px}
   .bars-head{padding-bottom:5px}
   .legend{font-size:6.5pt;gap:8px}

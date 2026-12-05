@@ -9,6 +9,16 @@
    ★ monthly / quarterly 는 아직 없으면 통째로 지우거나 null 로
      두세요. 화면에 "다음 수업 후 업데이트 예정"으로 표시됩니다.
 
+   ★ 단계(레벨) 기준 표시 — 다섯 영역·레이더 카드 위의 배지
+     · 각 리포트 카드에는 학생의 현재 level 기준 배지가 붙습니다.
+       예) 중급 2 기준 숙달도 · Stage Mastery
+     · 그 리포트를 잰 단계가 현재 레벨과 다르면 리포트 안에 level 을 적어 주세요.
+       diagnostic: { date: "2026-09-07", level: 4, ... }   // 중급 1 기준으로 진단
+     · 그 리포트에서 승급했다면 levelUp 을 적어 주세요. 카드 위에 축하 배지가 뜸니다.
+       monthly: { ..., levelUp: { from: 4, to: 5 } }
+       (번호 대신 이름을 직접 적어도 됩니다: { fromKo: "중급 1", toKo: "중급 2" })
+     · 아무것도 적지 않으면 학생의 현재 level 기준으로 표시됩니다.
+
    [학생 추가 템플릿]
    "STUDENT02": {
      code: "STUDENT02",
@@ -100,6 +110,7 @@ window.PORTAL_DATA = {
       diagnostic: {
         date: "2026-09-07",
         session: { ko: "1회차", en: "Lesson 1" },
+        level: 4,                     // 이 진단은 중급 1 기준 (분기 리포트에서 중급 2 로 승급)
         scores: { pronunciation: 2, vocabulary: 3, sentences: 2, listening: 3, fluency: 2 },
         summary: {
           ko: "기초 대화는 충분히 가능해요. 다음 한 달은 ‘문장을 잇는 힘’ 한 가지에 집중합니다.",
@@ -272,6 +283,7 @@ window.PORTAL_DATA = {
       quarterly: {
         date: "2026-11-30",
         session: { ko: "13회차", en: "Lesson 13" },
+        levelUp: { from: 4, to: 5 },   // 중급 1 → 중급 2, 이 분기부터 새 단계 기준
         scores: { pronunciation: 4, vocabulary: 4, sentences: 4, listening: 4, fluency: 3 },
         summary: {
           ko: [
