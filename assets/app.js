@@ -260,7 +260,7 @@
     var before = opts.before ? Number(opts.before[sk.key] || 0) : null;
     var pct = Math.max(0, Math.min(100, (after / 5) * 100));
     var note = opts.notes ? opts.notes[sk.key] : null;
-    var diff = before === null ? 0 : after - before;
+    var diff = before === null ? 0 : Math.round((after - before) * 10) / 10;
 
     return '' +
       '<div class="bar-row">' +
@@ -289,7 +289,8 @@
 
     if (opts.before) {
       var diffs = SKILLS.map(function (sk) {
-        return Number((opts.after || {})[sk.key] || 0) - Number(opts.before[sk.key] || 0);
+        var d = Number((opts.after || {})[sk.key] || 0) - Number(opts.before[sk.key] || 0);
+        return Math.round(d * 10) / 10;
       });
       var maxDiff = Math.max.apply(null, diffs);
       var topNames = SKILLS.filter(function (sk, i) { return diffs[i] === maxDiff; })
@@ -334,6 +335,11 @@
   function renderProfile(s) {
     var lv = levelName(s.level);
     var months = monthsSince(s.startedAt, DATA.updatedAt);
+    /* 수업 기간 표기 — 기본은 개월 수. 학생 데이터에 period 가 있으면 그 값을 쓴다.
+       period: { value: "2", label: { ko: "일", en: "days" } } */
+    var period = s.period && s.period.value
+      ? { value: String(s.period.value), label: ko(s.period.label) || '개월' }
+      : { value: String(months), label: '개월' };
     var koName = ko(s.name) || s.name.en || s.code;
 
     profileEl.innerHTML = '' +
@@ -344,7 +350,7 @@
       '</div>' +
       '<h1 class="student-name">안녕하세요, <span class="grad-txt">' + esc(koName) + '</span> 님' +
         (s.name.en ? '<span class="ko">' + esc(s.name.en) + '</span>' : '') + '</h1>' +
-      '<p class="hero-sub"><b>' + months + '개월</b> 동안 <b>' + esc(s.totalLessons) + '번</b>의 수업을 함께했어요. ' +
+      '<p class="hero-sub"><b>' + esc(period.value + period.label) + '</b> 동안 <b>' + esc(s.totalLessons) + '번</b>의 수업을 함께했어요. ' +
         '지금은 <b>' + esc(lv.ko) + ' · Lv.' + esc(s.level) + '</b> 단계입니다.</p>' +
       '<div class="profile-row">' +
       '  <span class="avatar" aria-hidden="true"><i>' + esc(initials(s)) + '</i></span>' +
@@ -362,7 +368,7 @@
       '  <div class="p-stats">' +
       '    <div class="p-stat"><b>' + esc(s.totalLessons) + '</b><span>수업</span></div>' +
       '    <div class="p-stat"><b>' + esc(s.level) + '</b><span>레벨</span></div>' +
-      '    <div class="p-stat"><b>' + months + '</b><span>개월</span></div>' +
+      '    <div class="p-stat"><b>' + esc(period.value) + '</b><span>' + esc(period.label) + '</span></div>' +
       '  </div>' +
       '</div>' +
       '<div class="profile-meta">' +
@@ -654,17 +660,20 @@
 
     var beforeMonth = s.diagnostic ? monthLabel(s.diagnostic.date) : '';
     var afterMonth = monthLabel(m.date);
+    /* 기간이 짧은 누적 리포트는 m.beforeLabel / m.afterLabel 로 날짜를 직접 적을 수 있다. */
+    var beforeTag = m.beforeLabel || beforeMonth;
+    var afterTag = m.afterLabel || afterMonth;
 
     var compares = (m.compare || []).map(function (c) {
       return '' +
         '<article class="fx">' +
         '  <div class="side">' +
-        '    <span class="stag"><span class="b"></span>Before' + (beforeMonth ? ' · ' + esc(beforeMonth) : '') + '</span>' +
+        '    <span class="stag"><span class="b"></span>Before' + (beforeTag ? ' · ' + esc(beforeTag) : '') + '</span>' +
         '    <p class="ss">' + esc(c.before) + '</p>' +
         '  </div>' +
         '  <div class="arw" aria-hidden="true"><span>' + ARROW + '</span></div>' +
         '  <div class="side aft">' +
-        '    <span class="stag aft"><span class="b"></span>After' + (afterMonth ? ' · ' + esc(afterMonth) : '') + '</span>' +
+        '    <span class="stag aft"><span class="b"></span>After' + (afterTag ? ' · ' + esc(afterTag) : '') + '</span>' +
         '    <p class="ss"><span class="hl">' + esc(c.after) + '</span></p>' +
         (c.note ? '<div class="snote"><span class="w">Why</span><p>' + esc(ko(c.note)) +
           (en(c.note) ? '<span class="en">' + esc(en(c.note)) + '</span>' : '') + '</p></div>' : '') +
@@ -704,9 +713,32 @@
       '  <div class="stat-cards">' + stats + '</div>' +
       '</div>' +
 
+      /* monthly 에 scores 가 있으면 진단 점수와 겹쳐 다섯 영역 성장을 보여 준다. */
+      (m.scores
+        ? '<div class="block">' +
+          '  <div class="block-head"><h3>다섯 영역 성장 <em>Five skills, then and now</em></h3>' +
+          '    <p>1회차 진단과 같은 기준으로 잰 값</p></div>' +
+          '  <div class="split">' +
+          barsCard({
+            after: m.scores,
+            before: s.diagnostic ? s.diagnostic.scores : null,
+            beforeLabel: (beforeTag || '첫 수업') + ' 점수',
+            stage: stageOf(s, m)
+          }) +
+          radarCard({
+            after: m.scores,
+            before: s.diagnostic ? s.diagnostic.scores : null,
+            titleKo: '성장 레이더', titleEn: 'Growth', uid: 'month',
+            beforeLabel: beforeTag || '첫 수업', afterLabel: afterTag || '지금',
+            footLabel: '5개 영역 평균', stage: stageOf(s, m)
+          }) +
+          '  </div>' +
+          '</div>'
+        : '') +
+
       '<div class="block">' +
       '  <div class="block-head"><h3>Before &amp; After <em>One month apart</em></h3>' +
-      '    <p>첫 수업의 문장이 한 달 뒤 어떻게 달라졌는지</p></div>' +
+      '    <p>' + esc(m.compareNote || '첫 수업의 문장이 한 달 뒤 어떻게 달라졌는지') + '</p></div>' +
       '  <div class="fixes glass">' + compares + '</div>' +
       '</div>' +
 
@@ -717,7 +749,8 @@
       '</div>' +
 
       '<div class="block">' +
-      '  <div class="block-head"><h3>다음 달 미션 <em>Next month’s missions</em></h3></div>' +
+      '  <div class="block-head"><h3>' + esc(ko(m.missionsHead) || '다음 달 미션') + ' <em>' +
+        esc(en(m.missionsHead) || 'Next month’s missions') + '</em></h3></div>' +
       '  <div class="missions">' + missions + '</div>' +
       '</div>';
   }
@@ -884,6 +917,18 @@
     if (s) { codeInput.value = 'DEMO01'; openStudent(s); }
     else showError('체험용 데이터를 불러오지 못했어요.');
   });
+
+  /* 로그인 화면 ‘다른 샘플’ 칩 — data/students.js 의 samples 목록에서 그린다.
+     체험용 코드 버튼(DEMO01)이 이미 열어 주는 코드는 중복해서 넣지 않는다. */
+  (function renderSampleChips() {
+    var wrap = document.getElementById('sampleList');
+    if (!wrap) return;
+    var codes = (DATA.samples || []).filter(function (c) { return c && normalize(c) !== 'DEMO01'; });
+    if (!codes.length) { wrap.hidden = true; return; }
+    wrap.innerHTML = '다른 샘플' + codes.map(function (c) {
+      return '<button type="button" class="chip" data-code="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+  })();
 
   Array.prototype.forEach.call(document.querySelectorAll('.chip[data-code]'), function (chip) {
     chip.addEventListener('click', function () {

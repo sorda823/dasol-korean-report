@@ -117,7 +117,7 @@ window.PORTAL_DATA = {
   ],
 
   /* 로그인 화면에 안내되는 체험용 코드 */
-  samples: ["DEMO01", "DEMO02", "DEMO03"],
+  samples: ["DEMO01", "DEMO02", "DEMO03", "DEMO04"],
 
   students: {
     /* ------------------------------------------------------------
@@ -764,6 +764,263 @@ window.PORTAL_DATA = {
       },
 
       monthly: null,
+      quarterly: null
+    },
+
+    /* ------------------------------------------------------------
+       DEMO04 · 중국어 스피킹 1~4회차 누적 예시 (진단 + 4회차 누적 리포트)
+       2026-12-04 1회(6분 17초) + 2026-12-05 3회(9분 32초 · 8분 40초 · 8분 42초)
+       = 4회 · 33분 11초 실제 통화 기록 기반.
+       초급 2(Lv.2) · 다섯 영역 · 실제 발화 3문장 · 4주 플랜 ·
+       학습 타입·병목 처방 · 지금→4주→12주 타임라인 · 3분 복습 미션 ·
+       1~4회차 문장 전후 비교 · 익힌 표현 6개 · 5회차 미션 2개.
+       ------------------------------------------------------------ */
+    DEMO04: {
+      code: "DEMO04",
+      name: { ko: "김다솔 (多帅) · 예시 04", en: "Dasol Kim (Duoshuai) · Demo 04" },
+      native: { ko: "한국어권 · 한국", en: "Korean · Korea" },
+      goal: { ko: "중국어 스피킹 (4회 누적)", en: "Chinese Speaking (4 Sessions)" },
+      level: 2,
+      totalLessons: 4,
+      lessonFormat: { ko: "음성 통화 · 6~9분", en: "Voice call · 6–9 min" },
+      startedAt: "2026-12-04",
+      teacher: { ko: "하모 쌤 (哈莫)", en: "Hamo" },
+      period: { value: "2", label: { ko: "일", en: "days" } },
+
+      diagnostic: {
+        date: "2026-12-04",
+        session: { ko: "1회차 · 첫 진단", en: "Lesson 1 · First Diagnostic" },
+        scores: { pronunciation: 3.3, vocabulary: 2.8, sentences: 3.5, listening: 3.2, fluency: 3.6 },
+        summary: {
+          ko: "6분 17초 동안 결혼식 이야기를 끝까지 이어 갔어요. 비어 있는 건 문법이 아니라 결혼·직업·음식 단어입니다.",
+          en: "Six minutes and seventeen seconds about your wedding day, carried to the end. What is missing is not grammar — it is the words for weddings, jobs and food."
+        },
+        diagnosisHeadline: {
+          learnerType: {
+            ko: "막혀도 우회해서 끝까지 말하는 ‘직진 소통형’",
+            en: "The straight-through talker — blocked, she finds another way and finishes"
+          },
+          bottleneck: {
+            ko: "딱 한 가지 병목 — 구체 명사·직업 단어(婚纱, 军装, 工作)가 비어 ‘那个’와 한국어가 섞이는 것",
+            en: "One bottleneck: concrete nouns and job words (婚纱, 军装, 工作) are missing, so 那个 and Korean slip into the middle"
+          },
+          prescription: {
+            ko: "문장 틀은 이미 잡혀 있어요. 자주 쓰는 일상·결혼·이동 단어만 채우면 한국어 없이 5분 이상 대화가 이어집니다.",
+            en: "The frames are already there. Fill in the everyday, wedding and travel words you actually use, and the conversation runs five minutes without Korean."
+          }
+        },
+        roadmap: [
+          {
+            period: { ko: "지금 · 1회차", en: "Now · Lesson 1" },
+            title: { ko: "결혼식 이야기를 6분 동안 중국어로", en: "Six minutes of wedding day, in Chinese" },
+            body: {
+              ko: "하고 싶은 이야기는 분명해요. 다만 婚纱·军装 같은 단어가 비어 중간에 ‘那个’와 한국어가 들어갑니다. 문장을 잇는 틀(因为~所以~)은 이미 가지고 있어요.",
+              en: "What you want to say is clear; 婚纱 and 军装 are missing, so 那个 and Korean fill the gaps. The linking frame 因为~所以~ is already yours."
+            }
+          },
+          {
+            period: { ko: "4주 후 · 한 달", en: "In 4 weeks · One month" },
+            title: { ko: "생활 단어 30개로 5분 수다", en: "Five minutes of talk from thirty words" },
+            body: {
+              ko: "결혼·직업·음식·장소 단어 30개를 채우면, 한국어를 섞지 않고 일상 대화를 5분 이상 끌고 갑니다. 한 달 리포트에서 같은 세 문장의 전후를 나란히 비교해요.",
+              en: "Thirty words for weddings, jobs, food and places keep a daily conversation going for five minutes without Korean — and the monthly report sets the same three sentences side by side."
+            }
+          },
+          {
+            period: { ko: "12주 후 · 분기", en: "In 12 weeks · A quarter" },
+            title: { ko: "중급 1 — 了/过로 하루 통째로", en: "Intermediate 1 — a whole day with 了/过" },
+            body: {
+              ko: "과거 경험(了/过)과 이유를 자연스럽게 붙여, 결혼식·전역·이사 이야기를 통째로 중국어로 말합니다. 듣기는 소리가 겹치는 통화에서도 핵심을 잡습니다.",
+              en: "Past experience with 了/过 joined to reasons, so a wedding, a discharge and fifteen moves come out whole in Chinese — with the key word caught even on a noisy line."
+            }
+          }
+        ],
+        firstMission: {
+          title: { ko: "오늘의 3분 복습 미션", en: "Today’s three-minute review" },
+          body: {
+            ko: "통화에서 막혔던 세 단어를 소리 내어 세 번씩 읽어 주세요. 뜻보다 성조를 먼저 봅니다.",
+            en: "Read the three words you stalled on aloud, three times each. Watch the tones before the meaning."
+          },
+          steps: [
+            { ko: "婚纱 (hūnshā) — 웨딩드레스", en: "婚纱 (hūnshā) — wedding dress" },
+            { ko: "军装 (jūnzhuāng) — 군복", en: "军装 (jūnzhuāng) — army uniform" },
+            { ko: "工作 (gōngzuò) — 일·직업, 作业(숙제)와 구분", en: "工作 (gōngzuò) — work, not 作业 (homework)" }
+          ]
+        },
+        comments: {
+          pronunciation: {
+            ko: "성조의 방향은 잡혀 있어요. 婚纱(hūnshā)·军装(jūnzhuāng)처럼 1성이 두 번 이어지는 단어에서 높낮이가 평평해집니다. 1성은 끝까지 높게 유지하면 훨씬 또렷해져요.",
+            en: "The direction of your tones is right; where a first tone follows a first, as in 婚纱 and 军装, the pitch flattens. Holding that first tone high to the end clears it up."
+          },
+          vocabulary: {
+            ko: "동사(是, 吃, 去)는 바로 나오는데, 결혼·직업·음식 명사가 비어 ‘那个’로 버팁니다. 6분 통화에서 ‘那个’가 여러 번 나온 이유예요.",
+            en: "Verbs (是, 吃, 去) come at once; wedding, job and food nouns are the gap that 那个 covers for — several times in six minutes."
+          },
+          sentences: {
+            ko: "因为~所以~로 이유를 붙이는 틀은 이미 있어요. 다만 한 문장이 짧고, 중간에 단어를 고르느라 끊깁니다.",
+            en: "You already attach reasons with 因为~所以~; the sentences are short, and they pause while you choose a word."
+          },
+          listening: {
+            ko: "짧은 질문은 거의 다 잡아요. 통화가 길어지고 소리가 겹치면 핵심 단어를 놓칩니다.",
+            en: "Short questions land almost every time; on a long call, when sound layers over sound, the key word slips."
+          },
+          fluency: {
+            ko: "6분 17초를 끝까지 이어 갔어요. 다만 문장 중간에 단어를 고르는 멈춤이 잦습니다.",
+            en: "You kept going for six minutes and seventeen seconds — with frequent stops mid-sentence to pick a word."
+          }
+        },
+        utterances: [
+          {
+            student: "他的作业就是军人。",
+            studentEn: "Tā de zuòyè jiùshì jūnrén · 그의 숙제는 군인이다",
+            teacher: "他的工作是军人。",
+            teacherEn: "Tā de gōngzuò shì jūnrén · 그의 일은 군인이다",
+            note: {
+              ko: "‘作业’은 숙제·과제예요. 직업은 ‘工作(gōngzuò)’ 또는 ‘职业(zhíyè)’. 한 글자 차이로 뜻이 완전히 달라집니다.",
+              en: "作业 means homework. A job is 工作 (gōngzuò) or 职业 (zhíyè) — one character changes everything."
+            }
+          },
+          {
+            student: "我们没有吃，一点。",
+            studentEn: "Wǒmen méiyǒu chī, yīdiǎn · 우리는 안 먹었어, 조금",
+            teacher: "我们太忙了，几乎没吃。",
+            teacherEn: "Wǒmen tài máng le, jīhū méi chī · 너무 바빠서 거의 못 먹었어요",
+            note: {
+              ko: "결혼식 날 바빠서 거의 못 먹은 상황이에요. ‘거의 ~하지 않다’는 ‘几乎(jīhū)’ + 부정으로 말해요. ‘一点’은 ‘조금’이라 이 자리에 맞지 않습니다.",
+              en: "A wedding day too busy to eat: ‘almost not’ is 几乎 (jīhū) plus a negative. 一点 means ‘a little’ and does not fit here."
+            }
+          },
+          {
+            student: "不知道在别的城市是那个中文说怎么呢。",
+            studentEn: "Bù zhīdào zài bié de chéngshì shì nàge zhōngwén shuō zěnme ne · 다른 도시에서는 그게 중국어로 뭐라고 하는지 몰라요",
+            teacher: "我想知道‘婚纱’用中文怎么说。",
+            teacherEn: "Wǒ xiǎng zhīdào ‘hūnshā’ yòng zhōngwén zěnme shuō · ‘웨딩드레스’가 중국어로 뭐라고 하는지 알고 싶어요",
+            note: {
+              ko: "모르는 단어는 문장을 길게 돌리지 않고 ‘我想知道 A 用中文怎么说’ 한 틀로 바로 물어요. 웨딩드레스는 ‘婚纱(hūnshā)’입니다.",
+              en: "For a word you do not know, skip the long detour and ask with one frame: 我想知道 A 用中文怎么说. Wedding dress is 婚纱 (hūnshā)."
+            }
+          }
+        ],
+        strength: {
+          title: { ko: "이야기를 스스로 이어 가는 힘", en: "You carry the story yourself" },
+          body: {
+            ko: "결혼식 날 이야기를, 물어보지 않아도 다음 장면까지 이어 갔어요. 6분 17초 동안 대화가 끊기지 않은 건 틀린 문장을 고치는 힘보다 오래 쓰는 힘이에요. 이번 4주는 그 힘에 단어만 얹습니다.",
+            en: "You took the wedding day story to the next scene without being asked. Six minutes and seventeen seconds without a break is a longer-lasting skill than correcting a sentence — these four weeks only add words to it."
+          }
+        },
+        plan: [
+          {
+            week: "W1",
+            title: { ko: "결혼·직업·음식 단어 20개", en: "Twenty wedding, job and food words" },
+            body: { ko: "婚纱, 军装, 工作, 生鱼片, 麻辣烫처럼 내 이야기에 실제로 나오는 단어 20개를 문장 틀에 끼워 말하기.", en: "Twenty words from your own stories — 婚纱, 军装, 工作, 生鱼片, 麻辣烫 — slotted into frames you already use." }
+          },
+          {
+            week: "W2",
+            title: { ko: "1성 두 번, 높게 유지", en: "Two first tones, held high" },
+            body: { ko: "婚纱(hūnshā), 军装(jūnzhuāng)처럼 1성이 두 번 오는 단어를 낱말 단위로 20번씩, 끝음절까지 높게 읽기.", en: "Read words with two first tones (婚纱, 军装) twenty times each, word by word, keeping the pitch high to the last syllable." }
+          },
+          {
+            week: "W3",
+            title: { ko: "了로 작년 결혼식 이야기", en: "Last year’s wedding, with 了" },
+            body: { ko: "작년 8월 23일 결혼식 이야기를 세 문장으로, 전부 了로 과거를 표시해 말하기.", en: "Tell the wedding of 23 August last year in three sentences, each marked past with 了." }
+          },
+          {
+            week: "W4",
+            title: { ko: "한국어 없이 5분", en: "Five minutes without Korean" },
+            body: { ko: "통화 5분을 한국어 없이. 막히면 ‘那个’ 대신 ‘就是说…’, ‘怎么说呢…’로 이어 가기.", en: "Five minutes on the phone with no Korean — 那个 replaced by 就是说… or 怎么说呢… when you stall." }
+          }
+        ]
+      },
+
+      monthly: {
+        date: "2026-12-05",
+        session: { ko: "4회차 · 1~4회 누적", en: "Lessons 1–4 · Cumulative" },
+        scores: { pronunciation: 3.6, vocabulary: 3.4, sentences: 4.0, listening: 3.6, fluency: 4.2 },
+        beforeLabel: "1회차 · 12.04",
+        afterLabel: "4회차 · 12.05",
+        compareNote: "1회차의 문장이 4회차에 어떻게 달라졌는지",
+        missionsHead: { ko: "다음 5회차 미션", en: "Next lesson’s missions" },
+        stats: [
+          { value: "4", label: { ko: "통화 수업 (33분)", en: "calls (33 min)" } },
+          { value: "18", label: { ko: "새 표현", en: "new expressions" } },
+          { value: "100%", label: { ko: "4회차 중국어 몰입", en: "full Chinese in L4" } }
+        ],
+        compare: [
+          {
+            before: "我要去田园。",
+            after: "我要回铁原。",
+            note: {
+              ko: "‘田园’은 전원·밭이라는 일반 명사예요. 지명은 ‘铁原(Tiěyuán)’, 내가 돌아가는 곳에는 去 대신 ‘回’를 씁니다.",
+              en: "田园 means countryside. The place name is 铁原 (Tiěyuán), and for a place you return to, 回 replaces 去."
+            }
+          },
+          {
+            before: "晚上我吃那个鲤鱼 / 鱼。",
+            after: "晚上我吃生鱼片和麻辣烫。",
+            note: {
+              ko: "‘鲤鱼’는 잉어 한 종류라 회가 안 돼요. 회는 ‘生鱼片’, 마라탕은 ‘麻辣烫’. 那个 대신 메뉴 이름을 통째로 말했어요.",
+              en: "鲤鱼 is carp, not sashimi. Sashimi is 生鱼片, malatang is 麻辣烫 — the dish names came out whole instead of 那个."
+            }
+          },
+          {
+            before: "听不清楚的原因是外界的道理。",
+            after: "外面太吵了，我听不清楚。",
+            note: {
+              ko: "‘道理’는 도리·이치라 이유가 안 돼요. 원인(外面太吵了)을 앞에, 결과(我听不清楚)를 뒤에 두면 한 문장으로 끝납니다.",
+              en: "道理 means principle, not cause. Put the reason first (外面太吵了) and the result after (我听不清楚) — one sentence, done."
+            }
+          }
+        ],
+        mastered: [
+          {
+            expression: "婚纱 / 军装",
+            meaning: { ko: "hūnshā / jūnzhuāng · 웨딩드레스·군복", en: "hūnshā / jūnzhuāng — wedding dress, army uniform" },
+            example: "我穿婚纱，他穿军装。"
+          },
+          {
+            expression: "铁原 (Tiěyuán)",
+            meaning: { ko: "철원 · 돌아가는 곳에는 回", en: "Cheorwon — going back there takes 回" },
+            example: "我要回铁原。"
+          },
+          {
+            expression: "生鱼片 · 金针菇 · 海带",
+            meaning: { ko: "shēngyúpiàn · jīnzhēngū · hǎidài · 회·팽이버섯·미역", en: "shēngyúpiàn · jīnzhēngū · hǎidài — sashimi, enoki, seaweed" },
+            example: "晚上我吃生鱼片，还有金针菇和海带。"
+          },
+          {
+            expression: "退伍 · 十五次搬家",
+            meaning: { ko: "tuìwǔ · shíwǔ cì bānjiā · 전역·15번 이사", en: "tuìwǔ · shíwǔ cì bānjiā — discharge, fifteen moves" },
+            example: "他快退伍了，我们搬过十五次家。"
+          },
+          {
+            expression: "稳定 · 烦恼",
+            meaning: { ko: "wěndìng · fánnǎo · 안정적이다·고민", en: "wěndìng · fánnǎo — steady, worries" },
+            example: "现在生活很稳定，但是也有烦恼。"
+          },
+          {
+            expression: "我请客",
+            meaning: { ko: "wǒ qǐngkè · 내가 한턱낼게", en: "wǒ qǐngkè — it’s on me" },
+            example: "今天晚饭我请客。"
+          }
+        ],
+        missions: [
+          {
+            title: { ko: "철원 도착 후 네 단어 소리 내기", en: "Four words aloud once you arrive" },
+            body: {
+              ko: "도착하면 生鱼片, 稳定, 烦恼, 我请客을 한 번씩 소리 내어 말해 보세요. 문장 하나씩 붙이면 더 좋아요.",
+              en: "On arrival, say 生鱼片, 稳定, 烦恼 and 我请客 aloud once each — better still with one sentence around each."
+            }
+          },
+          {
+            title: { ko: "한국어 없이 10분 수다", en: "Ten minutes of talk, no Korean" },
+            body: {
+              ko: "5회차 통화 10분을 한국어 없이. 막히면 ‘那个’ 대신 ‘就是说…’, ‘怎么说呢…’로 이어 가기.",
+              en: "Ten minutes of the next call with no Korean; when you stall, 就是说… or 怎么说呢… instead of 那个."
+            }
+          }
+        ]
+      },
+
       quarterly: null
     },
 
