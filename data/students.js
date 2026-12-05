@@ -790,6 +790,7 @@ window.PORTAL_DATA = {
       diagnostic: {
         date: "2026-12-04",
         session: { ko: "1회차 · 첫 진단", en: "Lesson 1 · First Diagnostic" },
+        level: 2,
         scores: { pronunciation: 3.3, vocabulary: 2.8, sentences: 3.5, listening: 3.2, fluency: 3.6 },
         summary: {
           ko: "6분 17초 동안 결혼식 이야기를 끝까지 이어 갔어요. 비어 있는 건 문법이 아니라 결혼·직업·음식 단어입니다.",
