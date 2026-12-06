@@ -1,4 +1,4 @@
-# DASOL KOREAN · 학생 성장 리포트 포털
+# HARU KOREAN · 학생 성장 리포트 포털
 
 온라인 한국어 과외 학생이 **자기 코드로 들어와** 첫 수업 진단 · 한 달 리포트 · 분기 리포트를 보는 정적 웹사이트입니다.
 서버도, 빌드도, 외부 라이브러리도 필요 없습니다. 폴더를 그대로 GitHub Pages에 올리면 끝입니다.
@@ -63,7 +63,7 @@ korean-tutoring-portal/
   totalLessons: 3,
   lessonFormat: { ko: "주 1회 · 50분", en: "Weekly · 50 min" },
   startedAt: "2026-12-05",
-  teacher: { ko: "다솔 쌤", en: "Dasol" },
+  teacher: { ko: "하루 쌤", en: "Dasol" },
   diagnostic: { ... },                 // 첫 수업 후
   monthly: null,                       // 한 달 후에 채우기
   quarterly: null                      // 세 달 후에 채우기

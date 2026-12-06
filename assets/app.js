@@ -1,5 +1,5 @@
 /* ============================================================
-   DASOL KOREAN · 학생 성장 리포트 포털
+   하루쌤 한국어 (HARU KOREAN) · 학생 성장 리포트 포털
    데이터는 data/students.js 에서 읽습니다. 이 파일은 건드리지 않아도 됩니다.
    ============================================================ */
 (function () {
@@ -522,7 +522,7 @@
     return '' +
       '<div class="block">' +
       '  <div class="block-head"><h3>지금 → 4주 후 → 12주 후 <em>What changes, and when</em></h3>' +
-      '    <p>다솔 쌤과 배우면 달라지는 것</p></div>' +
+      '    <p>하루쌤과 배우면 달라지는 것</p></div>' +
       '  <div class="card timeline"><ol class="tl">' + rows + '</ol></div>' +
       '</div>';
   }
@@ -852,7 +852,7 @@
     var gameBtn = document.getElementById('gameBtn');
     if (gameBtn) gameBtn.href = 'game.html?code=' + encodeURIComponent(s.code);
     document.getElementById('updatedAt').textContent = fmtDate(DATA.updatedAt);
-    document.title = s.name.en + ' · 다솔 한국어 리포트';
+    document.title = s.name.en + ' · 하루쌤 한국어 리포트';
   }
 
   function openStudent(s) {
@@ -876,7 +876,7 @@
     try { sessionStorage.removeItem('dk.student'); } catch (e) {}
     reportView.hidden = true;
     loginView.hidden = false;
-    document.title = '다솔 한국어 · 학생 성장 리포트 | DASOL KOREAN';
+    document.title = '하루쌤 한국어 · 학생 성장 리포트 | HARU KOREAN';
     codeInput.value = '';
     clearError();
     attempts = 0;

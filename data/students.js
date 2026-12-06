@@ -1,5 +1,5 @@
 /* ============================================================
-   DASOL KOREAN · 학생 성장 리포트 포털 — 데이터 파일
+   하루쌤 한국어 (HARU KOREAN) · 학생 성장 리포트 포털 — 데이터 파일
    ------------------------------------------------------------
    ★ 새 학생을 추가할 때는 아래 "학생 추가 템플릿"을 복사해서
      students 안에 붙여 넣고 값만 바꾸면 됩니다.
@@ -53,7 +53,7 @@
      totalLessons: 1,
      lessonFormat: { ko: "주 1회 · 50분", en: "Weekly · 50 min" },
      startedAt: "2026-12-05",
-     teacher: { ko: "다솔 쌤", en: "Dasol" },
+     teacher: { ko: "하루 쌤", en: "Haru" },
      diagnostic: {
        date: "2026-12-05",
        session: { ko: "1회차", en: "Lesson 1" },
@@ -86,8 +86,8 @@ window.PORTAL_DATA = {
   updatedAt: "2026-12-05",
 
   brand: {
-    ko: "다솔 한국어",
-    en: "DASOL KOREAN",
+    ko: "하루쌤 한국어",
+    en: "HARU KOREAN",
     headline: "말이 트이는\n순간을, 기록합니다.",
     headlineEn: "A record of the moment your Korean starts to flow.",
     intro:
@@ -117,7 +117,7 @@ window.PORTAL_DATA = {
   ],
 
   /* 로그인 화면에 안내되는 체험용 코드 */
-  samples: ["DEMO01", "DEMO02", "DEMO03", "DEMO04"],
+  samples: ["DEMO01", "DEMO02", "DEMO03"],
 
   students: {
     /* ------------------------------------------------------------
@@ -132,7 +132,7 @@ window.PORTAL_DATA = {
       totalLessons: 13,
       lessonFormat: { ko: "주 1회 · 50분", en: "Weekly · 50 min" },
       startedAt: "2026-09-07",
-      teacher: { ko: "다솔 쌤", en: "Dasol" },
+      teacher: { ko: "하루 쌤", en: "Haru" },
 
       /* 복습 게임 단어 — game.html?code=DEMO01 의 ‘선생님 수업 단어’로 나옵니다.
          이 리포트의 여행·일상 어휘와 수업에서 고친 표현들. */
@@ -434,7 +434,7 @@ window.PORTAL_DATA = {
       totalLessons: 6,
       lessonFormat: { ko: "주 1회 · 50분", en: "Weekly · 50 min" },
       startedAt: "2026-10-26",
-      teacher: { ko: "다솔 쌤", en: "Dasol" },
+      teacher: { ko: "하루 쌤", en: "Haru" },
 
       /* 복습 게임 단어 — game.html?code=DEMO02 의 ‘선생님 수업 단어’로 나옵니다.
          K-드라마·일상 회화 수업의 장소 조사와 ‘-는 걸 좋아해요’ 표현. */
@@ -653,7 +653,7 @@ window.PORTAL_DATA = {
       totalLessons: 2,
       lessonFormat: { ko: "주 2회 · 40분", en: "Twice a week · 40 min" },
       startedAt: "2026-12-01",
-      teacher: { ko: "다솔 쌤", en: "Dasol" },
+      teacher: { ko: "하루 쌤", en: "Haru" },
 
       /* 복습 게임 단어 — game.html?code=DEMO03 의 ‘선생님 수업 단어’로 나옵니다.
          비즈니스 한국어 첫 4주의 회의·보고서 단어와 ‘-입니다 / -해요’ 틀. */
@@ -817,7 +817,7 @@ window.PORTAL_DATA = {
        ------------------------------------------------------------ */
     DEMO04: {
       code: "DEMO04",
-      name: { ko: "김다솔 (多帅) · 예시 04", en: "Dasol Kim (Duoshuai) · Demo 04" },
+      name: { ko: "예시 학생 (多帅) · 예시 04", en: "Demo student (Duoshuai) · Demo 04" },
       native: { ko: "한국어권 · 한국", en: "Korean · Korea" },
       goal: { ko: "중국어 스피킹 (4회 누적)", en: "Chinese Speaking (4 Sessions)" },
       level: 2,
@@ -1083,7 +1083,7 @@ window.PORTAL_DATA = {
 
     /* ------------------------------------------------------------
        DASOL01 · 중국어 스피킹 2회차 (진단만 있음)
-       다솔 님(多帅)의 두 번째 중국어 스피킹 수업 진단.
+       본인(多帅)의 두 번째 중국어 스피킹 수업 진단.
        초급 2(Lv.2) 기준 다섯 영역 · 실제 통화 발화 3문장 · 4주 플랜 +
        학습 타입·병목 처방 · 기대 변화 타임라인 · 3분 복습 미션.
        ------------------------------------------------------------ */

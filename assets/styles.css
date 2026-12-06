@@ -1,5 +1,5 @@
 /* ============================================================
-   DASOL KOREAN · 학생 성장 리포트 포털
+   하루쌤 한국어 (HARU KOREAN) · 학생 성장 리포트 포털
    Soft aurora glass — lavender · sky · peach.
    No external fonts, no CDN. Local / system Pretendard fallback.
    ============================================================ */
@@ -150,6 +150,10 @@ a{color:inherit}
 }
 .brand-name em{
   font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.19em;color:var(--ink-4);
+}
+.brand-slogan{
+  margin-top:9px;padding-left:52px;
+  font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink-3);
 }
 
 .brand-copy{margin-top:clamp(34px,7vh,74px);max-width:580px;position:relative;z-index:1}
