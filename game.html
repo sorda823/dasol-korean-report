@@ -786,7 +786,7 @@ textarea{font:inherit;color:inherit}
 
   <div class="coderow" id="codeRow">
     <span class="codebadge" id="codeBadge">
-      <span>학생 코드</span><b id="codeLabel">공용 모드</b>
+      <span id="codeKind">학생 코드</span><b id="codeLabel">공용 모드</b>
     </span>
     <a class="codelink" id="codeBack" href="index.html" hidden>← 리포트로 돌아가기</a>
     <a class="codelink" id="codeChange" href="index.html" hidden>코드 변경</a>
@@ -1144,8 +1144,11 @@ textarea{font:inherit;color:inherit}
   var $ = function(id){ return document.getElementById(id); };
 
   /* ---------------------------------------------------------
-     student code — game.html?code=DEMO01
-     code 가 있으면 그 학생의 ‘선생님 수업 단어’(data/students.js gameWords) +
+     두 가지로 열린다.
+       game.html?code=DEMO01 — 학생 코드. data/students.js 의 gameWords 를 쓴다.
+       game.html?t=...       — 선생님용 편집 페이지가 만든 ‘수업 단어’ 세트.
+                               t 는 { n?: 이름, w: [[단어, 뜻], ...] } 를 UTF-8 base64url 로 인코딩한 값.
+     둘 중 하나라도 있으면 ‘선생님 수업 단어’ +
      학생이 직접 추가한 단어(localStorage)를 합쳐 ‘내 단어’로 쓴다.
      --------------------------------------------------------- */
   function queryParam(name){
@@ -1158,11 +1161,34 @@ textarea{font:inherit;color:inherit}
     return String(raw || '').toUpperCase().replace(/[\s\-–—_.]/g, '');
   }
 
+  function b64urlDecode(str){
+    var s = String(str || '').trim();
+    if(!s) return '';
+    s = s.replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, '');
+    while(s.length % 4) s += '=';
+    var bin = window.atob(s);
+    var bytes = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if(window.TextDecoder) return new TextDecoder('utf-8').decode(bytes);
+    var esc = '';
+    for(var j = 0; j < bytes.length; j++) esc += '%' + ('0' + bytes[j].toString(16)).slice(-2);
+    try{ return decodeURIComponent(esc); }catch(e){ return ''; }
+  }
+
+  /* 이름이나 단어 목록에서 만드는 짧은 키 — 학생이 추가한 단어를 담아 둘 localStorage 이름 */
+  function simpleHash(str){
+    var h = 2166136261, s = String(str || '');
+    for(var i = 0; i < s.length; i++){
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+
   var CODE = normCode(queryParam('code'));
   var STUDENT = (CODE && window.PORTAL_DATA && window.PORTAL_DATA.students)
     ? window.PORTAL_DATA.students[CODE] : null;
   var CODE_MODE = !!(STUDENT && STUDENT.code);
-  var MY_KEY = CODE_MODE ? ('haru_student_words_' + STUDENT.code) : '';
 
   function pairFrom(obj){
     if(typeof obj === 'string') return parseWords(obj)[0] || { word: obj.trim(), meaning: '' };
@@ -1172,7 +1198,45 @@ textarea{font:inherit;color:inherit}
     return word ? { word: word, meaning: meaning } : null;
   }
 
+  /* t 파라미터 → { n: 이름, w: [{word, meaning}, ...] } 로 풀어 둔다. */
+  function readWordSet(raw){
+    if(!raw) return null;
+    var data = null;
+    try{ data = JSON.parse(b64urlDecode(raw)); }catch(e){ return null; }
+    if(!data) return null;
+
+    var list = Array.isArray(data.w) ? data.w : (Array.isArray(data.words) ? data.words : []);
+    var seen = {}, words = [];
+    list.forEach(function(item){
+      var p = null;
+      if(Array.isArray(item)){
+        var w = String(item[0] == null ? '' : item[0]).trim();
+        if(w) p = { word: w, meaning: String(item[1] == null ? '' : item[1]).trim() };
+      } else {
+        p = pairFrom(item);
+      }
+      if(!p || seen[p.word]) return;
+      seen[p.word] = 1;
+      words.push(p);
+    });
+    if(!words.length) return null;
+
+    var name = String(data.n || data.name || data.student || '').trim().slice(0, 40);
+    return { n: name, w: words };
+  }
+
+  var SET = readWordSet(queryParam('t'));
+  var SET_MODE = !!(SET && SET.w.length);
+  var DECK_MODE = CODE_MODE || SET_MODE;
+
+  var MY_KEY = CODE_MODE ? ('haru_student_words_' + STUDENT.code)
+    : SET_MODE ? ('haru_student_words_t_' + (SET.n
+        ? 'n' + simpleHash(SET.n)
+        : 'w' + simpleHash(SET.w.map(function(p){ return p.word + ':' + p.meaning; }).join('|'))))
+    : '';
+
   function tutorWords(){
+    if(SET_MODE) return SET.w.slice();
     if(!CODE_MODE) return [];
     return (STUDENT.gameWords || []).map(pairFrom).filter(Boolean);
   }
@@ -1197,7 +1261,7 @@ textarea{font:inherit;color:inherit}
 
   /* ‘내 단어’ 하나로 쓰이는 목록 — 공용 모드는 적은 그대로, 학생 코드는 선생님 단어 + 내가 추가한 단어. */
   function deckItems(){
-    if(!CODE_MODE) return parseWords(customText());
+    if(!DECK_MODE) return parseWords(customText());
     return tutorWords().concat(myWords());
   }
 
@@ -1319,15 +1383,15 @@ textarea{font:inherit;color:inherit}
   }
 
   function applyWords(store){
-    var items = CODE_MODE ? deckItems() : parseWords(wordInput.value);
+    var items = DECK_MODE ? deckItems() : parseWords(wordInput.value);
     if(!items.length){
       parseNote.classList.remove('warn');
-      parseNote.textContent = CODE_MODE ? '단어를 기다리고 있어요' : '단어를 하나 이상 넣어 주세요';
+      parseNote.textContent = DECK_MODE ? '단어를 기다리고 있어요' : '단어를 하나 이상 넣어 주세요';
       W.items = []; W.i = 0; W.show = false;
       renderWord(false);
       return false;
     }
-    if(store && !CODE_MODE) setCustomText(wordInput.value);
+    if(store && !DECK_MODE) setCustomText(wordInput.value);
     W.items = items;
     W.i = 0;
     W.show = false;
@@ -1338,7 +1402,7 @@ textarea{font:inherit;color:inherit}
 
   function renderWord(animate){
     if(!W.items.length){
-      wordText.textContent = CODE_MODE ? '단어를 적어 주세요' : '단어를 넣어 주세요';
+      wordText.textContent = DECK_MODE ? '단어를 적어 주세요' : '단어를 넣어 주세요';
       wordText.classList.add('small');
       wordMeaning.hidden = true;
       wordMeaning.textContent = '';
@@ -1408,7 +1472,7 @@ textarea{font:inherit;color:inherit}
      1-B. 학생 코드 모드 — 선생님 단어 + 내가 추가한 단어
      --------------------------------------------------------- */
   function renderDeck(){
-    if(!CODE_MODE) return;
+    if(!DECK_MODE) return;
     var t = tutorWords();
     var m = myWords();
 
@@ -1464,7 +1528,7 @@ textarea{font:inherit;color:inherit}
       if(!box) return;
       var chip = box.querySelector('[data-set="custom"]');
       if(!chip) return;
-      chip.textContent = '내 단어' + (CODE_MODE && n ? ' · ' + n : '');
+      chip.textContent = '내 단어' + (DECK_MODE && n ? ' · ' + n : '');
     });
   }
 
@@ -1478,7 +1542,7 @@ textarea{font:inherit;color:inherit}
   }
 
   function addMyWord(){
-    if(!CODE_MODE) return;
+    if(!DECK_MODE) return;
     var input = $('quickInput');
     var note = $('quickNote');
     var raw = String(input.value || '').trim();
@@ -1537,20 +1601,32 @@ textarea{font:inherit;color:inherit}
   function initCodeUI(){
     var badge = $('codeBadge');
     var label = $('codeLabel');
+    var kind = $('codeKind');
 
-    if(CODE_MODE){
-      label.textContent = STUDENT.code;
+    if(DECK_MODE){
       badge.classList.add('is-code');
-      $('codeBack').hidden = false;
-      $('codeChange').hidden = false;
       $('codeHint').hidden = true;
       $('wordEditor').hidden = true;
       $('deckBox').hidden = false;
+
+      if(CODE_MODE){
+        kind.textContent = '학생 코드';
+        label.textContent = STUDENT.code;
+        $('codeBack').hidden = false;
+        $('codeChange').hidden = false;
+      } else {
+        kind.textContent = '수업 단어';
+        label.textContent = SET.n || '단어 세트';
+        $('codeBack').hidden = true;
+        $('codeChange').hidden = true;
+      }
+
       var wordsSub = document.querySelector('#panel-words .panel-head p');
       if(wordsSub) wordsSub.textContent = '선생님 수업 단어 + 내가 추가한 단어, 한 장씩 크게 보여 줘요.';
       renderDeck();
       updateSetLabels();
     } else {
+      kind.textContent = '학생 코드';
       label.textContent = '공용 모드';
       badge.classList.remove('is-code');
       $('codeBack').hidden = true;
@@ -1558,6 +1634,8 @@ textarea{font:inherit;color:inherit}
       $('codeHint').hidden = false;
       if(CODE){
         $('codeHint').textContent = '코드 ' + CODE + '를 찾지 못했습니다. 공용 모드로 열었습니다.';
+      } else if(queryParam('t')){
+        $('codeHint').textContent = '단어 세트 링크를 읽지 못했습니다. 선생님께 링크를 다시 받아 주세요.';
       }
       $('wordEditor').hidden = false;
       $('deckBox').hidden = true;
@@ -2049,9 +2127,9 @@ textarea{font:inherit;color:inherit}
     Array.prototype.forEach.call($('flashSets').querySelectorAll('.chip'), function(c){
       c.classList.toggle('is-on', c === b);
     });
-    $('flashCustomBox').hidden = CODE_MODE || (b.dataset.set !== 'custom');
+    $('flashCustomBox').hidden = DECK_MODE || (b.dataset.set !== 'custom');
     setFlashDeck(b.dataset.set);
-    if(!CODE_MODE && b.dataset.set === 'custom' && !F.deck.length) $('flashCustomInput').focus();
+    if(!DECK_MODE && b.dataset.set === 'custom' && !F.deck.length) $('flashCustomInput').focus();
   });
 
   $('btnFlashCustom').addEventListener('click', function(){
@@ -2097,7 +2175,7 @@ textarea{font:inherit;color:inherit}
       $('matchCustomNote').classList.add('warn');
       $('matchGrid').textContent = '';
       $('matchDone').hidden = true;
-      $('matchProgress').textContent = CODE_MODE
+      $('matchProgress').textContent = DECK_MODE
         ? '단어 ' + pairs.length + '개 · 4개부터 짝을 만들 수 있어요'
         : '0 / 0 짝';
       $('matchPairs').textContent = '0';
@@ -2196,7 +2274,7 @@ textarea{font:inherit;color:inherit}
     Array.prototype.forEach.call($('matchSets').querySelectorAll('.chip'), function(c){
       c.classList.toggle('is-on', c === b);
     });
-    $('matchCustomBox').hidden = CODE_MODE || (b.dataset.set !== 'custom');
+    $('matchCustomBox').hidden = DECK_MODE || (b.dataset.set !== 'custom');
     M.set = b.dataset.set;
     newMatch();
   });
@@ -2331,7 +2409,7 @@ textarea{font:inherit;color:inherit}
      --------------------------------------------------------- */
   initCodeUI();
 
-  if(!CODE_MODE){
+  if(!DECK_MODE){
     var bootText = customText();
     setCustomText(bootText);
     wordInput.value = bootText;

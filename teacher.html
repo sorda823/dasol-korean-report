@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하루쌤 한국어 · 수업 단어 편집 | HARU KOREAN</title>
+<meta name="description" content="하루쌤 한국어 선생님용 — 수업 단어를 적고 고쳐서 학생용 복습 게임 링크를 바로 만드는 페이지.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#faf8ff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23A78BFA'/%3E%3Cstop offset='.58' stop-color='%237DD3FC'/%3E%3Cstop offset='1' stop-color='%23FDBA74'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='sans-serif' font-size='34' font-weight='700' fill='%23ffffff'%3E%ED%95%98%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   하루쌤 한국어 · 선생님용 수업 단어 편집
+   Self-contained. No external fonts, no CDN, no tracking.
+   ============================================================ */
+
+:root{
+  --ink:#241E3A;
+  --ink-2:#4A4168;
+  --ink-3:#7B729B;
+  --ink-4:#A79FC0;
+
+  --line:rgba(140,118,190,.16);
+  --line-soft:rgba(140,118,190,.10);
+
+  --violet:#8B6CF6;
+  --sky-deep:#5B8DEF;
+  --mint:#3FC5A4;
+  --coral:#FF8A5C;
+
+  --glass:rgba(255,255,255,.62);
+  --glass-border:rgba(255,255,255,.88);
+  --glass-shadow:0 26px 58px rgba(96,82,148,.13), 0 2px 6px rgba(96,82,148,.06), 0 0 0 1px rgba(140,118,190,.07), inset 0 1px 0 rgba(255,255,255,.95);
+
+  --grad:linear-gradient(100deg,#7C5CE0 0%,#C86BD8 48%,#FF8A5C 100%);
+  --grad-cta:linear-gradient(100deg,#9B7BF8 0%,#E88FD9 52%,#FFB08A 100%);
+
+  --radius:26px;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:#FAF8FF;
+  line-height:1.55;
+  letter-spacing:-.015em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  min-height:100dvh;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(720px 620px at 3% -8%, rgba(193,172,255,.9), rgba(193,172,255,0) 62%),
+    radial-gradient(840px 700px at 101% -2%, rgba(159,213,255,.82), rgba(159,213,255,0) 64%),
+    radial-gradient(880px 760px at 98% 97%, rgba(255,186,152,.7), rgba(255,186,152,0) 66%),
+    radial-gradient(780px 700px at 1% 92%, rgba(170,240,218,.6), rgba(170,240,218,0) 66%),
+    radial-gradient(620px 560px at 52% 44%, rgba(224,206,255,.5), rgba(224,206,255,0) 68%),
+    linear-gradient(180deg,#FAF6FF 0%,#F5F0FE 44%,#FFF8F2 100%);
+}
+
+h1,h2,h3,p,ul,li{margin:0}
+ul{list-style:none;padding:0}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,textarea{font:inherit;color:inherit}
+::selection{background:rgba(139,108,246,.18)}
+:focus-visible{outline:2px solid rgba(139,108,246,.55);outline-offset:3px}
+
+.wrap{
+  width:100%;
+  max-width:880px;
+  margin:0 auto;
+  padding:clamp(16px,3vw,28px) clamp(14px,3.2vw,26px) 40px;
+}
+
+/* ---------------- header ---------------- */
+
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:clamp(14px,2.4vw,22px);
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.seal{
+  flex:none;
+  width:42px;height:42px;border-radius:14px;
+  display:grid;place-items:center;
+  background:linear-gradient(140deg,#A78BFA,#7DD3FC 58%,#FDBA74);
+  color:#fff;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1;
+  box-shadow:0 10px 20px rgba(140,110,246,.3), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.brand-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brand-txt strong{font-size:16px;font-weight:800;letter-spacing:-.035em;line-height:1.2}
+.brand-txt span{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--ink-4)}
+.role-tag{
+  flex:none;
+  display:inline-flex;align-items:center;gap:6px;
+  height:28px;padding:0 12px;border-radius:999px;
+  background:rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.92);
+  font-size:10px;font-weight:800;letter-spacing:.04em;color:#7A6BA8;
+}
+.role-tag i{width:6px;height:6px;border-radius:50%;background:var(--grad-cta);display:block}
+
+/* ---------------- cards ---------------- */
+
+.card{
+  position:relative;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);
+  backdrop-filter:blur(24px) saturate(150%);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  box-shadow:var(--glass-shadow);
+  padding:clamp(16px,2.6vw,22px);
+  margin-bottom:clamp(12px,2vw,16px);
+}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .card{background:rgba(255,255,255,.9)}
+}
+
+.card-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card-head h2{font-size:15px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.card-head h2 .step{
+  flex:none;width:22px;height:22px;border-radius:8px;
+  display:grid;place-items:center;
+  background:rgba(139,108,246,.12);
+  color:#7C5CE0;font-size:10.5px;font-weight:800;letter-spacing:0;
+}
+.card-head p{font-size:11.5px;color:var(--ink-3);letter-spacing:-.01em;line-height:1.5}
+.card-head .side{font-size:11px;color:var(--ink-3);font-weight:700}
+
+/* ---------------- buttons ---------------- */
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:0 18px;border-radius:14px;
+  font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+  border:1px solid transparent;
+  transition:transform .14s ease, box-shadow .18s ease, background .18s ease, opacity .16s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn.primary{
+  background:var(--grad-cta);
+  color:#fff;
+  box-shadow:0 12px 24px rgba(180,120,220,.28), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.btn.primary:hover{box-shadow:0 16px 30px rgba(180,120,220,.34), inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.soft{
+  background:rgba(255,255,255,.85);
+  border-color:rgba(140,118,190,.18);
+  color:var(--ink-2);
+  box-shadow:0 6px 14px rgba(96,82,148,.07);
+}
+.btn.soft:hover{background:#fff}
+.btn.ghost{background:rgba(255,255,255,.5);border-color:rgba(140,118,190,.16);color:var(--ink-3)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:12.5px;border-radius:12px}
+.btn.full{width:100%;margin-top:10px;border-style:dashed;background:rgba(255,255,255,.55);color:var(--violet);border-color:rgba(139,108,246,.28);font-weight:800}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+/* ---------------- student picker ---------------- */
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:40px;padding:0 14px;border-radius:12px;
+  background:rgba(255,255,255,.8);
+  border:1px solid rgba(140,118,190,.16);
+  font-size:12.5px;font-weight:700;color:var(--ink-2);
+  transition:background .15s ease, border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+.chip b{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--ink-4);font-family:var(--mono)}
+.chip:hover{background:#fff;border-color:rgba(139,108,246,.34)}
+.chip.is-on{
+  background:linear-gradient(100deg,rgba(155,123,248,.14),rgba(255,176,138,.16));
+  border-color:rgba(139,108,246,.5);
+  color:#5B3FBF;
+  box-shadow:0 8px 18px rgba(139,108,246,.16), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.chip.is-on b{color:#7C5CE0}
+.chips .chips-empty{font-size:11.5px;color:var(--ink-3)}
+
+.fields{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.fld{display:flex;flex-direction:column;gap:5px;flex:1 1 200px;min-width:0}
+.fld > span{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-4)}
+.fld input{
+  height:46px;width:100%;
+  padding:0 14px;border-radius:13px;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(140,118,190,.2);
+  font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.fld input::placeholder{color:#BDB5CF;font-weight:600}
+.fld input:focus{outline:none;border-color:rgba(139,108,246,.55);box-shadow:0 0 0 4px rgba(139,108,246,.12)}
+.fields .btn{flex:none}
+
+/* ---------------- word rows ---------------- */
+
+.rows{display:flex;flex-direction:column;gap:8px}
+.roww{display:flex;gap:8px;align-items:center}
+.roww .w,.roww .m{
+  height:46px;min-width:0;
+  padding:0 13px;border-radius:13px;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(140,118,190,.18);
+  font-size:14px;letter-spacing:-.01em;
+  transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.roww .w{flex:1.05 1 0;font-weight:800}
+.roww .m{flex:1 1 0;color:var(--ink-2);font-size:13.5px}
+.roww .w::placeholder,.roww .m::placeholder{color:#C3BCD3;font-weight:600;font-size:13px}
+.roww .w:focus,.roww .m:focus{outline:none;border-color:rgba(139,108,246,.55);box-shadow:0 0 0 4px rgba(139,108,246,.1);background:#fff}
+.roww .x{
+  flex:none;width:38px;height:38px;border-radius:11px;
+  display:grid;place-items:center;
+  color:#B6AEC8;font-size:17px;line-height:1;font-weight:700;
+  background:rgba(255,255,255,.6);
+  border:1px solid rgba(140,118,190,.14);
+  transition:color .15s ease, background .15s ease, border-color .15s ease;
+}
+.roww .x:hover{color:#E4645A;background:rgba(255,120,110,.09);border-color:rgba(255,120,110,.3)}
+
+.countrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.countrow .cnt{font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:.01em}
+.countrow .cnt b{color:#7C5CE0;font-size:13px}
+.countrow .hint{font-size:11px;color:var(--ink-4)}
+
+/* ---------------- paste ---------------- */
+
+.paste{margin-top:14px;border-top:1px dashed rgba(140,118,190,.22);padding-top:12px}
+.paste summary{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:800;color:var(--ink-3);
+  min-height:34px;
+}
+.paste summary::-webkit-details-marker{display:none}
+.paste summary::before{
+  content:"＋";flex:none;width:20px;height:20px;border-radius:7px;
+  display:grid;place-items:center;font-size:12px;font-weight:800;
+  background:rgba(139,108,246,.12);color:#7C5CE0;
+}
+.paste[open] summary::before{content:"－"}
+.paste summary:hover{color:var(--violet)}
+.paste textarea{
+  display:block;width:100%;margin-top:8px;
+  padding:13px 14px;border-radius:14px;
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(140,118,190,.2);
+  font-size:13.5px;line-height:1.85;letter-spacing:-.01em;
+  resize:vertical;min-height:104px;
+}
+.paste textarea:focus{outline:none;border-color:rgba(139,108,246,.55);box-shadow:0 0 0 4px rgba(139,108,246,.1)}
+.paste-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
+.paste-foot .note{font-size:11px;color:var(--ink-4)}
+.paste-foot .note b{color:var(--ink-3)}
+.paste-foot .note.ok{color:#2E9E82;font-weight:700}
+.paste-foot .note.warn{color:#D4694A;font-weight:700}
+
+/* ---------------- link ---------------- */
+
+.urlbox{
+  padding:13px 14px;border-radius:14px;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(140,118,190,.2);
+  max-height:230px;overflow:auto;
+}
+.urlbox code{
+  display:block;
+  font-family:var(--mono);
+  font-size:11.5px;line-height:1.75;letter-spacing:0;
+  color:#4A4168;
+  word-break:break-all;
+  -webkit-user-select:all;user-select:all;
+}
+.urlbox.is-empty code{color:#B6AEC8;font-family:var(--sans);font-size:12px;font-weight:600;-webkit-user-select:none;user-select:none}
+.btns{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap}
+.btns .btn{flex:1 1 150px}
+.note{margin-top:9px;font-size:11px;color:var(--ink-4);line-height:1.6}
+.note.ok{color:#2E9E82;font-weight:700}
+.note.warn{color:#D4694A;font-weight:700}
+
+/* ---------------- saved sets ---------------- */
+
+.sets{display:flex;flex-direction:column;gap:8px}
+.set{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 12px;border-radius:14px;
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(140,118,190,.14);
+  transition:background .15s ease, border-color .15s ease, transform .12s ease;
+}
+.set:hover{background:#fff;border-color:rgba(139,108,246,.3)}
+.set .open{flex:1;display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
+.set .nm{display:flex;flex-direction:column;gap:1px;min-width:0}
+.set .nm b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set .nm span{font-size:10.5px;color:var(--ink-4);font-weight:700}
+.set .go{
+  flex:none;font-size:11px;font-weight:800;color:#7C5CE0;
+  padding:6px 10px;border-radius:9px;background:rgba(139,108,246,.1);
+}
+.set .del{
+  flex:none;width:30px;height:30px;border-radius:9px;
+  display:grid;place-items:center;color:#B6AEC8;font-size:15px;
+}
+.set .del:hover{color:#E4645A;background:rgba(255,120,110,.1)}
+.empty{font-size:11.5px;color:var(--ink-4);padding:4px 2px}
+
+.foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:20px;padding-top:14px;
+  border-top:1px solid rgba(140,118,190,.12);
+  font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--ink-4);
+  text-transform:uppercase;
+}
+.foot a{color:#8A7FB0;text-decoration:none;letter-spacing:.04em;text-transform:none;font-size:11px;font-weight:700}
+.foot a:hover{color:var(--violet)}
+
+/* ---------------- toast ---------------- */
+
+.toast{
+  position:fixed;left:50%;bottom:26px;z-index:50;
+  transform:translate(-50%,16px);
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;padding:0 20px;border-radius:14px;
+  background:rgba(36,30,58,.92);
+  color:#fff;font-size:13px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 16px 34px rgba(36,30,58,.3);
+  opacity:0;pointer-events:none;
+  transition:opacity .2s ease, transform .24s cubic-bezier(.2,.9,.25,1);
+  backdrop-filter:blur(10px);
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+.toast::before{content:"✓";font-size:12px;color:#9BE8CE}
+
+/* ---------------- responsive ---------------- */
+
+@media (max-width:560px){
+  .wrap{padding-top:16px}
+  .role-tag{height:26px;padding:0 10px;font-size:9.5px}
+  .card-head{flex-direction:column;align-items:flex-start;gap:3px}
+  .card-head .side{display:none}
+  .fields{gap:8px}
+  .fld{flex:1 1 100%}
+  .fields .btn{width:100%}
+  .roww{gap:6px}
+  .roww .w,.roww .m{height:44px;padding:0 11px;font-size:13.5px}
+  .roww .x{width:34px;height:34px;border-radius:10px;font-size:16px}
+  .btns .btn{flex:1 1 100%}
+  .btn{font-size:13px}
+  .urlbox{max-height:none;overflow:hidden}
+  .urlbox code{
+    font-size:10.5px;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    line-clamp:2;
+    overflow:hidden;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">하</span>
+      <span class="brand-txt">
+        <strong>하루쌤 한국어</strong>
+        <span>HARU KOREAN</span>
+      </span>
+    </div>
+    <span class="role-tag"><i aria-hidden="true"></i>선생님용 · 수업 단어</span>
+  </header>
+
+  <main>
+
+    <!-- ============ 1. 학생 ============ -->
+    <section class="card" aria-labelledby="h-student">
+      <div class="card-head">
+        <div>
+          <h2 id="h-student"><span class="step" aria-hidden="true">1</span>학생</h2>
+          <p>샘플 학생을 누르면 그 학생의 단어가 그대로 올라와요.</p>
+        </div>
+      </div>
+
+      <div class="chips" id="studentChips"></div>
+
+      <div class="fields">
+        <label class="fld">
+          <span>학생 이름</span>
+          <input id="studentName" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 엠마">
+        </label>
+        <button class="btn ghost" id="btnNew" type="button">새로 시작</button>
+      </div>
+    </section>
+
+    <!-- ============ 2. 수업 단어 ============ -->
+    <section class="card" aria-labelledby="h-words">
+      <div class="card-head">
+        <div>
+          <h2 id="h-words"><span class="step" aria-hidden="true">2</span>수업 단어</h2>
+          <p>단어 · 뜻을 한 줄에 하나씩. ＋로 줄을 늘리고 ×로 지워요.</p>
+        </div>
+        <span class="side" id="wordCount">0개</span>
+      </div>
+
+      <div class="rows" id="wordRows"></div>
+      <button class="btn full" id="btnAddRow" type="button">＋ 단어 추가</button>
+
+      <details class="paste" id="pasteBox">
+        <summary>여러 줄 붙여넣기</summary>
+        <textarea id="pasteInput" rows="4" spellcheck="false" autocomplete="off"
+                  aria-label="여러 줄 단어 붙여넣기"
+                  placeholder="홍대 : Hongdae&#10;매운 음식 : spicy food&#10;주말 : weekend"></textarea>
+        <div class="paste-foot">
+          <span class="note" id="pasteNote">한 줄에 <b>단어 : 뜻</b> · 콜론 없이 단어만 써도 돼요</span>
+          <button class="btn soft sm" id="btnPaste" type="button">목록에 반영</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ 3. 학생용 링크 ============ -->
+    <section class="card" aria-labelledby="h-link">
+      <div class="card-head">
+        <div>
+          <h2 id="h-link"><span class="step" aria-hidden="true">3</span>학생용 게임 링크</h2>
+          <p>단어를 고치면 링크도 바로 새로 만들어져요.</p>
+        </div>
+      </div>
+
+      <div class="urlbox is-empty" id="urlBox">
+        <code id="gameUrl">단어를 넣으면 링크가 나와요</code>
+      </div>
+
+      <div class="btns">
+        <button class="btn primary" id="btnCopy" type="button" disabled>학생용 링크 복사</button>
+        <button class="btn soft" id="btnOpen" type="button" disabled>학생 화면 미리 열기</button>
+      </div>
+
+      <p class="note" id="linkNote">단어를 하나 이상 넣으면 링크가 만들어져요.</p>    </section>
+
+    <!-- ============ 4. 최근 세트 ============ -->
+    <section class="card" aria-labelledby="h-sets">
+      <div class="card-head">
+        <div>
+          <h2 id="h-sets"><span class="step" aria-hidden="true">4</span>최근 세트</h2>
+          <p>이 브라우저에 자동으로 저장돼요. 눌러서 바로 다시 불러와요.</p>
+        </div>
+        <span class="side" id="saveState">—</span>
+      </div>
+
+      <ul class="sets" id="setList"></ul>
+      <p class="empty" id="setEmpty">아직 저장된 세트가 없어요.</p>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>하루쌤 한국어 · HARU KOREAN</span>
+    <a href="index.html">학생 리포트 열기</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요!</div>
+
+<script src="data/students.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------------------------------------------------------
+     site base — 늘 학생이 열 수 있는 주소로 링크를 만든다.
+     (teacher.html 을 파일로 열어 봐도 같은 주소가 나온다)
+     --------------------------------------------------------- */
+  var FALLBACK_BASE = 'https://sorda823.github.io/dasol-korean-report/';
+  function siteBase(){
+    try{
+      if(/^https?:$/.test(location.protocol) && /\/teacher\.html$/.test(location.pathname)){
+        return location.origin + location.pathname.replace(/teacher\.html$/, '');
+      }
+    }catch(e){}
+    return FALLBACK_BASE;
+  }
+  var BASE = siteBase();
+
+  /* ---------------------------------------------------------
+     base64url (UTF-8) — game.html 의 t 파라미터와 같은 규칙
+     --------------------------------------------------------- */
+  function utf8Bytes(str){
+    if(window.TextEncoder) return new TextEncoder().encode(str);
+    var s = unescape(encodeURIComponent(str)), out = [];
+    for(var i = 0; i < s.length; i++) out.push(s.charCodeAt(i));
+    return out;
+  }
+  function b64urlEncode(str){
+    var bytes = utf8Bytes(str), bin = '';
+    for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  /* ---------------------------------------------------------
+     state
+     --------------------------------------------------------- */
+  var DATA = (window.PORTAL_DATA || {});
+  var STUDENTS = DATA.students || {};
+  var SAMPLES = Array.isArray(DATA.samples) ? DATA.samples : [];
+
+  var SETS_KEY = 'haru_teacher_sets_v1';
+  var state = { code: '', name: '', rows: [] };
+
+  var rowsEl = $('wordRows');
+  var nameEl = $('studentName');
+  var urlBox = $('urlBox');
+  var urlEl = $('gameUrl');
+  var linkNote = $('linkNote');
+  var wordCountEl = $('wordCount');
+  var toastEl = $('toast');
+
+  /* ---------------------------------------------------------
+     helpers
+     --------------------------------------------------------- */
+  function studentName(code){
+    var s = STUDENTS[code];
+    if(!s) return '';
+    if(s.name && s.name.ko) return s.name.ko;
+    return String(s.name || '');
+  }
+
+  function pairsFromStudent(code){
+    var s = STUDENTS[code];
+    var list = (s && Array.isArray(s.gameWords)) ? s.gameWords : [];
+    return list.map(function(w){
+      return {
+        word: String(w.ko || w.word || '').trim(),
+        meaning: String(w.en || w.meaning || '').trim()
+      };
+    }).filter(function(p){ return !!p.word; });
+  }
+
+  function readRows(){
+    var out = [];
+    Array.prototype.forEach.call(rowsEl.children, function(row){
+      var w = row.querySelector('.w').value.trim();
+      var m = row.querySelector('.m').value.trim();
+      if(w) out.push({ word: w, meaning: m });
+    });
+    return out;
+  }
+
+  /* 같은 단어는 한 번만 — 순서는 처음 나온 자리 그대로 */
+  function dedupe(list){
+    var seen = {}, out = [];
+    list.forEach(function(p){
+      var k = p.word;
+      if(!k || seen[k]) return;
+      seen[k] = 1;
+      out.push(p);
+    });
+    return out;
+  }
+
+  function toast(msg){
+    toastEl.textContent = msg || '복사했어요!';
+    toastEl.classList.add('is-on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ toastEl.classList.remove('is-on'); }, 1900);
+  }
+
+  /* ---------------------------------------------------------
+     word rows
+     --------------------------------------------------------- */
+  function makeRow(p, focus){
+    var row = document.createElement('div');
+    row.className = 'roww';
+
+    var wi = document.createElement('input');
+    wi.type = 'text';
+    wi.className = 'w';
+    wi.setAttribute('placeholder', '단어');
+    wi.setAttribute('aria-label', '단어');
+    wi.setAttribute('autocomplete', 'off');
+    wi.setAttribute('autocapitalize', 'off');
+    wi.setAttribute('spellcheck', 'false');
+    wi.value = p && p.word ? p.word : '';
+
+    var mi = document.createElement('input');
+    mi.type = 'text';
+    mi.className = 'm';
+    mi.setAttribute('placeholder', '뜻 (선택)');
+    mi.setAttribute('aria-label', '뜻');
+    mi.setAttribute('autocomplete', 'off');
+    mi.setAttribute('autocapitalize', 'off');
+    mi.setAttribute('spellcheck', 'false');
+    mi.value = p && p.meaning ? p.meaning : '';
+
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'x';
+    x.textContent = '×';
+    x.setAttribute('aria-label', '이 단어 지우기');
+
+    x.addEventListener('click', function(){
+      row.remove();
+      if(!rowsEl.children.length) makeRow(null, true);
+      refresh();
+    });
+
+    /* Enter — 단어 → 뜻 → 다음 줄 */
+    wi.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); mi.focus(); }
+    });
+    mi.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); addRow(null, true); refresh(); }
+    });
+
+    wi.addEventListener('input', refresh);
+    mi.addEventListener('input', refresh);
+
+    row.appendChild(wi);
+    row.appendChild(mi);
+    row.appendChild(x);
+    rowsEl.appendChild(row);
+
+    if(focus) wi.focus();
+    return row;
+  }
+
+  function renderRows(list){
+    rowsEl.textContent = '';
+    var items = list && list.length ? list : [null];
+    items.forEach(function(p){ makeRow(p, false); });
+  }
+
+  function addRow(p, focus){
+    makeRow(p, !!focus);
+  }
+
+  /* ---------------------------------------------------------
+     URL
+     --------------------------------------------------------- */
+  function buildUrl(){
+    var words = dedupe(readRows());
+    if(!words.length) return '';
+    var payload = { w: words.map(function(p){ return [p.word, p.meaning]; }) };
+    var nm = nameEl.value.trim();
+    if(nm) payload.n = nm;
+    return BASE + 'game.html?t=' + b64urlEncode(JSON.stringify(payload));
+  }
+
+  /* ---------------------------------------------------------
+     refresh — 링크·개수·저장
+     --------------------------------------------------------- */
+  var saveTimer = null;
+
+  function refresh(){
+    var words = readRows();
+
+    wordCountEl.textContent = words.length + '개';
+
+    var url = buildUrl();
+    if(url){
+      urlEl.textContent = url;
+      urlBox.classList.remove('is-empty');
+      $('btnCopy').disabled = false;
+      $('btnOpen').disabled = false;
+      linkNote.className = 'note';
+      linkNote.textContent = '이 링크를 학생에게 보내면 돼요 · 단어 ' + dedupe(words).length + '개';
+    } else {
+      urlEl.textContent = '단어를 넣으면 링크가 나와요';
+      urlBox.classList.add('is-empty');
+      $('btnCopy').disabled = true;
+      $('btnOpen').disabled = true;
+      linkNote.className = 'note';
+      linkNote.textContent = '단어를 하나 이상 넣으면 링크가 만들어져요.';
+    }
+
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveNow, 420);
+  }
+
+  /* ---------------------------------------------------------
+     최근 세트 — localStorage
+     --------------------------------------------------------- */
+  function setKey(){
+    var code = state.code || '';
+    var nm = nameEl.value.trim();
+    return code ? 'code:' + code : (nm ? 'name:' + nm : '');
+  }
+
+  function loadSets(){
+    try{
+      var list = JSON.parse(localStorage.getItem(SETS_KEY) || '[]');
+      return Array.isArray(list) ? list : [];
+    }catch(e){ return []; }
+  }
+
+  function saveSets(list){
+    try{ localStorage.setItem(SETS_KEY, JSON.stringify(list.slice(0, 12))); }catch(e){}
+  }
+
+  function saveNow(){
+    var words = dedupe(readRows());
+    var nm = nameEl.value.trim();
+    var key = setKey();
+
+    if(!key || !words.length){ return; }
+
+    var list = loadSets();
+    var entry = {
+      key: key,
+      code: state.code || '',
+      name: nm,
+      words: words.map(function(p){ return [p.word, p.meaning]; }),
+      t: Date.now()
+    };
+
+    var idx = -1;
+    for(var i = 0; i < list.length; i++){ if(list[i].key === key){ idx = i; break; } }
+    if(idx >= 0) list.splice(idx, 1);
+    list.unshift(entry);
+    saveSets(list);
+
+    $('saveState').textContent = '저장됨 · ' + clock(entry.t);
+    renderSets();
+  }
+
+  function clock(ts){
+    var d = new Date(ts);
+    var mm = String(d.getMonth() + 1);
+    var dd = String(d.getDate()).padStart(2, '0');
+    var hh = String(d.getHours()).padStart(2, '0');
+    var mi = String(d.getMinutes()).padStart(2, '0');
+    return mm + '.' + dd + ' ' + hh + ':' + mi;
+  }
+
+  function renderSets(){
+    var list = loadSets();
+    var box = $('setList');
+    box.textContent = '';
+
+    $('setEmpty').hidden = list.length > 0;
+
+    list.forEach(function(item){
+      var li = document.createElement('li');
+      li.className = 'set';
+
+      var open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'open';
+
+      var nm = document.createElement('span');
+      nm.className = 'nm';
+      var b = document.createElement('b');
+      b.textContent = item.name || '이름 없음';
+      var sub = document.createElement('span');
+      sub.textContent = (item.code ? item.code + ' · ' : '') + (item.words ? item.words.length + '개 단어' : '0개') + ' · ' + clock(item.t);
+      nm.appendChild(b);
+      nm.appendChild(sub);
+
+      var go = document.createElement('span');
+      go.className = 'go';
+      go.textContent = '불러오기';
+
+      open.appendChild(nm);
+      open.appendChild(go);
+      open.addEventListener('click', function(){ loadSet(item); });
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del';
+      del.textContent = '×';
+      del.setAttribute('aria-label', (item.name || '세트') + ' 지우기');
+      del.addEventListener('click', function(){
+        var rest = loadSets().filter(function(x){ return x.key !== item.key; });
+        saveSets(rest);
+        renderSets();
+      });
+
+      li.appendChild(open);
+      li.appendChild(del);
+      box.appendChild(li);
+    });
+  }
+
+  function loadSet(item){
+    state.code = item.code || '';
+    nameEl.value = item.name || '';
+    var rows = (item.words || []).map(function(p){
+      return { word: p[0], meaning: p[1] || '' };
+    });
+    renderRows(rows);
+    markChip();
+    refresh();
+    $('saveState').textContent = '불러옴 · ' + clock(item.t);
+    toast((item.name || '세트') + ' 불러왔어요');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------------------------------------------------------
+     student chips — 공개 샘플만
+     --------------------------------------------------------- */
+  function markChip(){
+    Array.prototype.forEach.call($('studentChips').children, function(btn){
+      btn.classList.toggle('is-on', !!state.code && btn.dataset.code === state.code);
+    });
+  }
+
+  function renderChips(){
+    var box = $('studentChips');
+    box.textContent = '';
+
+    if(!SAMPLES.length){
+      var p = document.createElement('p');
+      p.className = 'chips-empty';
+      p.textContent = '샘플 학생이 없어요. 아래에 이름을 적고 단어를 넣어 주세요.';
+      box.appendChild(p);
+      return;
+    }
+
+    SAMPLES.forEach(function(code){
+      var s = STUDENTS[code];
+      if(!s) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.dataset.code = code;
+
+      var tag = document.createElement('b');
+      tag.textContent = code;
+      btn.appendChild(tag);
+
+      var nm = document.createElement('span');
+      nm.textContent = studentName(code);
+      btn.appendChild(nm);
+
+      btn.addEventListener('click', function(){
+        state.code = code;
+        nameEl.value = studentName(code);
+        renderRows(pairsFromStudent(code));
+        markChip();
+        refresh();
+        toast(studentName(code) + ' 단어를 올렸어요');
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  /* ---------------------------------------------------------
+     paste
+     --------------------------------------------------------- */
+  function parseLines(text){
+    var out = [];
+    String(text || '').split(/\r?\n|\u2028|\u2029/).forEach(function(line){
+      var s = line.trim();
+      if(!s) return;
+      var m = s.match(/^(.+?)\s*[:：\t]\s*(.+)$/);
+      var word = m ? m[1].trim() : s;
+      var meaning = m ? m[2].trim() : '';
+      if(!word) return;
+      out.push({ word: word, meaning: meaning });
+    });
+    return out;
+  }
+
+  /* ---------------------------------------------------------
+     copy
+     --------------------------------------------------------- */
+  function copyText(text){
+    return new Promise(function(resolve){
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(fallbackCopy(text)); });
+        return;
+      }
+      resolve(fallbackCopy(text));
+    });
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* ---------------------------------------------------------
+     events
+     --------------------------------------------------------- */
+  $('btnAddRow').addEventListener('click', function(){
+    addRow(null, true);
+    refresh();
+  });
+
+  nameEl.addEventListener('input', function(){
+    if(state.code && nameEl.value.trim() !== studentName(state.code)){
+      state.code = '';
+      markChip();
+    }
+    refresh();
+  });
+
+  $('btnNew').addEventListener('click', function(){
+    state.code = '';
+    nameEl.value = '';
+    renderRows([]);
+    markChip();
+    $('pasteInput').value = '';
+    $('pasteBox').open = false;
+    $('saveState').textContent = '—';
+    refresh();
+    nameEl.focus();
+  });
+
+  $('btnPaste').addEventListener('click', function(){
+    var note = $('pasteNote');
+    var list = dedupe(parseLines($('pasteInput').value));
+    note.className = 'note';
+
+    if(!list.length){
+      note.className = 'note warn';
+      note.textContent = '붙여넣은 줄이 없어요. 한 줄에 단어 하나씩 넣어 주세요.';
+      return;
+    }
+
+    renderRows(list);
+    refresh();
+    note.className = 'note ok';
+    note.textContent = list.length + '개 단어를 목록에 넣었어요.';
+    toast(list.length + '개 단어 반영!');
+  });
+
+  $('btnCopy').addEventListener('click', function(){
+    var url = buildUrl();
+    if(!url) return;
+    copyText(url).then(function(ok){
+      if(ok){
+        toast('복사했어요!');
+        linkNote.className = 'note ok';
+        linkNote.textContent = '복사했어요 — 학생에게 붙여넣기만 하면 돼요.';
+      } else {
+        linkNote.className = 'note warn';
+        linkNote.textContent = '복사가 막혔어요. 위 링크를 길게 눌러 직접 복사해 주세요.';
+        selectUrl();
+      }
+    });
+  });
+
+  function selectUrl(){
+    try{
+      var range = document.createRange();
+      range.selectNodeContents(urlEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }catch(e){}
+  }
+
+  $('btnOpen').addEventListener('click', function(){
+    var url = buildUrl();
+    if(!url) return;
+    window.open(url, '_blank', 'noopener');
+  });
+
+  urlEl.addEventListener('click', function(){
+    if(urlBox.classList.contains('is-empty')) return;
+    selectUrl();
+  });
+
+  /* ---------------------------------------------------------
+     boot — 가장 최근 세트로 이어서
+     --------------------------------------------------------- */
+  function boot(){
+    renderChips();
+    renderSets();
+
+    var list = loadSets();
+    if(list.length){
+      var item = list[0];
+      state.code = item.code || '';
+      nameEl.value = item.name || '';
+      renderRows((item.words || []).map(function(p){ return { word: p[0], meaning: p[1] || '' }; }));
+      markChip();
+      $('saveState').textContent = '최근 저장 ' + clock(item.t);
+      refresh();
+      return;
+    }
+
+    renderRows([]);
+    refresh();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
