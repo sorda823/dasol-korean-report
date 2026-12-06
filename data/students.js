@@ -134,6 +134,20 @@ window.PORTAL_DATA = {
       startedAt: "2026-09-07",
       teacher: { ko: "다솔 쌤", en: "Dasol" },
 
+      /* 복습 게임 단어 — game.html?code=DEMO01 의 ‘선생님 수업 단어’로 나옵니다.
+         이 리포트의 여행·일상 어휘와 수업에서 고친 표현들. */
+      gameWords: [
+        { ko: "홍대", en: "Hongdae" },
+        { ko: "매운 음식", en: "spicy food" },
+        { ko: "주말", en: "weekend" },
+        { ko: "식당", en: "restaurant" },
+        { ko: "숙소", en: "accommodation" },
+        { ko: "공항", en: "airport" },
+        { ko: "바빠서요", en: "because I'm busy (soft refusal)" },
+        { ko: "갈래요?", en: "want to go? (light invitation)" },
+        { ko: "맛있더라고요", en: "it was delicious (I found)" }
+      ],
+
       diagnostic: {
         date: "2026-09-07",
         session: { ko: "1회차", en: "Lesson 1" },
@@ -422,6 +436,19 @@ window.PORTAL_DATA = {
       startedAt: "2026-10-26",
       teacher: { ko: "다솔 쌤", en: "Dasol" },
 
+      /* 복습 게임 단어 — game.html?code=DEMO02 의 ‘선생님 수업 단어’로 나옵니다.
+         K-드라마·일상 회화 수업의 장소 조사와 ‘-는 걸 좋아해요’ 표현. */
+      gameWords: [
+        { ko: "도쿄", en: "Tokyo" },
+        { ko: "드라마", en: "drama" },
+        { ko: "조용한 카페", en: "quiet cafe" },
+        { ko: "친구를 만나다", en: "to meet a friend" },
+        { ko: "공부하는 걸 좋아해요", en: "I like studying" },
+        { ko: "따뜻했어요", en: "it was warm" },
+        { ko: "하루에 한 편", en: "one episode a day" },
+        { ko: "자막 없이", en: "without subtitles" }
+      ],
+
       diagnostic: {
         date: "2026-10-26",
         session: { ko: "1회차", en: "Lesson 1" },
@@ -628,6 +655,19 @@ window.PORTAL_DATA = {
       startedAt: "2026-12-01",
       teacher: { ko: "다솔 쌤", en: "Dasol" },
 
+      /* 복습 게임 단어 — game.html?code=DEMO03 의 ‘선생님 수업 단어’로 나옵니다.
+         비즈니스 한국어 첫 4주의 회의·보고서 단어와 ‘-입니다 / -해요’ 틀. */
+      gameWords: [
+        { ko: "회의", en: "meeting" },
+        { ko: "보고서", en: "report" },
+        { ko: "일정", en: "schedule" },
+        { ko: "회사", en: "company" },
+        { ko: "몇 시예요?", en: "what time is it?" },
+        { ko: "세 시", en: "three o'clock" },
+        { ko: "괜찮습니다", en: "that's fine (polite)" },
+        { ko: "보고서를 쓰다", en: "to write a report" }
+      ],
+
       diagnostic: {
         date: "2026-12-01",
         session: { ko: "1회차", en: "Lesson 1" },
@@ -785,6 +825,21 @@ window.PORTAL_DATA = {
       lessonFormat: { ko: "음성 통화 · 6~9분", en: "Voice call · 6–9 min" },
       startedAt: "2026-12-04",
       teacher: { ko: "하모 쌤 (哈莫)", en: "Hamo" },
+
+      /* 복습 게임 단어 — game.html?code=DEMO04 의 ‘선생님 수업 단어’로 나옵니다.
+         중국어 스피킹 1~4회차에서 막혔던 결혼·직업·음식·장소 단어. */
+      gameWords: [
+        { ko: "婚纱", en: "wedding dress (hūnshā)" },
+        { ko: "军装", en: "army uniform (jūnzhuāng)" },
+        { ko: "工作", en: "work, job (gōngzuò)" },
+        { ko: "铁原", en: "Cheorwon (Tiěyuán)" },
+        { ko: "生鱼片", en: "sashimi (shēngyúpiàn)" },
+        { ko: "麻辣烫", en: "malatang (málàtàng)" },
+        { ko: "稳定", en: "steady (wěndìng)" },
+        { ko: "烦恼", en: "worries (fánnǎo)" },
+        { ko: "我请客", en: "it's on me (wǒ qǐngkè)" },
+        { ko: "退伍", en: "discharge (tuìwǔ)" }
+      ],
       period: { value: "2", label: { ko: "일", en: "days" } },
 
       diagnostic: {
@@ -1042,6 +1097,19 @@ window.PORTAL_DATA = {
       lessonFormat: { ko: "음성 통화 · 10분", en: "Voice call · 10 min" },
       startedAt: "2026-12-04",
       teacher: { ko: "하모 쌤", en: "Hamo" },
+
+      /* 복습 게임 단어 — game.html?code=DASOL01 의 ‘선생님 수업 단어’로 나옵니다.
+         2회차 통화에서 고친 장소·음식 단어와 성조 표현. */
+      gameWords: [
+        { ko: "铁原", en: "Cheorwon (Tiěyuán)" },
+        { ko: "生鱼片", en: "sashimi (shēngyúpiàn)" },
+        { ko: "麻辣烫", en: "malatang (málàtàng)" },
+        { ko: "外面太吵了", en: "it's too noisy outside" },
+        { ko: "婚纱", en: "wedding dress (hūnshā)" },
+        { ko: "军装", en: "army uniform (jūnzhuāng)" },
+        { ko: "工作", en: "work, job (gōngzuò)" },
+        { ko: "我请客", en: "it's on me (wǒ qǐngkè)" }
+      ],
 
       diagnostic: {
         date: "2026-12-05",

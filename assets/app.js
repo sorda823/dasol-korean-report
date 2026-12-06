@@ -849,6 +849,8 @@
     selectTab('diagnostic');
     printMeta.textContent = s.name.en + ' · ' + s.code + ' · ' + fmtDate(DATA.updatedAt);
     miniLabel.textContent = ko(s.name) || s.name.en;
+    var gameBtn = document.getElementById('gameBtn');
+    if (gameBtn) gameBtn.href = 'game.html?code=' + encodeURIComponent(s.code);
     document.getElementById('updatedAt').textContent = fmtDate(DATA.updatedAt);
     document.title = s.name.en + ' · 다솔 한국어 리포트';
   }

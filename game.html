@@ -652,6 +652,99 @@ textarea{font:inherit;color:inherit}
   font-weight:700;color:var(--ink-3);
 }
 
+/* ---------------- student code + my words ---------------- */
+
+.coderow{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  margin-top:11px;
+}
+.codebadge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:0 4px 12px rgba(120,100,180,.07);
+  font-size:9.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+  max-width:100%;
+}
+.codebadge b{
+  font-size:12.5px;font-weight:800;letter-spacing:.02em;text-transform:none;
+  color:var(--violet-deep);overflow-wrap:anywhere;
+}
+.codebadge.is-code{
+  background:linear-gradient(120deg,rgba(246,241,255,.96),rgba(234,247,255,.96) 60%,rgba(255,246,240,.96));
+  border-color:rgba(139,108,246,.22);
+}
+.codelink{
+  font-size:10.5px;font-weight:800;color:var(--ink-3);text-decoration:none;
+  padding:6px 8px;border-radius:9px;letter-spacing:-.01em;
+}
+.codelink:hover{background:rgba(255,255,255,.8);color:var(--ink-2)}
+.codehint{
+  font-size:10px;font-weight:600;color:var(--ink-4);line-height:1.55;
+  overflow-wrap:anywhere;
+}
+.codehint code{
+  font-family:inherit;font-weight:800;color:var(--ink-3);
+  background:rgba(255,255,255,.72);padding:2px 6px;border-radius:6px;
+}
+
+.deck{display:grid;gap:10px;margin-bottom:12px}
+.dsec{
+  border-radius:20px;
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 10px 26px rgba(110,92,170,.07);
+  padding:13px 14px 14px;
+}
+.dsec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.dsec-head h3{font-size:12px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2)}
+.dsec-head h3 span{font-weight:700;color:var(--ink-4);font-size:10.5px;margin-left:5px}
+.dcount{
+  font-size:10.5px;font-weight:800;color:var(--violet-deep);
+  background:rgba(139,108,246,.1);border-radius:999px;padding:4px 9px;white-space:nowrap;
+}
+.dchips{display:flex;flex-wrap:wrap;gap:6px}
+.dchip{
+  display:inline-flex;align-items:center;gap:5px;max-width:100%;
+  padding:7px 11px;border-radius:12px;
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(140,118,190,.16);
+  font-size:13px;font-weight:800;letter-spacing:-.02em;
+  overflow-wrap:anywhere;
+}
+.dchip span{font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:0}
+.dchip.is-mine{background:linear-gradient(140deg,#F6F1FF,#EAF7FF);border-color:rgba(139,108,246,.3)}
+.dchip-x{
+  flex:none;display:inline-grid;place-items:center;
+  width:19px;height:19px;border-radius:50%;
+  background:rgba(139,108,246,.13);color:var(--violet-deep);
+  font-size:12px;font-weight:800;line-height:1;
+}
+.dchip-x:hover{background:rgba(139,108,246,.26)}
+.dempty{margin-top:2px;font-size:11px;font-weight:600;color:var(--ink-4)}
+.dsec .note{margin-top:7px}
+@media (max-width:560px){
+  .dsec-head h3 span{display:none}
+  .dsec{padding:12px 12px 13px}
+}
+
+.quickadd{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.quickadd input{
+  flex:1 1 220px;min-width:0;height:46px;padding:0 14px;
+  border-radius:13px;
+  border:1px solid rgba(140,118,190,.22);
+  background:rgba(255,255,255,.94);
+  font:inherit;font-size:13.5px;line-height:1.4;letter-spacing:0;color:var(--ink);
+}
+.quickadd input::placeholder{color:var(--ink-4);font-weight:600}
+.quickadd input:focus{outline:none;border-color:rgba(139,108,246,.5);box-shadow:0 0 0 3px rgba(139,108,246,.14)}
+.quickadd .btn{min-height:46px;padding:0 20px;font-size:14px;flex:none}
+@media (max-width:560px){
+  .quickadd input{flex:1 1 100%}
+  .quickadd .btn{flex:1 1 100%}
+}
+
 /* ---------------- footer ---------------- */
 
 .foot{
@@ -690,6 +783,15 @@ textarea{font:inherit;color:inherit}
     </div>
     <p class="slogan">하루 한 번, 하루쌤 한국어</p>
   </header>
+
+  <div class="coderow" id="codeRow">
+    <span class="codebadge" id="codeBadge">
+      <span>학생 코드</span><b id="codeLabel">공용 모드</b>
+    </span>
+    <a class="codelink" id="codeBack" href="index.html" hidden>← 리포트로 돌아가기</a>
+    <a class="codelink" id="codeChange" href="index.html" hidden>코드 변경</a>
+    <span class="codehint" id="codeHint">학생 코드를 붙이면 그 학생 단어로 열려요 · <code>game.html?code=DASOL01</code></span>
+  </div>
 
   <nav class="tabs" role="tablist" aria-label="수업용 게임 고르기">
     <button class="tab" role="tab" id="tab-words" aria-controls="panel-words" aria-selected="true" data-tab="words">
@@ -748,6 +850,31 @@ textarea{font:inherit;color:inherit}
           <span class="note" id="parseNote">6개 단어 · 뜻 6개</span>
           <button class="btn btn-soft btn-sm" id="btnApply" type="button">이 단어로 시작</button>
         </div>
+      </div>
+
+      <div class="deck" id="deckBox" hidden>
+        <section class="dsec">
+          <div class="dsec-head">
+            <h3>선생님 수업 단어 <span>이번 수업에서 함께한 단어</span></h3>
+            <span class="dcount" id="tutorCount">0개</span>
+          </div>
+          <div class="dchips" id="tutorChips"></div>
+        </section>
+
+        <section class="dsec">
+          <div class="dsec-head">
+            <h3>내가 추가한 복습 단어 <span>내 말로 적어 두면 내 단어 카드에 함께 나와요</span></h3>
+            <span class="dcount" id="myCount">0개</span>
+          </div>
+          <div class="dchips" id="myChips"></div>
+          <p class="dempty" id="myEmpty">아직 없어요. 오늘 헷갈린 단어를 하나 적어 보세요.</p>
+          <div class="quickadd">
+            <input id="quickInput" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"
+                   placeholder="단어 : 뜻  (예: 숙소 : accommodation)" aria-label="복습 단어와 뜻">
+            <button class="btn btn-soft" id="btnQuickAdd" type="button">추가</button>
+          </div>
+          <p class="note" id="quickNote" aria-live="polite">뜻까지 쓰면 플래시카드 뒷면과 매칭 게임에도 나와요.</p>
+        </section>
       </div>
 
       <div class="stage" aria-live="polite">
@@ -1009,11 +1136,70 @@ textarea{font:inherit;color:inherit}
   </footer>
 </div>
 
+<script src="data/students.js"></script>
 <script>
 (function(){
   "use strict";
 
   var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------------------------------------------------------
+     student code — game.html?code=DASOL01
+     code 가 있으면 그 학생의 ‘선생님 수업 단어’(data/students.js gameWords) +
+     학생이 직접 추가한 단어(localStorage)를 합쳐 ‘내 단어’로 쓴다.
+     --------------------------------------------------------- */
+  function queryParam(name){
+    var m = String(window.location.search || '').match(new RegExp('[?&]' + name + '=([^&#]*)'));
+    if(!m) return '';
+    var raw = m[1].replace(/\+/g, ' ');
+    try{ return decodeURIComponent(raw); }catch(e){ return raw; }
+  }
+  function normCode(raw){
+    return String(raw || '').toUpperCase().replace(/[\s\-–—_.]/g, '');
+  }
+
+  var CODE = normCode(queryParam('code'));
+  var STUDENT = (CODE && window.PORTAL_DATA && window.PORTAL_DATA.students)
+    ? window.PORTAL_DATA.students[CODE] : null;
+  var CODE_MODE = !!(STUDENT && STUDENT.code);
+  var MY_KEY = CODE_MODE ? ('haru_student_words_' + STUDENT.code) : '';
+
+  function pairFrom(obj){
+    if(typeof obj === 'string') return parseWords(obj)[0] || { word: obj.trim(), meaning: '' };
+    if(!obj) return null;
+    var word = String(obj.ko || obj.word || obj.kr || '').trim();
+    var meaning = String(obj.en || obj.meaning || obj.def || '').trim();
+    return word ? { word: word, meaning: meaning } : null;
+  }
+
+  function tutorWords(){
+    if(!CODE_MODE) return [];
+    return (STUDENT.gameWords || []).map(pairFrom).filter(Boolean);
+  }
+
+  function myWords(){
+    if(!MY_KEY) return [];
+    try{
+      var list = JSON.parse(localStorage.getItem(MY_KEY) || '[]');
+      if(!Array.isArray(list)) return [];
+      return list.map(pairFrom).filter(Boolean);
+    }catch(e){ return []; }
+  }
+
+  function saveMyWords(list){
+    if(!MY_KEY) return;
+    try{
+      localStorage.setItem(MY_KEY, JSON.stringify(list.map(function(p){
+        return { ko: p.word, en: p.meaning };
+      })));
+    }catch(e){}
+  }
+
+  /* ‘내 단어’ 하나로 쓰이는 목록 — 공용 모드는 적은 그대로, 학생 코드는 선생님 단어 + 내가 추가한 단어. */
+  function deckItems(){
+    if(!CODE_MODE) return parseWords(customText());
+    return tutorWords().concat(myWords());
+  }
 
   function shuffle(a){
     for(var i = a.length - 1; i > 0; i--){
@@ -1108,7 +1294,7 @@ textarea{font:inherit;color:inherit}
   }
 
   function customPairs(){
-    return parseWords(customText()).filter(function(p){ return !!p.meaning; });
+    return deckItems().filter(function(p){ return !!p.meaning; });
   }
 
   /* ---------------------------------------------------------
@@ -1133,13 +1319,15 @@ textarea{font:inherit;color:inherit}
   }
 
   function applyWords(store){
-    var items = parseWords(wordInput.value);
+    var items = CODE_MODE ? deckItems() : parseWords(wordInput.value);
     if(!items.length){
-      parseNote.textContent = '단어를 하나 이상 넣어 주세요';
-      parseNote.classList.add('warn');
+      parseNote.classList.remove('warn');
+      parseNote.textContent = CODE_MODE ? '단어를 기다리고 있어요' : '단어를 하나 이상 넣어 주세요';
+      W.items = []; W.i = 0; W.show = false;
+      renderWord(false);
       return false;
     }
-    if(store) setCustomText(wordInput.value);
+    if(store && !CODE_MODE) setCustomText(wordInput.value);
     W.items = items;
     W.i = 0;
     W.show = false;
@@ -1149,7 +1337,18 @@ textarea{font:inherit;color:inherit}
   }
 
   function renderWord(animate){
-    if(!W.items.length) return;
+    if(!W.items.length){
+      wordText.textContent = CODE_MODE ? '단어를 적어 주세요' : '단어를 넣어 주세요';
+      wordText.classList.add('small');
+      wordMeaning.hidden = true;
+      wordMeaning.textContent = '';
+      wordHint.hidden = true;
+      wordNow.textContent = '0';
+      wordTotal.textContent = '0';
+      wordBar.style.width = '0%';
+      btnMeaning.hidden = true;
+      return;
+    }
     var cur = W.items[W.i];
     wordText.textContent = cur.word;
     wordText.classList.toggle('small', cur.word.length > 6);
@@ -1204,6 +1403,166 @@ textarea{font:inherit;color:inherit}
   $('btnResetWord').addEventListener('click', function(){
     W.i = 0; W.show = false; renderWord(true);
   });
+
+  /* ---------------------------------------------------------
+     1-B. 학생 코드 모드 — 선생님 단어 + 내가 추가한 단어
+     --------------------------------------------------------- */
+  function renderDeck(){
+    if(!CODE_MODE) return;
+    var t = tutorWords();
+    var m = myWords();
+
+    $('tutorCount').textContent = t.length + '개';
+    $('myCount').textContent = m.length + '개';
+
+    var tc = $('tutorChips');
+    tc.textContent = '';
+    t.forEach(function(p){
+      var chip = document.createElement('span');
+      chip.className = 'dchip';
+      var b = document.createElement('b');
+      b.textContent = p.word;
+      chip.appendChild(b);
+      if(p.meaning){
+        var s = document.createElement('span');
+        s.textContent = p.meaning;
+        chip.appendChild(s);
+      }
+      tc.appendChild(chip);
+    });
+
+    var mc = $('myChips');
+    mc.textContent = '';
+    m.forEach(function(p){
+      var chip = document.createElement('span');
+      chip.className = 'dchip is-mine';
+      var b = document.createElement('b');
+      b.textContent = p.word;
+      chip.appendChild(b);
+      if(p.meaning){
+        var s = document.createElement('span');
+        s.textContent = p.meaning;
+        chip.appendChild(s);
+      }
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'dchip-x';
+      x.setAttribute('aria-label', p.word + ' 삭제');
+      x.textContent = '×';
+      x.addEventListener('click', function(){ removeMyWord(p.word); });
+      chip.appendChild(x);
+      mc.appendChild(chip);
+    });
+
+    $('myEmpty').hidden = m.length > 0;
+  }
+
+  function updateSetLabels(){
+    var n = customPairs().length;
+    ['flashSets', 'matchSets'].forEach(function(id){
+      var box = $(id);
+      if(!box) return;
+      var chip = box.querySelector('[data-set="custom"]');
+      if(!chip) return;
+      chip.textContent = '내 단어' + (CODE_MODE && n ? ' · ' + n : '');
+    });
+  }
+
+  /* 단어가 바뀌면 단어 카드·플래시카드(내 단어)·매칭(내 단어)을 함께 새로 그린다. */
+  function afterDeckChange(){
+    renderDeck();
+    applyWords(false);
+    if(F.set === 'custom') setFlashDeck('custom');
+    if(M.set === 'custom') newMatch();
+    updateSetLabels();
+  }
+
+  function addMyWord(){
+    if(!CODE_MODE) return;
+    var input = $('quickInput');
+    var note = $('quickNote');
+    var raw = String(input.value || '').trim();
+    note.classList.remove('warn');
+
+    if(!raw){
+      note.textContent = '단어를 먼저 적어 주세요.';
+      note.classList.add('warn');
+      input.focus();
+      return;
+    }
+
+    var p = parseWords(raw)[0];
+    if(!p || !p.word){
+      note.textContent = '단어를 다시 확인해 주세요.';
+      note.classList.add('warn');
+      return;
+    }
+
+    var dup = tutorWords().concat(myWords()).some(function(x){ return x.word === p.word; });
+    if(dup){
+      note.textContent = '이미 있는 단어예요 — 다른 단어를 적어 주세요.';
+      note.classList.add('warn');
+      input.select();
+      return;
+    }
+
+    var list = myWords();
+    list.push({ word: p.word, meaning: p.meaning });
+    saveMyWords(list);
+    input.value = '';
+    note.textContent = p.meaning
+      ? '추가했어요. 단어 카드·플래시카드·매칭 게임에 함께 나와요.'
+      : '추가했어요. 뜻을 함께 쓰면 플래시카드 뒷면과 매칭 게임에도 나와요.';
+    afterDeckChange();
+    input.focus();
+  }
+
+  function removeMyWord(word){
+    var list = myWords();
+    for(var i = 0; i < list.length; i++){
+      if(list[i].word === word){ list.splice(i, 1); break; }
+    }
+    saveMyWords(list);
+    var note = $('quickNote');
+    note.classList.remove('warn');
+    note.textContent = '지웠어요. 다시 적으면 언제든 돌아와요.';
+    afterDeckChange();
+  }
+
+  $('btnQuickAdd').addEventListener('click', addMyWord);
+  $('quickInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); addMyWord(); }
+  });
+
+  function initCodeUI(){
+    var badge = $('codeBadge');
+    var label = $('codeLabel');
+
+    if(CODE_MODE){
+      label.textContent = STUDENT.code;
+      badge.classList.add('is-code');
+      $('codeBack').hidden = false;
+      $('codeChange').hidden = false;
+      $('codeHint').hidden = true;
+      $('wordEditor').hidden = true;
+      $('deckBox').hidden = false;
+      var wordsSub = document.querySelector('#panel-words .panel-head p');
+      if(wordsSub) wordsSub.textContent = '선생님 수업 단어 + 내가 추가한 단어, 한 장씩 크게 보여 줘요.';
+      renderDeck();
+      updateSetLabels();
+    } else {
+      label.textContent = '공용 모드';
+      badge.classList.remove('is-code');
+      $('codeBack').hidden = true;
+      $('codeChange').hidden = true;
+      $('codeHint').hidden = false;
+      if(CODE){
+        $('codeHint').textContent = '코드 ' + CODE + '를 찾지 못했습니다. 공용 모드로 열었습니다.';
+      }
+      $('wordEditor').hidden = false;
+      $('deckBox').hidden = true;
+    }
+  }
 
   /* ---------------------------------------------------------
      2. 밸런스 게임
@@ -1623,7 +1982,7 @@ textarea{font:inherit;color:inherit}
     $('flipBtn').classList.remove('is-flipped');
     $('flipBtn').setAttribute('aria-pressed', 'false');
     if(set === 'custom'){
-      F.deck = parseWords(customText()).map(function(p){
+      F.deck = deckItems().map(function(p){
         return { word: p.word, meaning: p.meaning || '뜻을 넣어 주세요', ex: '' };
       });
     } else {
@@ -1690,9 +2049,9 @@ textarea{font:inherit;color:inherit}
     Array.prototype.forEach.call($('flashSets').querySelectorAll('.chip'), function(c){
       c.classList.toggle('is-on', c === b);
     });
-    $('flashCustomBox').hidden = (b.dataset.set !== 'custom');
+    $('flashCustomBox').hidden = CODE_MODE || (b.dataset.set !== 'custom');
     setFlashDeck(b.dataset.set);
-    if(b.dataset.set === 'custom' && !F.deck.length) $('flashCustomInput').focus();
+    if(!CODE_MODE && b.dataset.set === 'custom' && !F.deck.length) $('flashCustomInput').focus();
   });
 
   $('btnFlashCustom').addEventListener('click', function(){
@@ -1738,14 +2097,22 @@ textarea{font:inherit;color:inherit}
       $('matchCustomNote').classList.add('warn');
       $('matchGrid').textContent = '';
       $('matchDone').hidden = true;
-      $('matchProgress').textContent = '0 / 0 짝';
+      $('matchProgress').textContent = CODE_MODE
+        ? '단어 ' + pairs.length + '개 · 4개부터 짝을 만들 수 있어요'
+        : '0 / 0 짝';
       $('matchPairs').textContent = '0';
       M.cards = []; M.pairs = 0; M.matched = 0; M.sel = null;
       return;
     }
 
-    shuffle(pairs);
-    pairs = pairs.slice(0, 6);
+    if(M.set === 'custom'){
+      /* 내 단어는 가장 최근에 추가한 단어가 빠지지 않게 뒤에서부터 최대 10짝. */
+      if(pairs.length > 10) pairs = pairs.slice(pairs.length - 10);
+      shuffle(pairs);
+    } else {
+      shuffle(pairs);
+      pairs = pairs.slice(0, 6);
+    }
 
     var cards = [];
     pairs.forEach(function(p, idx){
@@ -1829,7 +2196,7 @@ textarea{font:inherit;color:inherit}
     Array.prototype.forEach.call($('matchSets').querySelectorAll('.chip'), function(c){
       c.classList.toggle('is-on', c === b);
     });
-    $('matchCustomBox').hidden = (b.dataset.set !== 'custom');
+    $('matchCustomBox').hidden = CODE_MODE || (b.dataset.set !== 'custom');
     M.set = b.dataset.set;
     newMatch();
   });
@@ -1962,9 +2329,13 @@ textarea{font:inherit;color:inherit}
   /* ---------------------------------------------------------
      boot
      --------------------------------------------------------- */
-  var bootText = customText();
-  setCustomText(bootText);
-  wordInput.value = bootText;
+  initCodeUI();
+
+  if(!CODE_MODE){
+    var bootText = customText();
+    setCustomText(bootText);
+    wordInput.value = bootText;
+  }
   applyWords(false);
 
   renderBalance(false);
