@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하루쌤 한국어 · 수업용 게임 | HARU KOREAN</title>
+<meta name="description" content="하루쌤 한국어 수업용 게임 — 내 단어 카드, 밸런스 게임, 초성 게임, 빈칸 채우기, 3초 연상 단어, 플래시카드, 매칭 게임, 이모지 문장.">
+<meta name="theme-color" content="#faf8ff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23A78BFA'/%3E%3Cstop offset='.58' stop-color='%237DD3FC'/%3E%3Cstop offset='1' stop-color='%23FDBA74'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='sans-serif' font-size='34' font-weight='700' fill='%23ffffff'%3E%ED%95%98%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   하루쌤 한국어 · 수업용 게임
+   Self-contained. No external fonts, no CDN, no tracking.
+   ============================================================ */
+
+:root{
+  --ink:#241E3A;
+  --ink-2:#4A4168;
+  --ink-3:#7B729B;
+  --ink-4:#A79FC0;
+
+  --line:rgba(140,118,190,.16);
+  --line-soft:rgba(140,118,190,.10);
+
+  --violet:#8B6CF6;
+  --violet-deep:#7C5CE0;
+  --sky:#7DD3FC;
+  --sky-deep:#5B8DEF;
+  --peach:#FFB08A;
+  --coral:#FF8A5C;
+  --mint:#3FC5A4;
+
+  --glass:rgba(255,255,255,.62);
+  --glass-border:rgba(255,255,255,.88);
+  --glass-shadow:0 26px 58px rgba(96,82,148,.13), 0 2px 6px rgba(96,82,148,.06), 0 0 0 1px rgba(140,118,190,.07), inset 0 1px 0 rgba(255,255,255,.95);
+
+  --grad:linear-gradient(100deg,#7C5CE0 0%,#C86BD8 48%,#FF8A5C 100%);
+  --grad-cta:linear-gradient(100deg,#9B7BF8 0%,#E88FD9 52%,#FFB08A 100%);
+  --grad-bar:linear-gradient(90deg,#A78BFA 0%,#8FCFF7 100%);
+
+  --radius:30px;
+
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:#FAF8FF;
+  line-height:1.55;
+  letter-spacing:-.015em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  min-height:100dvh;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(720px 620px at 3% -8%, rgba(193,172,255,.9), rgba(193,172,255,0) 62%),
+    radial-gradient(840px 700px at 101% -2%, rgba(159,213,255,.82), rgba(159,213,255,0) 64%),
+    radial-gradient(880px 760px at 98% 97%, rgba(255,186,152,.7), rgba(255,186,152,0) 66%),
+    radial-gradient(780px 700px at 1% 92%, rgba(170,240,218,.6), rgba(170,240,218,0) 66%),
+    radial-gradient(620px 560px at 52% 44%, rgba(224,206,255,.5), rgba(224,206,255,0) 68%),
+    linear-gradient(180deg,#FAF6FF 0%,#F5F0FE 44%,#FFF8F2 100%);
+}
+
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{list-style:none;padding:0}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+textarea{font:inherit;color:inherit}
+::selection{background:rgba(139,108,246,.18)}
+:focus-visible{outline:2px solid rgba(139,108,246,.55);outline-offset:3px}
+
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------------- shell ---------------- */
+
+.wrap{
+  width:100%;
+  max-width:1060px;
+  margin:0 auto;
+  padding:clamp(16px,3vw,30px) clamp(14px,3.2vw,28px) 30px;
+}
+
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.seal{
+  flex:none;
+  width:42px;height:42px;border-radius:14px;
+  display:grid;place-items:center;
+  background:linear-gradient(140deg,#A78BFA,#7DD3FC 58%,#FDBA74);
+  color:#fff;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1;
+  box-shadow:0 10px 20px rgba(140,110,246,.3), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.brand-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brand-txt strong{font-size:16px;font-weight:800;letter-spacing:-.035em;line-height:1.2}
+.brand-txt span{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--ink-4)}
+
+.slogan{
+  font-size:12.5px;font-weight:700;color:var(--ink-2);
+  padding:8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 4px 12px rgba(120,100,180,.08);
+  white-space:nowrap;
+}
+@media (max-width:560px){
+  .slogan{font-size:10.5px;padding:6px 10px}
+}
+
+/* ---------------- tabs ---------------- */
+
+.tabs{
+  margin-top:clamp(14px,2.4vw,22px);
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  padding:7px;
+  border-radius:24px;
+  background:rgba(255,255,255,.5);
+  border:1px solid rgba(255,255,255,.86);
+  box-shadow:0 10px 26px rgba(110,92,170,.08), inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+}
+@media (max-width:680px){
+  .tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-radius:20px;padding:6px}
+}
+
+.tab{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;
+  padding:7px 8px;
+  border-radius:16px;
+  border:1px solid transparent;
+  color:var(--ink-3);
+  font-weight:800;
+  letter-spacing:-.03em;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  min-width:0;
+}
+.tab .ico{font-size:17px;line-height:1}
+.tab .lbl{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+.tab .lbl b{font-size:14px;font-weight:800;white-space:nowrap;letter-spacing:-.045em}
+.tab .lbl small{font-size:8px;font-weight:800;letter-spacing:.14em;color:var(--ink-4);white-space:nowrap}
+@media (max-width:680px){
+  .tab{flex-direction:column;gap:2px;min-height:60px;padding:7px 3px;justify-content:center}
+  .tab .ico{font-size:16px}
+  .tab .lbl{align-items:center}
+  .tab .lbl b{font-size:11.5px;letter-spacing:-.05em}
+  .tab .lbl small{display:none}
+}
+.tab:hover{color:var(--ink-2);background:rgba(255,255,255,.5)}
+.tab[aria-selected="true"]{
+  color:var(--ink);
+  background:#fff;
+  border-color:rgba(255,255,255,.95);
+  box-shadow:0 10px 22px rgba(120,98,190,.16), inset 0 1px 0 #fff;
+}
+.tab[aria-selected="true"] .lbl small{color:var(--violet-deep)}
+
+/* ---------------- panels ---------------- */
+
+.panel{display:none;padding-top:clamp(14px,2.4vw,22px)}
+.panel.is-on{display:block;animation:panelIn .26s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px;padding:0 4px}
+.panel-head h2{font-size:clamp(18px,2.2vw,22px);font-weight:800;letter-spacing:-.045em;line-height:1.2}
+.panel-head h2 em{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.15em;color:var(--ink-4);margin-left:7px;text-transform:uppercase;vertical-align:2px}
+.panel-head p{font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:2px}
+
+.counter{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(255,255,255,.94);
+  font-size:11.5px;font-weight:800;color:var(--ink-2);
+  letter-spacing:.02em;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(120,100,180,.07);
+}
+.counter b{font-size:13.5px;color:var(--violet-deep);font-variant-numeric:tabular-nums}
+.counter i{font-style:normal;color:var(--ink-4)}
+
+/* ---------------- stage ---------------- */
+
+.stage{
+  position:relative;
+  border-radius:var(--radius);
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);
+  backdrop-filter:blur(24px) saturate(150%);
+  padding:clamp(20px,3.6vw,38px) clamp(16px,3.4vw,36px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-height:clamp(270px,40vh,400px);
+  overflow:hidden;
+}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .stage{background:rgba(255,255,255,.9)}
+}
+.stage::before{
+  content:"";position:absolute;inset:-30% -10% auto;height:70%;
+  background:radial-gradient(closest-side,rgba(196,170,255,.36),rgba(196,170,255,0) 75%);
+  pointer-events:none;
+}
+.stage::after{
+  content:"";position:absolute;right:-14%;bottom:-24%;width:60%;height:60%;
+  background:radial-gradient(closest-side,rgba(255,186,152,.3),rgba(255,186,152,0) 76%);
+  pointer-events:none;
+}
+.stage > *{position:relative;z-index:1}
+
+.word-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:9.5px;font-weight:800;letter-spacing:.17em;color:#8B7AB8;
+  text-transform:uppercase;
+}
+
+/* ---------------- editor ---------------- */
+
+.editor,.custom-box{
+  margin-bottom:11px;
+  border-radius:20px;
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 10px 26px rgba(110,92,170,.07);
+  padding:12px 13px 11px;
+}
+.editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.editor-head label{font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em}
+.editor-head label span{font-weight:600;color:var(--ink-4);font-size:10.5px;margin-left:4px}
+.editor-head label b{color:var(--violet-deep)}
+.editor textarea,.custom-box textarea{
+  display:block;width:100%;resize:vertical;
+  min-height:78px;max-height:220px;
+  padding:11px 13px;
+  border-radius:13px;
+  border:1px solid rgba(140,118,190,.22);
+  background:rgba(255,255,255,.9);
+  color:var(--ink);
+  font-size:14px;line-height:1.6;
+  letter-spacing:0;
+}
+.editor textarea:focus,.custom-box textarea:focus{outline:none;border-color:rgba(139,108,246,.5);box-shadow:0 0 0 3px rgba(139,108,246,.14)}
+.editor-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.note{font-size:11px;font-weight:700;color:var(--ink-4)}
+.note.warn{color:#C2410C}
+
+/* ---------------- buttons ---------------- */
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:56px;
+  padding:0 24px;
+  border-radius:999px;
+  font-size:16.5px;font-weight:800;letter-spacing:-.03em;
+  border:1px solid transparent;
+  transition:transform .14s ease,box-shadow .18s ease,background .18s ease,opacity .18s;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{
+  color:#fff;
+  background:var(--grad-cta);
+  box-shadow:0 14px 28px rgba(154,110,220,.28), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.btn-primary:hover{box-shadow:0 18px 34px rgba(154,110,220,.36)}
+.btn-soft{
+  color:var(--ink-2);
+  background:rgba(255,255,255,.86);
+  border-color:rgba(255,255,255,.98);
+  box-shadow:0 8px 20px rgba(120,100,180,.12), inset 0 1px 0 #fff;
+}
+.btn-soft:hover{background:#fff}
+.btn-ghost{
+  color:var(--ink-3);
+  background:transparent;
+  border-color:rgba(140,118,190,.22);
+  min-height:46px;padding:0 16px;font-size:13px;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.6);color:var(--ink-2)}
+.btn-sm{min-height:38px;padding:0 14px;font-size:12.5px;border-radius:999px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+
+.controls{
+  display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
+  margin-top:12px;
+}
+.controls .spacer{flex:1 1 0}
+@media (max-width:560px){
+  .controls{gap:7px}
+  .controls .btn{flex:1 1 44%;padding:0 12px;font-size:15px;min-height:52px}
+  .controls .btn-ghost{flex:0 0 auto;font-size:12px;min-height:40px;padding:0 11px}
+}
+
+/* ---------------- word card ---------------- */
+
+.word{
+  font-size:clamp(44px,12vw,100px);
+  font-weight:800;
+  letter-spacing:-.055em;
+  line-height:1.08;
+  margin:4px 0 2px;
+  overflow-wrap:anywhere;
+}
+.word.small{font-size:clamp(32px,7.6vw,68px)}
+.pop{animation:pop .3s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(6px)}to{opacity:1;transform:none}}
+
+.meaning{
+  margin-top:6px;
+  font-size:clamp(16px,2.3vw,23px);
+  font-weight:700;
+  color:var(--violet-deep);
+  letter-spacing:.01em;
+  max-width:100%;
+}
+.hintline{
+  margin-top:12px;
+  font-size:11px;font-weight:600;color:var(--ink-4);
+}
+.hintline b{color:var(--violet-deep)}
+
+.bar{
+  width:min(340px,78%);
+  height:6px;border-radius:999px;
+  background:rgba(140,118,190,.14);
+  overflow:hidden;
+  margin-top:16px;
+}
+.bar span{display:block;height:100%;border-radius:999px;background:var(--grad-bar);transition:width .28s ease}
+
+/* ---------------- balance ---------------- */
+
+.balance-q{
+  font-size:12.5px;font-weight:700;color:var(--ink-3);
+  letter-spacing:-.01em;margin-bottom:6px;
+}
+.versus{
+  width:100%;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);
+  gap:clamp(8px,1.6vw,14px);
+  align-items:stretch;
+}
+@media (max-width:720px){
+  .versus{grid-template-columns:minmax(0,1fr);gap:7px}
+}
+.choice{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  min-height:clamp(132px,19vh,186px);
+  padding:22px 16px 18px;
+  border-radius:24px;
+  background:rgba(255,255,255,.72);
+  border:1.5px solid rgba(255,255,255,.96);
+  box-shadow:0 12px 28px rgba(110,92,170,.1), inset 0 1px 0 #fff;
+  transition:transform .16s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease,opacity .2s ease;
+  text-align:center;
+}
+.choice:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(110,92,170,.16), inset 0 1px 0 #fff}
+.choice:active{transform:scale(.99)}
+.choice-key{
+  position:absolute;top:11px;left:12px;
+  width:25px;height:25px;border-radius:9px;
+  display:grid;place-items:center;
+  font-size:11px;font-weight:800;letter-spacing:0;
+  color:#fff;background:linear-gradient(140deg,#A78BFA,#7DD3FC);
+  box-shadow:0 6px 12px rgba(140,110,246,.24);
+}
+.choice-text{
+  font-size:clamp(20px,2.9vw,31px);
+  font-weight:800;letter-spacing:-.045em;line-height:1.28;
+}
+.choice-en{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:0}
+.choice-mark{
+  position:absolute;top:10px;right:11px;
+  width:27px;height:27px;border-radius:50%;
+  display:grid;place-items:center;
+  font-size:13px;font-weight:900;color:#fff;
+  background:linear-gradient(140deg,#FF9E6B,#E86FB4);
+  box-shadow:0 6px 14px rgba(232,111,180,.34);
+  opacity:0;transform:scale(.6);transition:opacity .18s,transform .18s;
+}
+.choice[aria-pressed="true"]{
+  background:linear-gradient(150deg,rgba(255,247,251,.98),rgba(245,240,255,.98));
+  border-color:rgba(232,139,217,.62);
+  box-shadow:0 20px 40px rgba(180,120,200,.22), inset 0 0 0 2px rgba(232,143,217,.22), inset 0 1px 0 #fff;
+  transform:translateY(-2px);
+}
+.choice[aria-pressed="true"] .choice-mark{opacity:1;transform:none}
+.versus.has-pick .choice[aria-pressed="false"]{opacity:.46}
+.versus.has-pick .choice[aria-pressed="false"]:hover{opacity:.72}
+
+.vs{
+  align-self:center;justify-self:center;
+  width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;
+  font-size:11.5px;font-weight:900;letter-spacing:.06em;
+  color:var(--violet-deep);
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:0 10px 20px rgba(120,100,180,.14), inset 0 1px 0 #fff;
+}
+@media (max-width:720px){
+  .choice{min-height:112px;padding:18px 14px 15px;border-radius:20px}
+  .choice-text{font-size:clamp(18px,5.2vw,25px)}
+  .vs{width:38px;height:38px;font-size:9.5px;margin:-5px auto;position:relative;z-index:2}
+}
+
+/* ---------------- 초성 ---------------- */
+
+.chosung{
+  display:flex;align-items:center;justify-content:center;gap:.34em;
+  font-size:clamp(42px,10.5vw,88px);
+  font-weight:800;letter-spacing:-.03em;line-height:1.15;
+  margin:8px 0 2px;
+  flex-wrap:nowrap;
+}
+.chosung span{
+  display:inline-grid;place-items:center;
+  min-width:1.08em;
+  padding:.06em .1em .12em;
+  border-radius:.2em;
+  background:rgba(255,255,255,.66);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 8px 18px rgba(120,100,180,.09), inset 0 1px 0 #fff;
+  color:var(--ink);
+}
+.chosung-answer{
+  margin-top:8px;
+  font-size:clamp(26px,4.6vw,42px);
+  font-weight:800;letter-spacing:-.05em;color:var(--violet-deep);
+}
+.chosung-answer small{
+  display:block;margin-top:2px;
+  font-size:clamp(11px,1.5vw,14px);font-weight:700;color:var(--ink-3);letter-spacing:0;
+}
+.cat-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:#8B7AB8;
+  background:rgba(255,255,255,.66);
+  border:1px solid rgba(255,255,255,.95);
+  padding:4px 10px;border-radius:999px;
+  margin-bottom:2px;
+}
+
+/* ---------------- 빈칸 채우기 ---------------- */
+
+.sentence-fill{
+  font-size:clamp(21px,3.1vw,33px);
+  font-weight:800;
+  letter-spacing:-.045em;
+  line-height:1.75;
+  max-width:100%;
+}
+.gap{
+  display:inline-block;
+  min-width:2.9em;
+  margin:0 .08em;
+  padding:0 .16em;
+  border-bottom:.085em solid rgba(139,108,246,.5);
+  color:var(--violet-deep);
+  line-height:1.15;
+  vertical-align:-.06em;
+}
+.gap:empty::after{content:"?";opacity:.42}
+.gap.filled{border-bottom-color:rgba(63,197,164,.9)}
+.blank-en{
+  margin-top:10px;
+  font-size:clamp(11.5px,1.6vw,14px);
+  font-weight:700;color:var(--ink-3);
+}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px;max-width:100%}
+.chip{
+  min-height:48px;
+  padding:0 18px;
+  border-radius:999px;
+  background:rgba(255,255,255,.86);
+  border:1.5px solid rgba(255,255,255,.98);
+  box-shadow:0 8px 18px rgba(120,100,180,.1), inset 0 1px 0 #fff;
+  font-size:15.5px;font-weight:800;color:var(--ink-2);
+  letter-spacing:-.02em;
+  transition:transform .14s,background .18s,border-color .18s,color .18s,opacity .18s;
+}
+.chip:hover{transform:translateY(-1px)}
+.chip:active{transform:scale(.98)}
+.chip.is-on{background:linear-gradient(140deg,#EDE7FF,#E6F6FF);border-color:rgba(139,108,246,.45);color:var(--violet-deep)}
+.chip.correct{background:#DCFCE7;border-color:#86EFAC;color:#15803D}
+.chip.wrong{background:#FEE2E2;border-color:#FCA5A5;color:#B91C1C;animation:shake .38s}
+.chip.dim{opacity:.45}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* ---------------- 3초 연상 ---------------- */
+
+.topic-emoji{
+  font-size:clamp(40px,7.5vw,64px);
+  line-height:1.1;
+  margin-top:4px;
+  filter:drop-shadow(0 10px 16px rgba(120,100,180,.16));
+}
+.topic-word{
+  font-size:clamp(36px,7.6vw,62px);
+  font-weight:800;letter-spacing:-.055em;line-height:1.14;
+  margin-top:2px;
+}
+.topic-en{
+  font-size:clamp(12px,1.7vw,15px);
+  font-weight:700;color:var(--ink-3);
+}
+.timer{
+  margin-top:14px;
+  width:clamp(92px,15vw,120px);height:clamp(92px,15vw,120px);
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-weight:800;
+  font-size:clamp(34px,5.6vw,48px);
+  color:var(--violet-deep);
+  background:rgba(255,255,255,.88);
+  border:3px solid rgba(167,139,250,.34);
+  box-shadow:0 14px 28px rgba(120,100,180,.14), inset 0 1px 0 #fff;
+  font-variant-numeric:tabular-nums;
+}
+.timer.done{color:#E85D9A;border-color:rgba(232,93,154,.42);font-size:clamp(22px,3.8vw,30px)}
+.timer.tick{animation:tick .34s ease}
+@keyframes tick{0%{transform:scale(1)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+/* ---------------- 플래시카드 ---------------- */
+
+.setchips{display:flex;gap:7px;flex-wrap:wrap;margin:0 4px 10px}
+.setchips .chip{min-height:40px;font-size:13px;padding:0 14px}
+
+.flip{height:clamp(232px,36vh,330px);perspective:1500px;margin-bottom:0}
+.flip-inner{
+  position:relative;display:block;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .52s cubic-bezier(.4,.1,.2,1);
+  border-radius:28px;
+}
+.flip-inner.is-flipped{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:clamp(18px,3.4vw,34px);
+  border-radius:28px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);
+  backdrop-filter:blur(24px) saturate(150%);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  text-align:center;
+  overflow:hidden;
+}
+.flip-back{transform:rotateY(180deg);background:linear-gradient(150deg,rgba(255,250,252,.9),rgba(245,240,255,.92))}
+.flip-word{font-size:clamp(38px,9vw,78px);font-weight:800;letter-spacing:-.055em;line-height:1.1;overflow-wrap:anywhere}
+.flip-meaning{font-size:clamp(22px,3.4vw,34px);font-weight:800;letter-spacing:-.03em;color:var(--violet-deep);line-height:1.25}
+.flip-ex{font-size:clamp(15px,2vw,20px);font-weight:700;color:var(--ink-2);line-height:1.5;max-width:34em}
+.flip-hint{font-size:10.5px;font-weight:700;color:var(--ink-4);letter-spacing:.02em}
+.flip-face .word-badge{position:absolute;top:14px;left:0;right:0}
+
+/* ---------------- 매칭 ---------------- */
+
+.match-head{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin-bottom:10px;
+}
+.match-head .prog{font-size:12px;font-weight:800;color:var(--violet-deep)}
+.match-grid{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+@media (max-width:680px){
+  .match-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+}
+.mcard{
+  min-height:clamp(62px,8.6vh,86px);
+  padding:6px 5px;
+  border-radius:15px;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.84);
+  border:1.5px solid rgba(255,255,255,.96);
+  box-shadow:0 8px 18px rgba(110,92,170,.09), inset 0 1px 0 #fff;
+  font-size:clamp(12.5px,1.7vw,16px);
+  font-weight:800;letter-spacing:-.03em;line-height:1.28;
+  color:var(--ink);
+  transition:transform .14s,background .18s,border-color .18s,box-shadow .18s,color .18s;
+  overflow-wrap:anywhere;
+}
+.mcard[data-type="en"]{color:var(--ink-3);font-size:clamp(11.5px,1.5vw,14px);font-weight:700;letter-spacing:0}
+.mcard:hover{transform:translateY(-1px)}
+.mcard.sel{border-color:rgba(139,108,246,.75);box-shadow:0 0 0 3px rgba(139,108,246,.2), 0 10px 22px rgba(120,100,180,.14);background:#fff}
+.mcard.matched{background:#DCFCE7;border-color:#86EFAC;color:#15803D;box-shadow:0 6px 14px rgba(34,197,94,.14)}
+.mcard[data-type="en"].matched{color:#15803D}
+.mcard.wrong{background:#FEE2E2;border-color:#FCA5A5;color:#B91C1C;animation:shake .38s}
+.match-done{
+  margin-top:12px;
+  font-size:clamp(16px,2.4vw,22px);
+  font-weight:800;color:#15803D;letter-spacing:-.03em;
+}
+
+/* ---------------- 이모지 ---------------- */
+
+.emoji-row{
+  font-size:clamp(42px,11vw,90px);
+  line-height:1.18;
+  letter-spacing:.06em;
+  margin:6px 0 2px;
+  filter:drop-shadow(0 10px 18px rgba(120,100,180,.16));
+}
+.sentence{
+  margin-top:14px;
+  font-size:clamp(20px,3vw,32px);
+  font-weight:800;letter-spacing:-.04em;line-height:1.32;
+  color:var(--ink);
+  max-width:100%;
+}
+.sentence-en{
+  margin-top:7px;
+  font-size:clamp(11.5px,1.6vw,14.5px);
+  font-weight:700;color:var(--ink-3);
+}
+
+/* ---------------- footer ---------------- */
+
+.foot{
+  margin-top:18px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:0 6px;
+  font-size:10px;font-weight:700;color:var(--ink-4);
+  letter-spacing:.02em;
+}
+.foot .keys{display:inline-flex;align-items:center;gap:5px}
+.kbd{
+  display:inline-grid;place-items:center;
+  min-width:19px;height:19px;padding:0 5px;
+  border-radius:6px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(140,118,190,.2);
+  font-size:9.5px;font-weight:800;color:var(--ink-3);
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">하</span>
+      <span class="brand-txt">
+        <strong>하루쌤 한국어</strong>
+        <span>HARU KOREAN</span>
+      </span>
+    </div>
+    <p class="slogan">하루 한 번, 하루쌤 한국어</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="수업용 게임 고르기">
+    <button class="tab" role="tab" id="tab-words" aria-controls="panel-words" aria-selected="true" data-tab="words">
+      <span class="ico" aria-hidden="true">📇</span>
+      <span class="lbl"><b>내 단어</b><small>WORDS</small></span>
+    </button>
+    <button class="tab" role="tab" id="tab-balance" aria-controls="panel-balance" aria-selected="false" tabindex="-1" data-tab="balance">
+      <span class="ico" aria-hidden="true">⚖️</span>
+      <span class="lbl"><b>밸런스</b><small>THIS OR THAT</small></span>
+    </button>
+    <button class="tab" role="tab" id="tab-chosung" aria-controls="panel-chosung" aria-selected="false" tabindex="-1" data-tab="chosung">
+      <span class="ico" aria-hidden="true">🔤</span>
+      <span class="lbl"><b>초성 게임</b><small>CHOSUNG</small></span>
+    </button>
+    <button class="tab" role="tab" id="tab-blank" aria-controls="panel-blank" aria-selected="false" tabindex="-1" data-tab="blank">
+      <span class="ico" aria-hidden="true">✏️</span>
+      <span class="lbl"><b>빈칸 채우기</b><small>FILL IN</small></span>
+    </button>
+    <button class="tab" role="tab" id="tab-three" aria-controls="panel-three" aria-selected="false" tabindex="-1" data-tab="three">
+      <span class="ico" aria-hidden="true">⏱️</span>
+      <span class="lbl"><b>3초 연상</b><small>3 SECONDS</small></span>
+    </button>
+    <button class="tab" role="tab" id="tab-flash" aria-controls="panel-flash" aria-selected="false" tabindex="-1" data-tab="flash">
+      <span class="ico" aria-hidden="true">🃏</span>
+      <span class="lbl"><b>플래시카드</b><small>FLASHCARDS</small></span>
+    </button>
+    <button class="tab" role="tab" id="tab-match" aria-controls="panel-match" aria-selected="false" tabindex="-1" data-tab="match">
+      <span class="ico" aria-hidden="true">🧩</span>
+      <span class="lbl"><b>매칭 게임</b><small>MATCH</small></span>
+    </button>
+    <button class="tab" role="tab" id="tab-emoji" aria-controls="panel-emoji" aria-selected="false" tabindex="-1" data-tab="emoji">
+      <span class="ico" aria-hidden="true">😊</span>
+      <span class="lbl"><b>이모지 문장</b><small>EMOJI</small></span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ============ 1. 내 단어 카드 ============ -->
+    <section class="panel is-on" id="panel-words" role="tabpanel" aria-labelledby="tab-words">
+      <div class="panel-head">
+        <div>
+          <h2>내 단어 카드 <em>My word cards</em></h2>
+          <p>수업에 쓸 단어를 넣고, 하나씩 크게 보여 주세요.</p>
+        </div>
+        <span class="counter"><b id="wordNow">1</b><i>/</i><span id="wordTotal">6</span></span>
+      </div>
+
+      <div class="editor" id="wordEditor">
+        <div class="editor-head">
+          <label for="wordInput">단어 목록 <span>쉼표·줄바꿈으로 구분 · <b>단어 : 뜻</b>도 됩니다</span></label>
+          <button class="btn btn-ghost btn-sm" id="btnSample" type="button">예시 단어</button>
+        </div>
+        <textarea id="wordInput" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="parseNote"></textarea>
+        <div class="editor-foot">
+          <span class="note" id="parseNote">6개 단어 · 뜻 6개</span>
+          <button class="btn btn-soft btn-sm" id="btnApply" type="button">이 단어로 시작</button>
+        </div>
+      </div>
+
+      <div class="stage" aria-live="polite">
+        <span class="word-badge">단어 카드 · WORD</span>
+        <p class="word" id="wordText">커피</p>
+        <p class="meaning" id="wordMeaning" hidden></p>
+        <p class="hintline" id="wordHint" hidden>이 단어에는 뜻이 없어요. 위에 <b>단어 : 뜻</b>으로 넣어 보세요.</p>
+        <div class="bar" aria-hidden="true"><span id="wordBar" style="width:16.6%"></span></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="btnRandom" type="button">랜덤 뽑기</button>
+        <button class="btn btn-soft" id="btnNextWord" type="button">다음 카드 →</button>
+        <button class="btn btn-ghost" id="btnMeaning" type="button" aria-pressed="false">뜻 보기</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="btnResetWord" type="button">초기화</button>
+      </div>
+    </section>
+
+    <!-- ============ 2. 밸런스 게임 ============ -->
+    <section class="panel" id="panel-balance" role="tabpanel" aria-labelledby="tab-balance">
+      <div class="panel-head">
+        <div>
+          <h2>밸런스 게임 <em>This or that</em></h2>
+          <p>학생에게 물어보고, 고른 쪽을 눌러 주세요.</p>
+        </div>
+        <span class="counter"><b id="balNow">1</b><i>/</i><span id="balTotal">24</span></span>
+      </div>
+
+      <div class="stage">
+        <p class="balance-q">어느 쪽이 더 좋아요?</p>
+        <div class="versus" id="versus">
+          <button class="choice" type="button" data-pick="a" aria-pressed="false">
+            <span class="choice-key" aria-hidden="true">A</span>
+            <span class="choice-text" id="balA">평생 라면만 먹기</span>
+            <span class="choice-en" id="balAEn" hidden>Eat only ramyeon forever</span>
+            <span class="choice-mark" aria-hidden="true">✓</span>
+          </button>
+          <span class="vs" aria-hidden="true">VS</span>
+          <button class="choice" type="button" data-pick="b" aria-pressed="false">
+            <span class="choice-key" aria-hidden="true">B</span>
+            <span class="choice-text" id="balB">평생 치킨만 먹기</span>
+            <span class="choice-en" id="balBEn" hidden>Eat only fried chicken forever</span>
+            <span class="choice-mark" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-ghost" id="btnPrevBal" type="button">← 이전</button>
+        <button class="btn btn-primary" id="btnNextBal" type="button">다음 질문 →</button>
+        <button class="btn btn-ghost" id="btnBalEn" type="button" aria-pressed="false">영어 힌트 보기</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="btnShuffleBal" type="button">순서 섞기</button>
+      </div>
+    </section>
+
+    <!-- ============ 3. 초성 게임 ============ -->
+    <section class="panel" id="panel-chosung" role="tabpanel" aria-labelledby="tab-chosung">
+      <div class="panel-head">
+        <div>
+          <h2>초성 게임 <em>Initial consonants</em></h2>
+          <p>첫 글자 소리를 보고, 단어를 맞혀 보세요.</p>
+        </div>
+        <span class="counter"><b id="choNow">1</b><i>/</i><span id="choTotal">28</span></span>
+      </div>
+
+      <div class="stage" aria-live="polite">
+        <span class="cat-chip" id="choCat">음식 · FOOD</span>
+        <div class="chosung" id="choLetters">
+          <span>ㄱ</span><span>ㅊ</span><span>ㅉ</span><span>ㄱ</span>
+        </div>
+        <p class="chosung-answer" id="choAnswer" hidden></p>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="btnChoReveal" type="button">정답 보기</button>
+        <button class="btn btn-soft" id="btnChoNext" type="button">다음 문제 →</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="btnChoReset" type="button">처음부터</button>
+      </div>
+    </section>
+
+    <!-- ============ 4. 빈칸 채우기 ============ -->
+    <section class="panel" id="panel-blank" role="tabpanel" aria-labelledby="tab-blank">
+      <div class="panel-head">
+        <div>
+          <h2>빈칸 채우기 <em>Fill in the blank</em></h2>
+          <p>빈칸에 들어갈 말을 고르거나, 학생에게 먼저 물어보세요.</p>
+        </div>
+        <span class="counter"><b id="blankNow">1</b><i>/</i><span id="blankTotal">18</span></span>
+      </div>
+
+      <div class="stage" aria-live="polite">
+        <span class="word-badge">빈칸 채우기 · FILL IN</span>
+        <p class="sentence-fill" id="blankSentence"></p>
+        <p class="blank-en" id="blankEn" hidden></p>
+        <div class="chips" id="blankChips"></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="btnBlankReveal" type="button">정답 보기</button>
+        <button class="btn btn-soft" id="btnBlankNext" type="button">다음 문제 →</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="btnBlankReset" type="button">처음부터</button>
+      </div>
+    </section>
+
+    <!-- ============ 5. 3초 연상 단어 ============ -->
+    <section class="panel" id="panel-three" role="tabpanel" aria-labelledby="tab-three">
+      <div class="panel-head">
+        <div>
+          <h2>3초 연상 단어 <em>3-second words</em></h2>
+          <p>주제를 보고, 3초 안에 떠오르는 단어를 말해 보세요.</p>
+        </div>
+        <span class="counter"><b id="topicNow">1</b><i>/</i><span id="topicTotal">20</span></span>
+      </div>
+
+      <div class="stage" aria-live="polite">
+        <span class="word-badge">오늘의 주제 · TOPIC</span>
+        <div class="topic-emoji" id="topicEmoji">❄️</div>
+        <p class="topic-word" id="topicWord">겨울</p>
+        <p class="topic-en" id="topicEn">Winter</p>
+        <div class="timer" id="timer" aria-live="polite" aria-atomic="true"><span id="timerNum">3</span></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="btnTimer" type="button">3초 시작!</button>
+        <button class="btn btn-soft" id="btnTopicNext" type="button">다음 주제 →</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="btnTopicReset" type="button">처음부터</button>
+      </div>
+    </section>
+
+    <!-- ============ 6. 플래시카드 ============ -->
+    <section class="panel" id="panel-flash" role="tabpanel" aria-labelledby="tab-flash">
+      <div class="panel-head">
+        <div>
+          <h2>플래시카드 <em>Flashcards</em></h2>
+          <p>카드를 눌러 앞면과 뒷면을 오가며 연습해요.</p>
+        </div>
+        <span class="counter"><b id="flashNow">1</b><i>/</i><span id="flashTotal">12</span></span>
+      </div>
+
+      <div class="setchips" id="flashSets">
+        <button class="chip is-on" type="button" data-set="daily">일상</button>
+        <button class="chip" type="button" data-set="food">음식</button>
+        <button class="chip" type="button" data-set="verb">동사</button>
+        <button class="chip" type="button" data-set="custom">내 단어</button>
+      </div>
+
+      <div class="custom-box" id="flashCustomBox" hidden>
+        <div class="editor-head">
+          <label for="flashCustomInput">내 단어 <span>한 줄에 <b>단어 : 뜻</b></span></label>
+          <button class="btn btn-ghost btn-sm" id="btnFlashSample" type="button">예시</button>
+        </div>
+        <textarea id="flashCustomInput" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="editor-foot">
+          <span class="note" id="flashCustomNote">뜻이 있으면 뒷면에 보여요.</span>
+          <button class="btn btn-soft btn-sm" id="btnFlashCustom" type="button">이 단어로 시작</button>
+        </div>
+      </div>
+
+      <div class="flip">
+        <button class="flip-inner" id="flipBtn" type="button" aria-pressed="false" aria-label="카드 뒤집기">
+          <span class="flip-face flip-front">
+            <span class="word-badge">앞면 · 한국어</span>
+            <span class="flip-word" id="flashFront">커피</span>
+            <span class="flip-hint">카드를 눌러 뒤집기</span>
+          </span>
+          <span class="flip-face flip-back">
+            <span class="word-badge">뒷면 · 뜻 + 예문</span>
+            <span class="flip-meaning" id="flashMeaning">coffee</span>
+            <span class="flip-ex" id="flashEx">아침에 커피를 마셔요.</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-ghost" id="btnFlashPrev" type="button">← 이전</button>
+        <button class="btn btn-primary" id="btnFlashFlip" type="button">뒤집기</button>
+        <button class="btn btn-ghost" id="btnFlashNext" type="button">다음 →</button>
+      </div>
+    </section>
+
+    <!-- ============ 7. 매칭 게임 ============ -->
+    <section class="panel" id="panel-match" role="tabpanel" aria-labelledby="tab-match">
+      <div class="panel-head">
+        <div>
+          <h2>매칭 게임 <em>Matching game</em></h2>
+          <p>한국어 카드와 뜻 카드를 차례로 눌러 짝을 맞혀요.</p>
+        </div>
+        <span class="counter"><b id="matchPairs">6</b> 짝</span>
+      </div>
+
+      <div class="setchips" id="matchSets">
+        <button class="chip is-on" type="button" data-set="daily">일상</button>
+        <button class="chip" type="button" data-set="food">음식</button>
+        <button class="chip" type="button" data-set="verb">동사</button>
+        <button class="chip" type="button" data-set="custom">내 단어</button>
+      </div>
+
+      <div class="custom-box" id="matchCustomBox" hidden>
+        <div class="editor-head">
+          <label for="matchCustomInput">내 단어 <span>한 줄에 <b>단어 : 뜻</b></span></label>
+          <button class="btn btn-ghost btn-sm" id="btnMatchSample" type="button">예시</button>
+        </div>
+        <textarea id="matchCustomInput" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="editor-foot">
+          <span class="note" id="matchCustomNote">뜻이 있는 단어를 4개 이상 넣어 주세요.</span>
+          <button class="btn btn-soft btn-sm" id="btnMatchCustom" type="button">이 단어로 시작</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="match-head">
+          <span class="prog" id="matchProgress">0 / 6 짝</span>
+          <span class="hintline">카드 두 장을 눌러 짝을 맞혀 보세요.</span>
+        </div>
+        <div class="match-grid" id="matchGrid"></div>
+        <p class="match-done" id="matchDone" hidden>다 맞혔어요! 🎉</p>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="btnMatchNew" type="button">새 판</button>
+      </div>
+    </section>
+
+    <!-- ============ 8. 이모지 문장 ============ -->
+    <section class="panel" id="panel-emoji" role="tabpanel" aria-labelledby="tab-emoji">
+      <div class="panel-head">
+        <div>
+          <h2>이모지 문장 <em>Emoji sentence</em></h2>
+          <p>이모지를 보고, 학생이 먼저 문장을 만들어 보게 하세요.</p>
+        </div>
+        <span class="counter"><b id="emojiNow">1</b><i>/</i><span id="emojiTotal">18</span></span>
+      </div>
+
+      <div class="stage" aria-live="polite">
+        <span class="word-badge">이모지 · EMOJI</span>
+        <div class="emoji-row" id="emojiRow">☕ 🏃 🏢</div>
+        <p class="sentence" id="emojiSentence" hidden>커피를 마시고 회사에 가요.</p>
+        <p class="sentence-en" id="emojiSentenceEn" hidden>I drink coffee and go to work.</p>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="btnRevealEmoji" type="button">예시 문장 보기</button>
+        <button class="btn btn-soft" id="btnNextEmoji" type="button">다음 →</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="btnResetEmoji" type="button">처음부터</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>하루쌤 한국어 · 수업용 게임</span>
+    <span class="keys"><span class="kbd">←</span><span class="kbd">→</span> 키로 넘기기</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function shuffle(a){
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function range(n){
+    var a = []; for(var i = 0; i < n; i++) a.push(i); return a;
+  }
+  function popIn(el){
+    if(!el) return;
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  }
+
+  /* ---------------------------------------------------------
+     tabs
+     --------------------------------------------------------- */
+  var TABS = ['words','balance','chosung','blank','three','flash','match','emoji'];
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+
+  function activate(name, focusTab){
+    if(TABS.indexOf(name) < 0) return;
+    TABS.forEach(function(n){
+      var on = (n === name);
+      var btn = $('tab-' + n);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+      $('panel-' + n).classList.toggle('is-on', on);
+    });
+    document.body.setAttribute('data-tab', name);
+    if(name !== 'three') stopCountdown(true);
+    if(focusTab){ var b = $('tab-' + name); if(b) b.focus(); }
+  }
+
+  tabButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){ activate(btn.dataset.tab); });
+    btn.addEventListener('keydown', function(e){
+      var i = TABS.indexOf(btn.dataset.tab);
+      if(e.key === 'ArrowRight'){ e.preventDefault(); activate(TABS[(i+1) % TABS.length], true); }
+      else if(e.key === 'ArrowLeft'){ e.preventDefault(); activate(TABS[(i+TABS.length-1) % TABS.length], true); }
+      else if(e.key === 'Home'){ e.preventDefault(); activate(TABS[0], true); }
+      else if(e.key === 'End'){ e.preventDefault(); activate(TABS[TABS.length-1], true); }
+    });
+  });
+
+  /* ---------------------------------------------------------
+     shared custom words  (단어 : 뜻)
+     --------------------------------------------------------- */
+  var SAMPLE = [
+    '커피 : coffee',
+    '지하철 : subway',
+    "매워요 : it's spicy",
+    '늦었어요 : I was late',
+    '떡볶이 : tteokbokki',
+    '주말 : weekend'
+  ].join('\n');
+
+  var STORE_KEY = 'haru-game-words-v1';
+  window.__haruCustom = SAMPLE;
+
+  function parseWords(text){
+    var out = [];
+    String(text || '').split(/[\n,;]+/).forEach(function(chunk){
+      var s = chunk.trim();
+      if(!s) return;
+      var word = s, meaning = '';
+      var m = s.match(/^(.+?)\s*[:：]\s*(.+)$/);
+      if(m){ word = m[1].trim(); meaning = m[2].trim(); }
+      if(!word) return;
+      out.push({ word: word, meaning: meaning });
+    });
+    return out;
+  }
+
+  function customText(){
+    try{
+      var saved = localStorage.getItem(STORE_KEY);
+      if(saved) return saved;
+    }catch(e){}
+    return window.__haruCustom || SAMPLE;
+  }
+
+  function setCustomText(text){
+    window.__haruCustom = text;
+    try{ localStorage.setItem(STORE_KEY, text); }catch(e){}
+    ['wordInput','flashCustomInput','matchCustomInput'].forEach(function(id){
+      var el = $(id);
+      if(el && el.value !== text) el.value = text;
+    });
+  }
+
+  function customPairs(){
+    return parseWords(customText()).filter(function(p){ return !!p.meaning; });
+  }
+
+  /* ---------------------------------------------------------
+     1. 내 단어 카드
+     --------------------------------------------------------- */
+  var W = { items: [], i: 0, show: false };
+
+  var wordInput = $('wordInput');
+  var wordText = $('wordText');
+  var wordMeaning = $('wordMeaning');
+  var wordHint = $('wordHint');
+  var wordNow = $('wordNow');
+  var wordTotal = $('wordTotal');
+  var wordBar = $('wordBar');
+  var btnMeaning = $('btnMeaning');
+  var parseNote = $('parseNote');
+
+  function noteFor(items){
+    var withMeaning = items.filter(function(x){ return !!x.meaning; }).length;
+    parseNote.classList.remove('warn');
+    parseNote.textContent = items.length + '개 단어' + (withMeaning ? ' · 뜻 ' + withMeaning + '개' : '');
+  }
+
+  function applyWords(store){
+    var items = parseWords(wordInput.value);
+    if(!items.length){
+      parseNote.textContent = '단어를 하나 이상 넣어 주세요';
+      parseNote.classList.add('warn');
+      return false;
+    }
+    if(store) setCustomText(wordInput.value);
+    W.items = items;
+    W.i = 0;
+    W.show = false;
+    noteFor(items);
+    renderWord(false);
+    return true;
+  }
+
+  function renderWord(animate){
+    if(!W.items.length) return;
+    var cur = W.items[W.i];
+    wordText.textContent = cur.word;
+    wordText.classList.toggle('small', cur.word.length > 6);
+
+    if(W.show && cur.meaning){
+      wordMeaning.textContent = cur.meaning;
+      wordMeaning.hidden = false;
+    } else {
+      wordMeaning.hidden = true;
+      wordMeaning.textContent = '';
+    }
+    wordHint.hidden = !(W.show && !cur.meaning);
+
+    wordNow.textContent = W.i + 1;
+    wordTotal.textContent = W.items.length;
+    wordBar.style.width = (W.items.length ? ((W.i + 1) / W.items.length * 100) : 0).toFixed(1) + '%';
+
+    var hasMeaning = W.items.some(function(x){ return !!x.meaning; });
+    btnMeaning.hidden = !hasMeaning;
+    btnMeaning.textContent = W.show ? '뜻 숨기기' : '뜻 보기';
+    btnMeaning.setAttribute('aria-pressed', W.show ? 'true' : 'false');
+
+    if(animate){
+      popIn(wordText);
+      popIn(wordMeaning);
+    }
+  }
+
+  $('btnApply').addEventListener('click', function(){ applyWords(true); });
+  wordInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); applyWords(true); }
+  });
+  $('btnSample').addEventListener('click', function(){ setCustomText(SAMPLE); applyWords(false); });
+  $('btnNextWord').addEventListener('click', function(){
+    if(!W.items.length) return;
+    W.i = (W.i + 1) % W.items.length;
+    renderWord(true);
+  });
+  $('btnRandom').addEventListener('click', function(){
+    if(W.items.length > 1){
+      var next = W.i;
+      while(next === W.i) next = Math.floor(Math.random() * W.items.length);
+      W.i = next;
+    }
+    renderWord(true);
+  });
+  $('btnMeaning').addEventListener('click', function(){
+    W.show = !W.show;
+    renderWord(false);
+    popIn(wordMeaning);
+  });
+  $('btnResetWord').addEventListener('click', function(){
+    W.i = 0; W.show = false; renderWord(true);
+  });
+
+  /* ---------------------------------------------------------
+     2. 밸런스 게임
+     --------------------------------------------------------- */
+  var BALANCE = [
+    ['평생 라면만 먹기','평생 치킨만 먹기','Eat only ramyeon forever','Eat only fried chicken forever'],
+    ['서울 여행','제주 여행','A trip to Seoul','A trip to Jeju'],
+    ['한국어 100% 잘하기','10억 원 받기','Speak Korean perfectly','Get 1 billion won'],
+    ['아침 6시 수업','밤 11시 수업','Class at 6 a.m.','Class at 11 p.m.'],
+    ['여름','겨울','Summer','Winter'],
+    ['커피','차','Coffee','Tea'],
+    ['바다','산','The sea','The mountains'],
+    ['혼자 여행','친구와 여행','Travel alone','Travel with a friend'],
+    ['요리하기','배달 시키기','Cook at home','Order delivery'],
+    ['고양이','강아지','A cat','A dog'],
+    ['아침형 인간','저녁형 인간','A morning person','A night person'],
+    ['한국 드라마','한국 예능','Korean dramas','Korean variety shows'],
+    ['매운 음식','단 음식','Spicy food','Sweet food'],
+    ['말하기 잘하기','듣기 잘하기','Speaking well','Listening well'],
+    ['도시에서 살기','시골에서 살기','Live in the city','Live in the countryside'],
+    ['노래방','영화관','Karaoke','The cinema'],
+    ['하루 1시간 공부','주말에 7시간 공부','Study 1 hour a day','Study 7 hours on weekends'],
+    ['비 오는 날','눈 오는 날','A rainy day','A snowy day'],
+    ['돈 많이 벌기','시간 많이 갖기','Earn a lot of money','Have a lot of free time'],
+    ['서울','부산','Seoul','Busan'],
+    ['매일 같은 메뉴','매일 다른 메뉴','The same food every day','Different food every day'],
+    ['휴대폰 없이 1주일','커피 없이 1주일','A week without your phone','A week without coffee'],
+    ['평생 한국어로 말하기','평생 듣기만 하기','Speak Korean forever','Only listen to Korean'],
+    ['웃긴 친구','똑똑한 친구','A funny friend','A smart friend']
+  ];
+
+  var B = { order: shuffle(range(BALANCE.length)), pos: 0, picks: {}, en: false };
+  var versus = $('versus');
+
+  function renderBalance(animate){
+    var key = B.order[B.pos];
+    var q = BALANCE[key];
+    var picked = B.picks[key] || null;
+
+    $('balA').textContent = q[0];
+    $('balB').textContent = q[1];
+    $('balAEn').textContent = q[2];
+    $('balBEn').textContent = q[3];
+    $('balAEn').hidden = !B.en;
+    $('balBEn').hidden = !B.en;
+
+    versus.classList.toggle('has-pick', !!picked);
+    Array.prototype.forEach.call(versus.querySelectorAll('.choice'), function(c){
+      c.setAttribute('aria-pressed', c.dataset.pick === picked ? 'true' : 'false');
+    });
+
+    $('balNow').textContent = B.pos + 1;
+    $('balTotal').textContent = BALANCE.length;
+    $('btnPrevBal').disabled = (B.pos === 0);
+
+    var btnEn = $('btnBalEn');
+    btnEn.textContent = B.en ? '영어 힌트 숨기기' : '영어 힌트 보기';
+    btnEn.setAttribute('aria-pressed', B.en ? 'true' : 'false');
+
+    if(animate){
+      popIn($('balA')); popIn($('balB'));
+    }
+  }
+
+  versus.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.choice') : null;
+    if(!btn) return;
+    var key = B.order[B.pos];
+    var pick = btn.dataset.pick;
+    if(B.picks[key] === pick) delete B.picks[key];
+    else B.picks[key] = pick;
+    renderBalance(false);
+  });
+
+  $('btnNextBal').addEventListener('click', function(){
+    B.pos = (B.pos + 1) % B.order.length;
+    renderBalance(true);
+  });
+  $('btnPrevBal').addEventListener('click', function(){
+    if(B.pos > 0) B.pos -= 1;
+    renderBalance(true);
+  });
+  $('btnBalEn').addEventListener('click', function(){ B.en = !B.en; renderBalance(false); });
+  $('btnShuffleBal').addEventListener('click', function(){
+    B.order = shuffle(range(BALANCE.length));
+    B.pos = 0;
+    B.picks = {};
+    renderBalance(true);
+  });
+
+  /* ---------------------------------------------------------
+     3. 초성 게임
+     --------------------------------------------------------- */
+  var CATS = { '음식':'FOOD', '장소':'PLACE', '일상':'DAILY', '동사':'VERB', '감정':'FEELING' };
+
+  var CHOSUNG = [
+    ['ㄱ ㅊ ㅉ ㄱ','김치찌개','kimchi stew','음식'],
+    ['ㄸ ㅂ ㅇ','떡볶이','tteokbokki','음식'],
+    ['ㅂ ㅂ ㅂ','비빔밥','bibimbap','음식'],
+    ['ㅅ ㄱ ㅅ','삼겹살','pork belly','음식'],
+    ['ㄱ ㅂ','김밥','gimbap','음식'],
+    ['ㅊ ㅋ','치킨','fried chicken','음식'],
+    ['ㄹ ㅁ','라면','ramyeon','음식'],
+    ['ㅋ ㅍ','커피','coffee','음식'],
+    ['ㅇ ㅇ ㅅ ㅋ ㄹ','아이스크림','ice cream','음식'],
+    ['ㅍ ㅇ ㅈ','편의점','convenience store','장소'],
+    ['ㅋ ㅍ ㅅ','커피숍','coffee shop','장소'],
+    ['ㅈ ㅎ ㅊ','지하철','subway','장소'],
+    ['ㄱ ㅎ','공항','airport','장소'],
+    ['ㄷ ㅅ ㄱ','도서관','library','장소'],
+    ['ㅂ ㅇ','병원','hospital','장소'],
+    ['ㅇ ㄱ','약국','pharmacy','장소'],
+    ['ㅎ ㄱ','학교','school','장소'],
+    ['ㅎ ㅅ','회사','company','장소'],
+    ['ㅎ ㄱ','한국','Korea','장소'],
+    ['ㅇ ㅎ','여행','travel','일상'],
+    ['ㅊ ㄱ','친구','friend','일상'],
+    ['ㄱ ㅈ','가족','family','일상'],
+    ['ㅇ ㄷ','운동','exercise','일상'],
+    ['ㅈ ㅁ','주말','weekend','일상'],
+    ['ㄴ ㅆ','날씨','weather','일상'],
+    ['ㅅ ㄱ','시간','time','일상'],
+    ['ㅇ ㅅ','음식','food','일상'],
+    ['ㅅ ㄹ','사랑','love','감정'],
+    ['ㅎ ㅂ','행복','happiness','감정'],
+    ['ㅁ ㅇ ㄷ','맛있다','delicious','동사'],
+    ['ㄱ ㅂ ㅎ ㄷ','공부하다','to study','동사'],
+    ['ㅁ ㄴ ㄷ','만나다','to meet','동사'],
+    ['ㄱ ㄷ ㄹ ㄷ','기다리다','to wait','동사'],
+    ['ㅈ ㅇ ㅎ ㄷ','좋아하다','to like','동사']
+  ];
+
+  var C = { order: shuffle(range(CHOSUNG.length)), pos: 0, open: false };
+
+  function renderCho(animate){
+    var q = CHOSUNG[C.order[C.pos]];
+    var box = $('choLetters');
+    box.textContent = '';
+    q[0].split(' ').forEach(function(ch){
+      var s = document.createElement('span');
+      s.textContent = ch;
+      box.appendChild(s);
+    });
+
+    var cat = $('choCat');
+    cat.textContent = q[3] + ' · ' + (CATS[q[3]] || '');
+
+    var ans = $('choAnswer');
+    if(C.open){
+      ans.hidden = false;
+      ans.innerHTML = q[1] + '<small>' + q[2] + '</small>';
+    } else {
+      ans.hidden = true;
+      ans.textContent = '';
+    }
+    $('choNow').textContent = C.pos + 1;
+    $('choTotal').textContent = CHOSUNG.length;
+    $('btnChoReveal').textContent = C.open ? '정답 숨기기' : '정답 보기';
+    $('btnChoReveal').setAttribute('aria-pressed', C.open ? 'true' : 'false');
+
+    if(animate){ popIn(box); popIn(ans); }
+  }
+
+  $('btnChoReveal').addEventListener('click', function(){
+    C.open = !C.open;
+    renderCho(true);
+  });
+  $('btnChoNext').addEventListener('click', function(){
+    C.pos = (C.pos + 1) % C.order.length;
+    C.open = false;
+    renderCho(true);
+  });
+  $('btnChoReset').addEventListener('click', function(){
+    C.order = shuffle(range(CHOSUNG.length));
+    C.pos = 0; C.open = false;
+    renderCho(true);
+  });
+
+  /* ---------------------------------------------------------
+     4. 빈칸 채우기
+     --------------------------------------------------------- */
+  var BLANK = [
+    ['어제 친구 ___ 카페에 갔어요.','와',['와','에','을'],'I went to a cafe with a friend yesterday.'],
+    ['한국 음식이 너무 ___!','맛있어요',['맛있어요','맛없어요','배고파요'],'Korean food is so delicious!'],
+    ['내일 비가 ___ 집에 있을 거예요.','오면',['오면','오고','오지만'],'If it rains tomorrow, I will stay home.'],
+    ['지금 지하철을 ___ 가고 있어요.','타고',['타고','먹고','열고'],'I am going by subway now.'],
+    ['저는 매운 음식을 잘 못 ___.','먹어요',['먹어요','마셔요','읽어요'],'I cannot eat spicy food well.'],
+    ['주말에 친구를 ___ 영화를 봤어요.','만나서',['만나서','만나면','만나지만'],'I met a friend and watched a movie.'],
+    ['오늘은 어제 ___ 더워요.','보다',['보다','에서','까지'],'Today is hotter than yesterday.'],
+    ['이번 주말에 시간이 ___ 같이 영화 볼까요?','있으면',['있으면','없으면','있어서'],'If you have time this weekend, shall we see a movie?'],
+    ['머리가 ___ 약을 먹었어요.','아파서',['아파서','아프고','아프지만'],'My head hurt, so I took medicine.'],
+    ['한국에 ___ 살고 싶어요.','가서',['가서','오고','왔지만'],'I want to go to Korea and live there.'],
+    ['비가 와서 우산을 ___ 나갔어요.','쓰고',['쓰고','신고','씻고'],'It rained, so I went out with an umbrella.'],
+    ['생일 파티에 친구들이 많이 ___.','왔어요',['왔어요','갔어요','먹었어요'],'Many friends came to the birthday party.'],
+    ['지금 몇 시___ 알려 주세요.','인지',['인지','이고','이면'],'Please tell me what time it is now.'],
+    ['한국어 공부는 ___ 어려워요.','생각보다',['생각보다','생각대로','생각없이'],'Studying Korean is harder than I thought.'],
+    ['내일 아침 7시___ 일어나야 해요.','에',['에','를','도'],'I have to wake up at 7 tomorrow morning.'],
+    ['저는 매일 30분___ 운동해요.','씩',['씩','만','에'],'I exercise 30 minutes every day.'],
+    ['어제 너무 피곤___ 일찍 잤어요.','해서',['해서','하고','하지만'],'I was so tired yesterday that I went to bed early.'],
+    ['이 카페는 커피가 ___ 맛있어요.','아주',['아주','하나','자주'],'The coffee at this cafe is very delicious.'],
+    ['저는 주말에 ___ 청소를 해요.','보통',['보통','아까','먼저'],'I usually clean on weekends.']
+  ].map(function(row){ return [row[0], row[1], shuffle(row[2].slice()), row[3]]; });
+
+  var BL = { order: shuffle(range(BLANK.length)), pos: 0, open: false, answered: false };
+
+  function renderBlank(animate){
+    var q = BLANK[BL.order[BL.pos]];
+    var parts = q[0].split('___');
+    var line = $('blankSentence');
+    line.textContent = '';
+    line.appendChild(document.createTextNode(parts[0]));
+
+    var gap = document.createElement('span');
+    gap.className = 'gap';
+    gap.id = 'blankGap';
+    if(BL.open || BL.answered){
+      gap.textContent = q[1];
+      gap.classList.add('filled');
+    }
+    line.appendChild(gap);
+    if(parts.length > 1) line.appendChild(document.createTextNode(parts.slice(1).join('')));
+
+    var chips = $('blankChips');
+    chips.textContent = '';
+    q[2].forEach(function(opt){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = opt;
+      b.dataset.opt = opt;
+      if(BL.open || BL.answered){
+        if(opt === q[1]) b.classList.add('correct');
+        else b.classList.add('dim');
+      }
+      chips.appendChild(b);
+    });
+
+    var en = $('blankEn');
+    if(BL.open || BL.answered){ en.hidden = false; en.textContent = '= ' + q[3]; }
+    else { en.hidden = true; en.textContent = ''; }
+
+    $('blankNow').textContent = BL.pos + 1;
+    $('blankTotal').textContent = BLANK.length;
+    $('btnBlankReveal').textContent = BL.open ? '정답 숨기기' : '정답 보기';
+    $('btnBlankReveal').setAttribute('aria-pressed', BL.open ? 'true' : 'false');
+
+    if(animate){ popIn(line); }
+  }
+
+  $('blankChips').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if(!b) return;
+    var q = BLANK[BL.order[BL.pos]];
+    if(BL.open || BL.answered) return;
+    if(b.dataset.opt === q[1]){
+      BL.answered = true;
+      renderBlank(false);
+    } else {
+      b.classList.add('wrong');
+      setTimeout(function(){ b.classList.remove('wrong'); }, 520);
+    }
+  });
+
+  $('btnBlankReveal').addEventListener('click', function(){
+    BL.open = !BL.open;
+    renderBlank(true);
+  });
+  $('btnBlankNext').addEventListener('click', function(){
+    BL.pos = (BL.pos + 1) % BL.order.length;
+    BL.open = false; BL.answered = false;
+    renderBlank(true);
+  });
+  $('btnBlankReset').addEventListener('click', function(){
+    BL.order = shuffle(range(BLANK.length));
+    BL.pos = 0; BL.open = false; BL.answered = false;
+    renderBlank(true);
+  });
+
+  /* ---------------------------------------------------------
+     5. 3초 연상 단어
+     --------------------------------------------------------- */
+  var TOPICS = [
+    ['❄️','겨울','Winter'],
+    ['🍜','한국 음식','Korean food'],
+    ['☀️','아침 루틴','Morning routine'],
+    ['✈️','여행','Travel'],
+    ['☕','카페','Cafe'],
+    ['🏫','학교','School'],
+    ['🏢','회사','Work'],
+    ['🛋️','주말','Weekend'],
+    ['😊','감정','Feelings'],
+    ['🛍️','쇼핑','Shopping'],
+    ['💊','병원과 약국','Hospital and pharmacy'],
+    ['💪','운동','Exercise'],
+    ['👨‍👩‍👧','가족','Family'],
+    ['🌦️','날씨','Weather'],
+    ['🎨','취미','Hobby'],
+    ['🎵','음악','Music'],
+    ['🎬','영화','Movies'],
+    ['🚌','교통','Transportation'],
+    ['🏠','집','Home'],
+    ['👋','친구','Friends']
+  ];
+
+  var TP = { order: shuffle(range(TOPICS.length)), pos: 0, timer: null };
+
+  function stopCountdown(reset){
+    if(TP.timer){ clearInterval(TP.timer); TP.timer = null; }
+    $('btnTimer').textContent = '3초 시작!';
+    if(reset){
+      $('timerNum').textContent = '3';
+      $('timer').classList.remove('done');
+    }
+  }
+
+  function renderTopic(animate){
+    var t = TOPICS[TP.order[TP.pos]];
+    $('topicEmoji').textContent = t[0];
+    $('topicWord').textContent = t[1];
+    $('topicEn').textContent = t[2];
+    $('topicNow').textContent = TP.pos + 1;
+    $('topicTotal').textContent = TOPICS.length;
+    if(animate){ popIn($('topicWord')); popIn($('topicEmoji')); }
+  }
+
+  function startCountdown(){
+    stopCountdown(false);
+    var n = 3;
+    var el = $('timer');
+    el.classList.remove('done');
+    $('timerNum').textContent = n;
+    $('btnTimer').textContent = '세는 중…';
+    el.classList.add('tick');
+    setTimeout(function(){ el.classList.remove('tick'); }, 340);
+
+    TP.timer = setInterval(function(){
+      n -= 1;
+      if(n > 0){
+        $('timerNum').textContent = n;
+        el.classList.add('tick');
+        setTimeout(function(){ el.classList.remove('tick'); }, 340);
+      } else {
+        clearInterval(TP.timer); TP.timer = null;
+        $('timerNum').textContent = '땡!';
+        el.classList.add('done');
+        $('btnTimer').textContent = '다시 3초!';
+      }
+    }, 1000);
+  }
+
+  $('btnTimer').addEventListener('click', startCountdown);
+  $('btnTopicNext').addEventListener('click', function(){
+    stopCountdown(true);
+    TP.pos = (TP.pos + 1) % TP.order.length;
+    renderTopic(true);
+  });
+  $('btnTopicReset').addEventListener('click', function(){
+    stopCountdown(true);
+    TP.order = shuffle(range(TOPICS.length));
+    TP.pos = 0;
+    renderTopic(true);
+  });
+
+  /* ---------------------------------------------------------
+     6. 플래시카드
+     --------------------------------------------------------- */
+  var FLASH_SETS = {
+    daily: [
+      { word:'커피', meaning:'coffee', ex:'아침에 커피를 마셔요.' },
+      { word:'지하철', meaning:'subway', ex:'지하철로 회사에 가요.' },
+      { word:'주말', meaning:'weekend', ex:'주말에 친구를 만나요.' },
+      { word:'약속', meaning:'appointment, promise', ex:'오늘 저녁 약속이 있어요.' },
+      { word:'휴대폰', meaning:'cell phone', ex:'휴대폰을 충전해요.' },
+      { word:'날씨', meaning:'weather', ex:'오늘 날씨가 좋아요.' },
+      { word:'시간', meaning:'time', ex:'시간이 없어서 택시를 탔어요.' },
+      { word:'가족', meaning:'family', ex:'가족과 저녁을 먹어요.' },
+      { word:'운동', meaning:'exercise', ex:'저녁에 운동을 해요.' },
+      { word:'여행', meaning:'travel', ex:'다음 달에 여행을 가요.' },
+      { word:'선물', meaning:'gift', ex:'친구에게 선물을 줬어요.' },
+      { word:'청소', meaning:'cleaning', ex:'주말에 청소를 해요.' }
+    ],
+    food: [
+      { word:'김치찌개', meaning:'kimchi stew', ex:'김치찌개가 매워요.' },
+      { word:'떡볶이', meaning:'tteokbokki', ex:'떡볶이를 좋아해요.' },
+      { word:'비빔밥', meaning:'bibimbap', ex:'비빔밥에 계란을 넣어요.' },
+      { word:'삼겹살', meaning:'pork belly', ex:'삼겹살을 구워서 먹어요.' },
+      { word:'치킨', meaning:'fried chicken', ex:'오늘 저녁은 치킨이에요.' },
+      { word:'라면', meaning:'ramyeon', ex:'라면에 김치를 넣어요.' },
+      { word:'김밥', meaning:'gimbap', ex:'김밥을 싸서 소풍을 가요.' },
+      { word:'아이스티', meaning:'iced tea', ex:'아이스티를 시켰어요.' },
+      { word:'불고기', meaning:'bulgogi', ex:'불고기가 달아요.' },
+      { word:'냉면', meaning:'cold noodles', ex:'여름에는 냉면이 좋아요.' },
+      { word:'만두', meaning:'dumplings', ex:'만두를 쪄서 먹어요.' },
+      { word:'케이크', meaning:'cake', ex:'생일에 케이크를 먹어요.' }
+    ],
+    verb: [
+      { word:'가다', meaning:'to go', ex:'내일 학교에 가요.' },
+      { word:'오다', meaning:'to come', ex:'친구가 우리 집에 와요.' },
+      { word:'먹다', meaning:'to eat', ex:'아침을 먹어요.' },
+      { word:'마시다', meaning:'to drink', ex:'물을 많이 마셔요.' },
+      { word:'보다', meaning:'to see, to watch', ex:'주말에 영화를 봐요.' },
+      { word:'듣다', meaning:'to listen', ex:'음악을 들어요.' },
+      { word:'말하다', meaning:'to speak', ex:'한국어로 말해 보세요.' },
+      { word:'읽다', meaning:'to read', ex:'책을 읽어요.' },
+      { word:'쓰다', meaning:'to write, to use', ex:'편지를 써요.' },
+      { word:'만나다', meaning:'to meet', ex:'친구를 만나요.' },
+      { word:'기다리다', meaning:'to wait', ex:'버스를 기다려요.' },
+      { word:'좋아하다', meaning:'to like', ex:'저는 고양이를 좋아해요.' }
+    ]
+  };
+
+  var F = { set:'daily', deck: [], i: 0, flipped: false };
+
+  function setFlashDeck(set){
+    F.set = set;
+    F.flipped = false;
+    $('flipBtn').classList.remove('is-flipped');
+    $('flipBtn').setAttribute('aria-pressed', 'false');
+    if(set === 'custom'){
+      F.deck = parseWords(customText()).map(function(p){
+        return { word: p.word, meaning: p.meaning || '뜻을 넣어 주세요', ex: '' };
+      });
+    } else {
+      F.deck = FLASH_SETS[set].slice();
+    }
+    F.i = 0;
+    renderFlash(false);
+  }
+
+  function renderFlash(animate){
+    var elFront = $('flashFront');
+    var elMeaning = $('flashMeaning');
+    var elEx = $('flashEx');
+    var n = F.deck.length;
+
+    if(!n){
+      elFront.textContent = '내 단어를 넣어 주세요';
+      elMeaning.textContent = '위에 단어 : 뜻 을 붙여 넣고 시작해요';
+      elEx.textContent = '';
+      elEx.hidden = true;
+    } else {
+      var card = F.deck[F.i];
+      elFront.textContent = card.word;
+      elMeaning.textContent = card.meaning;
+      elEx.textContent = card.ex || '';
+      elEx.hidden = !card.ex;
+    }
+
+    $('flashNow').textContent = n ? (F.i + 1) : 0;
+    $('flashTotal').textContent = n;
+    $('btnFlashPrev').disabled = (n < 2);
+    $('btnFlashNext').disabled = (n < 2);
+    $('btnFlashFlip').disabled = !n;
+    $('flipBtn').disabled = !n;
+
+    if(animate){ popIn(elFront); }
+  }
+
+  function flipCard(force){
+    if(!F.deck.length) return;
+    F.flipped = (typeof force === 'boolean') ? force : !F.flipped;
+    $('flipBtn').classList.toggle('is-flipped', F.flipped);
+    $('flipBtn').setAttribute('aria-pressed', F.flipped ? 'true' : 'false');
+  }
+
+  $('flipBtn').addEventListener('click', function(){ flipCard(); });
+  $('btnFlashFlip').addEventListener('click', function(){ flipCard(); });
+  $('btnFlashPrev').addEventListener('click', function(){
+    if(!F.deck.length) return;
+    F.i = (F.i + F.deck.length - 1) % F.deck.length;
+    flipCard(false);
+    renderFlash(true);
+  });
+  $('btnFlashNext').addEventListener('click', function(){
+    if(!F.deck.length) return;
+    F.i = (F.i + 1) % F.deck.length;
+    flipCard(false);
+    renderFlash(true);
+  });
+
+  $('flashSets').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if(!b) return;
+    Array.prototype.forEach.call($('flashSets').querySelectorAll('.chip'), function(c){
+      c.classList.toggle('is-on', c === b);
+    });
+    $('flashCustomBox').hidden = (b.dataset.set !== 'custom');
+    setFlashDeck(b.dataset.set);
+    if(b.dataset.set === 'custom' && !F.deck.length) $('flashCustomInput').focus();
+  });
+
+  $('btnFlashCustom').addEventListener('click', function(){
+    var text = $('flashCustomInput').value;
+    var pairs = parseWords(text).filter(function(p){ return !!p.meaning; });
+    if(!pairs.length){
+      $('flashCustomNote').textContent = '단어 : 뜻 형식으로 하나 이상 넣어 주세요.';
+      $('flashCustomNote').classList.add('warn');
+      return;
+    }
+    $('flashCustomNote').classList.remove('warn');
+    $('flashCustomNote').textContent = pairs.length + '개 단어로 시작해요.';
+    setCustomText(text);
+    wordInput.value = text;
+    applyWords(false);
+    setFlashDeck('custom');
+  });
+
+  $('btnFlashSample').addEventListener('click', function(){
+    setCustomText(SAMPLE);
+    wordInput.value = SAMPLE;
+    applyWords(false);
+    if(F.set === 'custom') setFlashDeck('custom');
+  });
+
+  /* ---------------------------------------------------------
+     7. 매칭 게임
+     --------------------------------------------------------- */
+  var M = { set:'daily', cards: [], sel: null, lock: false, matched: 0, pairs: 0 };
+
+  function matchPairsFor(set){
+    if(set === 'custom'){
+      return customPairs().map(function(p){ return { ko: p.word, en: p.meaning }; });
+    }
+    return FLASH_SETS[set].map(function(c){ return { ko: c.word, en: c.meaning }; });
+  }
+
+  function newMatch(){
+    var pairs = matchPairsFor(M.set).slice();
+
+    if(pairs.length < 4){
+      $('matchCustomNote').textContent = '뜻이 있는 단어를 4개 이상 넣어 주세요.';
+      $('matchCustomNote').classList.add('warn');
+      $('matchGrid').textContent = '';
+      $('matchDone').hidden = true;
+      $('matchProgress').textContent = '0 / 0 짝';
+      $('matchPairs').textContent = '0';
+      M.cards = []; M.pairs = 0; M.matched = 0; M.sel = null;
+      return;
+    }
+
+    shuffle(pairs);
+    pairs = pairs.slice(0, 6);
+
+    var cards = [];
+    pairs.forEach(function(p, idx){
+      cards.push({ pid: idx, type: 'ko', label: p.ko });
+      cards.push({ pid: idx, type: 'en', label: p.en });
+    });
+    shuffle(cards);
+
+    M.cards = cards;
+    M.sel = null;
+    M.lock = false;
+    M.matched = 0;
+    M.pairs = pairs.length;
+    renderMatch();
+  }
+
+  function renderMatch(){
+    var grid = $('matchGrid');
+    grid.textContent = '';
+    M.cards.forEach(function(c, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mcard';
+      b.dataset.i = i;
+      b.dataset.type = c.type;
+      b.textContent = c.label;
+      if(c.done) b.classList.add('matched');
+      if(M.sel === i) b.classList.add('sel');
+      grid.appendChild(b);
+    });
+    $('matchProgress').textContent = M.matched + ' / ' + M.pairs + ' 짝';
+    $('matchPairs').textContent = M.pairs;
+    $('matchDone').hidden = !(M.pairs > 0 && M.matched === M.pairs);
+  }
+
+  $('matchGrid').addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.mcard') : null;
+    if(!btn || M.lock) return;
+    var i = Number(btn.dataset.i);
+    var card = M.cards[i];
+    if(!card || card.done) return;
+
+    if(M.sel === null){
+      M.sel = i;
+      renderMatch();
+      return;
+    }
+    if(M.sel === i){
+      M.sel = null;
+      renderMatch();
+      return;
+    }
+
+    var first = M.cards[M.sel];
+    var firstEl = $('matchGrid').querySelector('[data-i="' + M.sel + '"]');
+    var firstIdx = M.sel;
+
+    if(first.pid === card.pid && first.type !== card.type){
+      first.done = true;
+      card.done = true;
+      M.matched += 1;
+      M.sel = null;
+      renderMatch();
+    } else {
+      M.lock = true;
+      M.sel = null;
+      if(firstEl) firstEl.classList.add('wrong');
+      btn.classList.add('wrong');
+      if(firstEl) firstEl.classList.remove('sel');
+      btn.classList.remove('sel');
+      setTimeout(function(){
+        M.lock = false;
+        renderMatch();
+      }, 560);
+    }
+  });
+
+  $('matchSets').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if(!b) return;
+    Array.prototype.forEach.call($('matchSets').querySelectorAll('.chip'), function(c){
+      c.classList.toggle('is-on', c === b);
+    });
+    $('matchCustomBox').hidden = (b.dataset.set !== 'custom');
+    M.set = b.dataset.set;
+    newMatch();
+  });
+
+  $('btnMatchCustom').addEventListener('click', function(){
+    var text = $('matchCustomInput').value;
+    var pairs = parseWords(text).filter(function(p){ return !!p.meaning; });
+    if(pairs.length < 4){
+      $('matchCustomNote').textContent = '뜻이 있는 단어를 4개 이상 넣어 주세요. (지금 ' + pairs.length + '개)';
+      $('matchCustomNote').classList.add('warn');
+      return;
+    }
+    $('matchCustomNote').classList.remove('warn');
+    $('matchCustomNote').textContent = pairs.length + '개 단어로 시작해요.';
+    setCustomText(text);
+    wordInput.value = text;
+    applyWords(false);
+    M.set = 'custom';
+    newMatch();
+  });
+
+  $('btnMatchSample').addEventListener('click', function(){
+    setCustomText(SAMPLE);
+    wordInput.value = SAMPLE;
+    applyWords(false);
+    if(M.set === 'custom') newMatch();
+  });
+
+  $('btnMatchNew').addEventListener('click', function(){
+    newMatch();
+  });
+
+  /* ---------------------------------------------------------
+     8. 이모지 문장
+     --------------------------------------------------------- */
+  var EMOJI = [
+    ['☕ 🏃 🏢','커피를 마시고 회사에 가요.','I drink coffee and go to work.'],
+    ['🍜 🔥 😭','라면이 너무 매워서 울었어요.','The ramyeon was so spicy that I cried.'],
+    ['✈️ 🇰🇷 📸','한국에 여행 가서 사진을 찍어요.','I travel to Korea and take photos.'],
+    ['🍚 🥢 👨‍👩‍👧','가족과 같이 밥을 먹어요.','I eat with my family.'],
+    ['🎤 🎶 😄','노래방에서 노래를 불러서 기분이 좋아요.','I feel great because I sang at karaoke.'],
+    ['🚌 ⏰ 🏃','버스가 늦어서 뛰었어요.','The bus was late, so I ran.'],
+    ['🛒 🥚 🥛','계란과 우유를 사러 마트에 가요.','I go to the mart to buy eggs and milk.'],
+    ['🎂 🕯️ 🎉','생일 케이크에 촛불을 켜고 축하해요.','We light the candles on the birthday cake and celebrate.'],
+    ['🌧️ ☂️ 👟','비가 와서 우산을 쓰고 걸었어요.','It rained, so I walked with an umbrella.'],
+    ['😴 ⏰ 😱','늦게 자서 아침에 일어나지 못했어요.','I went to bed late, so I could not wake up in the morning.'],
+    ['🐶 🏞️ 🚶','강아지와 공원에서 산책해요.','I take a walk in the park with my dog.'],
+    ['🤒 💊 😷','감기에 걸려서 약을 먹어요.','I caught a cold, so I take medicine.'],
+    ['📚 ☕ 🌙','밤에 커피를 마시면서 책을 읽어요.','I read a book while drinking coffee at night.'],
+    ['🛍️ 💰 😅','돈을 많이 써서 카드값이 걱정이에요.','I spent a lot, so I worry about my card bill.'],
+    ['🏃‍♀️ 💪 🍎','건강을 위해 운동하고 사과를 먹어요.','For my health, I exercise and eat apples.'],
+    ['🎬 🍿 😢','슬픈 영화를 보고 울었어요.','I watched a sad movie and cried.'],
+    ['📱 🔋 ⚡','휴대폰 배터리가 없어서 충전했어요.','My phone battery was dead, so I charged it.'],
+    ['🇰🇷 🗣️ 🎯','한국어를 매일 연습해서 실력이 늘었어요.','I practice Korean every day, so my skills improved.']
+  ];
+
+  var E = { order: shuffle(range(EMOJI.length)), pos: 0, open: false };
+
+  function renderEmoji(animate){
+    var item = EMOJI[E.order[E.pos]];
+    $('emojiRow').textContent = item[0];
+    $('emojiSentence').textContent = item[1];
+    $('emojiSentenceEn').textContent = item[2];
+    $('emojiSentence').hidden = !E.open;
+    $('emojiSentenceEn').hidden = !E.open;
+    $('emojiNow').textContent = E.pos + 1;
+    $('emojiTotal').textContent = EMOJI.length;
+
+    var btn = $('btnRevealEmoji');
+    btn.textContent = E.open ? '예시 문장 숨기기' : '예시 문장 보기';
+    btn.setAttribute('aria-pressed', E.open ? 'true' : 'false');
+
+    if(animate){ popIn($('emojiRow')); popIn($('emojiSentence')); }
+  }
+
+  $('btnRevealEmoji').addEventListener('click', function(){
+    E.open = !E.open;
+    renderEmoji(false);
+    if(E.open) popIn($('emojiSentence'));
+  });
+  $('btnNextEmoji').addEventListener('click', function(){
+    E.pos = (E.pos + 1) % E.order.length;
+    E.open = false;
+    renderEmoji(true);
+  });
+  $('btnResetEmoji').addEventListener('click', function(){
+    E.order = shuffle(range(EMOJI.length));
+    E.pos = 0; E.open = false;
+    renderEmoji(true);
+  });
+
+  /* ---------------------------------------------------------
+     keyboard: ← → move through the active game
+     --------------------------------------------------------- */
+  function isTyping(el){
+    if(!el) return false;
+    var tag = (el.tagName || '').toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || el.isContentEditable;
+  }
+
+  document.addEventListener('keydown', function(e){
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    if(isTyping(document.activeElement)) return;
+    if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+
+    var tab = document.body.getAttribute('data-tab') || 'words';
+    var right = (e.key === 'ArrowRight');
+
+    if(tab === 'words'){
+      if(right){ e.preventDefault(); $('btnNextWord').click(); }
+    } else if(tab === 'balance'){
+      e.preventDefault();
+      if(right) $('btnNextBal').click();
+      else if(B.pos > 0) $('btnPrevBal').click();
+    } else if(tab === 'chosung'){
+      if(right){ e.preventDefault(); $('btnChoNext').click(); }
+    } else if(tab === 'blank'){
+      if(right){ e.preventDefault(); $('btnBlankNext').click(); }
+    } else if(tab === 'three'){
+      if(right){ e.preventDefault(); $('btnTopicNext').click(); }
+    } else if(tab === 'flash'){
+      e.preventDefault();
+      if(right) $('btnFlashNext').click();
+      else $('btnFlashPrev').click();
+    } else if(tab === 'emoji'){
+      if(right){ e.preventDefault(); $('btnNextEmoji').click(); }
+    }
+  });
+
+  /* ---------------------------------------------------------
+     boot
+     --------------------------------------------------------- */
+  var bootText = customText();
+  setCustomText(bootText);
+  wordInput.value = bootText;
+  applyWords(false);
+
+  renderBalance(false);
+  renderCho(false);
+  renderBlank(false);
+  renderTopic(false);
+  setFlashDeck('daily');
+  newMatch();
+  renderEmoji(false);
+  activate('words');
+})();
+</script>
+</body>
+</html>
