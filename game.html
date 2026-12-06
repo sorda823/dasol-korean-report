@@ -1013,6 +1013,9 @@ textarea{font:inherit;color:inherit}
 (function(){
   "use strict";
 
+  window.__haruErrors = [];
+  window.addEventListener('error', function(e){ window.__haruErrors.push(String(e.message) + ' @' + e.lineno); });
+
   var $ = function(id){ return document.getElementById(id); };
 
   function shuffle(a){
